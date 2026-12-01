@@ -10,7 +10,7 @@
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="style.css?v=2026-12-01b">
+    <link rel="stylesheet" href="style.css?v=2026-12-02a">
 </head>
 
 <body>
@@ -25,7 +25,7 @@
                     <li><a href="index.html">Accueil</a></li>
                     <li><a href="a-propos.html">Mes expériences</a></li>
                     <li><a href="offres.html" aria-current="page">Offres</a></li>
-                    <li><a class="btn btn-menu" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Prendre rendez-vous</a></li>
+                    <li><a class="btn btn-principal btn-menu" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Prendre rendez-vous</a></li>
                 </ul>
             </nav>
         </div>
@@ -33,81 +33,96 @@
 
     <main id="contenu">
         <!-- EN-TÊTE -->
-        <section class="off-tete sec" aria-labelledby="h1">
+        <section class="tete-page sec" aria-labelledby="h1">
             <span class="blob b1" aria-hidden="true"></span>
             <div class="wrap">
-                <p class="kick">Mes offres</p>
+                <p class="sous-titre">Mes offres</p>
                 <h1 id="h1">Mes offres</h1>
-                <p class="intro">Quatre façons de vous aider. Regardez-les côte à côte, puis prenez le temps de lire celle qui vous parle.</p>
-                <div class="actions"><a class="btn btn-main" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit de 30 min</a></div>
+                <p class="chapeau">Quatre façons de vous aider. Regardez-les côte à côte, puis prenez le temps de lire celle qui vous parle.</p>
+                <div class="actions"><a class="btn btn-principal" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit de 30 min</a></div>
             </div>
         </section>
 
-        <!-- VUE D'ENSEMBLE -->
-        <section class="off-vue sec" aria-label="Vue d'ensemble des offres">
+        <!-- SOUS-MENU COLLANT -->
+        <nav class="sousmenu" aria-label="Les offres">
             <div class="wrap">
-                <table class="compar">
-                    <caption>Les quatre offres, côte à côte</caption>
-                    <thead>
-                        <tr><th scope="col">Offre</th><th scope="col">Le problème</th><th scope="col">Pour qui</th><th scope="col">Format</th><th scope="col">Durée</th></tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row"><a href="#offre-1">Cadrage stratégique et passage à l'échelle</a></th>
-                            <td data-l="Le problème">« Je lance un projet ou je change d'échelle, et je ne sais pas si mon modèle tient. »</td>
-                            <td data-l="Pour qui">Projets en lancement, structures qui changent d'échelle.</td>
-                            <td data-l="Format">Diagnostic, ateliers de travail, enquête terrain si nécessaire, restitution.</td>
-                            <td data-l="Durée">Sur mesure, selon votre besoin</td>
-                        </tr>
-                        <tr>
-                            <th scope="row"><a href="#offre-2">Pilotage et métriques</a></th>
-                            <td data-l="Le problème">« Je pilote à l'intuition : mes chiffres ne me disent pas si ça marche. »</td>
-                            <td data-l="Pour qui">Structures qui veulent piloter sérieusement.</td>
-                            <td data-l="Format">Ateliers sur les indicateurs, tableaux de bord, formation à leur lecture.</td>
-                            <td data-l="Durée">Sur mesure, selon votre besoin</td>
-                        </tr>
-                        <tr>
-                            <th scope="row"><a href="#offre-3">Développement commercial et Growth marketing</a></th>
-                            <td data-l="Le problème">« Ma stratégie est claire, mais les rendez-vous et les ventes ne suivent pas. »</td>
-                            <td data-l="Pour qui">Structures qui veulent accélérer.</td>
-                            <td data-l="Format">Plan d'actions priorisé, mise en œuvre directe ou co-pilotage, suivi des résultats.</td>
-                            <td data-l="Durée">Sur mesure, selon votre besoin</td>
-                        </tr>
-                        <tr>
-                            <th scope="row"><a href="#offre-4">IA sur mesure<span class="long-t">Adaptons l'IA à votre développement commercial</span></a></th>
-                            <td data-l="Le problème">« Je perds du temps commercial, et je ne sais ni où l'IA m'aiderait ni ce qu'elle ferait de mes données. »</td>
-                            <td data-l="Pour qui">Structures à impact qui veulent s'outiller d'IA en sachant ce qui sort de chez elles, sans trahir leurs valeurs.</td>
-                            <td data-l="Format">Diagnostic court, puis mise en œuvre lot par lot avec votre équipe.</td>
-                            <td data-l="Durée">Diagnostic de 2 à 3 jours</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <ul>
+                    <li><a href="#offre-1">1 · Cadrage stratégique</a></li>
+                    <li><a href="#offre-2">2 · Pilotage et métriques</a></li>
+                    <li><a href="#offre-3">3 · Développement commercial</a></li>
+                    <li><a href="#offre-4">4 · IA sur mesure</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- VUE D'ENSEMBLE : colonnes-feuilles (variante A) -->
+        <section class="sec fond-bleu" id="vue-ensemble" aria-labelledby="vue-t">
+            <div class="wrap">
+                <h2 class="sr" id="vue-t">Les quatre offres, côte à côte</h2>
+                <ol class="va" role="list">
+                    <li style="--c:var(--bleu-clair);--tx:var(--encre);--b:var(--t-bleu)">
+                        <div class="tete"><span class="chiffre" aria-hidden="true">1</span><h3 class="nom"><a href="#offre-1">Cadrage stratégique et passage à l'échelle</a></h3></div>
+                        <p class="pb"><span class="sr">Le problème : </span>« Je lance un projet ou je change d'échelle, et je ne sais pas si mon modèle tient. »</p>
+                        <dl>
+                            <div><dt>Pour qui</dt><dd>Projets en lancement, structures qui changent d'échelle.</dd></div>
+                            <div><dt>Format</dt><dd>Diagnostic, ateliers de travail, enquête terrain si nécessaire, restitution.</dd></div>
+                            <div><dt>Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
+                        </dl>
+                    </li>
+                    <li style="--c:var(--vert);--tx:var(--encre);--b:var(--t-vert)">
+                        <div class="tete"><span class="chiffre" aria-hidden="true">2</span><h3 class="nom"><a href="#offre-2">Pilotage et métriques</a></h3></div>
+                        <p class="pb"><span class="sr">Le problème : </span>« Je pilote à l'intuition : mes chiffres ne me disent pas si ça marche. »</p>
+                        <dl>
+                            <div><dt>Pour qui</dt><dd>Structures qui veulent piloter sérieusement.</dd></div>
+                            <div><dt>Format</dt><dd>Ateliers sur les indicateurs, tableaux de bord, formation à leur lecture.</dd></div>
+                            <div><dt>Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
+                        </dl>
+                    </li>
+                    <li style="--c:var(--mauve-profond);--tx:var(--blanc);--b:var(--t-mauve)">
+                        <div class="tete"><span class="chiffre" aria-hidden="true">3</span><h3 class="nom"><a href="#offre-3">Développement commercial et Growth marketing</a></h3></div>
+                        <p class="pb"><span class="sr">Le problème : </span>« Ma stratégie est claire, mais les rendez-vous et les ventes ne suivent pas. »</p>
+                        <dl>
+                            <div><dt>Pour qui</dt><dd>Structures qui veulent accélérer.</dd></div>
+                            <div><dt>Format</dt><dd>Plan d'actions priorisé, mise en œuvre directe ou co-pilotage, suivi des résultats.</dd></div>
+                            <div><dt>Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
+                        </dl>
+                    </li>
+                    <li style="--c:var(--bleu-fonce);--tx:var(--blanc);--b:var(--blanc)">
+                        <div class="tete"><span class="chiffre" aria-hidden="true">4</span><h3 class="nom"><a href="#offre-4">IA sur mesure</a><span class="long">Adaptons l'IA à votre développement commercial</span></h3></div>
+                        <p class="pb"><span class="sr">Le problème : </span>« Je perds du temps commercial, et je ne sais ni où l'IA m'aiderait ni ce qu'elle ferait de mes données. »</p>
+                        <dl>
+                            <div><dt>Pour qui</dt><dd>Structures à impact qui veulent s'outiller d'IA en sachant ce qui sort de chez elles, sans trahir leurs valeurs.</dd></div>
+                            <div><dt>Format</dt><dd>Diagnostic court, puis mise en œuvre lot par lot avec votre équipe.</dd></div>
+                            <div><dt>Durée</dt><dd>Diagnostic de 2 à 3 jours</dd></div>
+                        </dl>
+                    </li>
+                </ol>
             </div>
         </section>
 
         <!-- OFFRE 1 (anciennes ancres d'onglet gardées : #strategie, #pilotage, #commerce, #ia) -->
-        <section class="off-detail sec" id="offre-1" aria-labelledby="o1">
+        <section class="det sec" id="offre-1" aria-labelledby="o1">
             <span class="ancre" id="strategie"></span>
             <div class="wrap det-in">
                 <div class="det-tete">
-                    <span class="num" aria-hidden="true">1</span>
-                    <p class="kick">Offre 1</p>
+                    <span class="badge c1" aria-hidden="true">1</span>
+                    <p class="sous-titre">Offre 1</p>
                     <h2 id="o1">Cadrage stratégique et passage à l'échelle</h2>
-                    <p class="lead"><strong>Accompagnement stratégique pour structurer et sécuriser votre projet.</strong></p>
+                    <p class="chapeau"><strong>Accompagnement stratégique pour structurer et sécuriser votre projet.</strong></p>
                     <p>Cette offre s'adresse aux structures qui souhaitent lancer une activité ou franchir un cap. Elle vise à clarifier le concept, définir précisément le problème adressé et formaliser l'impact recherché.</p>
                 </div>
                 <div class="det-corps">
                     <div class="rubrique">
-                        <h3>Le problème</h3>
-                        <p class="det-pb">« Je lance un projet ou je change d'échelle, et je ne sais pas si mon modèle tient. »</p>
+                        <h3 class="ts-rubrique">Le problème</h3>
+                        <p class="chapeau">« Je lance un projet ou je change d'échelle, et je ne sais pas si mon modèle tient. »</p>
                     </div>
                     <div class="rubrique">
-                        <h3>Pour qui</h3>
+                        <h3 class="ts-rubrique">Pour qui</h3>
                         <p>Projets en lancement, structures qui changent d'échelle.</p>
                     </div>
                     <div class="rubrique">
-                        <h3>Ce que vous obtenez</h3>
-                        <ul class="detail-liste">
+                        <h3 class="ts-rubrique">Ce que vous obtenez</h3>
+                        <ul class="liste">
                             <li>Formalisation claire du concept et du problème adressé</li>
                             <li>Analyse de la cible (besoins, usages, attentes, contraintes)</li>
                             <li>Modèle économique structuré (sources de revenus, coûts, hypothèses)</li>
@@ -116,7 +131,7 @@
                             <li>Recommandations concrètes pour le lancement ou le changement d'échelle</li>
                         </ul>
                         <h4>Bénéfices clés</h4>
-                        <ul class="detail-liste">
+                        <ul class="liste">
                             <li>Clarifier votre impact, votre proposition de valeur et votre positionnement</li>
                             <li>Vérifier que vous répondez à un problème réel et prioritaire</li>
                             <li>Sécuriser votre modèle économique avant d'investir temps et ressources</li>
@@ -125,8 +140,8 @@
                         </ul>
                     </div>
                     <div class="rubrique">
-                        <h3>Format et durée</h3>
-                        <ul class="detail-liste">
+                        <h3 class="ts-rubrique">Format et durée</h3>
+                        <ul class="liste">
                             <li>Diagnostic initial (échanges, analyse de l'existant, cadrage)</li>
                             <li>Ateliers de travail structurés (stratégie, cible, modèle économique)</li>
                             <li>Travail d'enquête terrain si nécessaire (entretiens, tests, retours utilisateurs)</li>
@@ -136,34 +151,35 @@
                         <p><strong>Durée :</strong> sur mesure, selon votre besoin.</p>
                         <p class="note">L'accompagnement est sur mesure, adapté au niveau de maturité du projet et aux enjeux spécifiques de la structure.</p>
                     </div>
-                    <p><a class="btn btn-main" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit de 30 min<span class="sr"> pour l'offre Cadrage stratégique et passage à l'échelle</span></a></p>
+                    <p><a class="btn btn-principal" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit de 30 min<span class="sr"> pour l'offre Cadrage stratégique et passage à l'échelle</span></a></p>
+                    <p><a class="lien retour-lien" href="#vue-ensemble">↑ Retour aux offres</a></p>
                 </div>
             </div>
         </section>
 
         <!-- OFFRE 2 -->
-        <section class="off-detail teinte sec" id="offre-2" aria-labelledby="o2">
+        <section class="det sec fond-mauve" id="offre-2" aria-labelledby="o2">
             <span class="ancre" id="pilotage"></span>
             <div class="wrap det-in">
                 <div class="det-tete">
-                    <span class="num" aria-hidden="true">2</span>
-                    <p class="kick">Offre 2</p>
+                    <span class="badge c2" aria-hidden="true">2</span>
+                    <p class="sous-titre">Offre 2</p>
                     <h2 id="o2">Pilotage et métriques</h2>
-                    <p class="lead"><strong>Accompagnement à la mise en place et au pilotage des métriques de performance et d'impact.</strong></p>
+                    <p class="chapeau"><strong>Accompagnement à la mise en place et au pilotage des métriques de performance et d'impact.</strong></p>
                     <p>Cette offre vise à aider les structures à définir des indicateurs pertinents, choisir et paramétrer les outils de mesure adaptés, et structurer un suivi fiable de l'activité et de l'impact.</p>
                 </div>
                 <div class="det-corps">
                     <div class="rubrique">
-                        <h3>Le problème</h3>
-                        <p class="det-pb">« Je pilote à l'intuition : mes chiffres ne me disent pas si ça marche. »</p>
+                        <h3 class="ts-rubrique">Le problème</h3>
+                        <p class="chapeau">« Je pilote à l'intuition : mes chiffres ne me disent pas si ça marche. »</p>
                     </div>
                     <div class="rubrique">
-                        <h3>Pour qui</h3>
+                        <h3 class="ts-rubrique">Pour qui</h3>
                         <p>Structures qui veulent piloter sérieusement.</p>
                     </div>
                     <div class="rubrique">
-                        <h3>Ce que vous obtenez</h3>
-                        <ul class="detail-liste">
+                        <h3 class="ts-rubrique">Ce que vous obtenez</h3>
+                        <ul class="liste">
                             <li>Définition des KPI clés (activité, impact, performance)</li>
                             <li>Objectifs chiffrés clairs et mesurables</li>
                             <li>Sélection et paramétrage des outils de mesure et d'analyse</li>
@@ -172,7 +188,7 @@
                             <li>Recommandations concrètes basées sur l'analyse des données</li>
                         </ul>
                         <h4>Bénéfices clés</h4>
-                        <ul class="detail-liste">
+                        <ul class="liste">
                             <li>Disposer d'indicateurs utiles, alignés avec vos objectifs stratégiques</li>
                             <li>Mieux comprendre l'activité, les usages et l'impact réel</li>
                             <li>Fiabiliser le reporting interne et externe</li>
@@ -181,8 +197,8 @@
                         </ul>
                     </div>
                     <div class="rubrique">
-                        <h3>Format et durée</h3>
-                        <ul class="detail-liste">
+                        <h3 class="ts-rubrique">Format et durée</h3>
+                        <ul class="liste">
                             <li>Diagnostic initial (outils et pratiques existantes)</li>
                             <li>Ateliers de cadrage des indicateurs et objectifs</li>
                             <li>Paramétrage des outils et mise en place des tableaux de bord</li>
@@ -192,34 +208,35 @@
                         <p><strong>Durée :</strong> sur mesure, selon votre besoin.</p>
                         <p class="note">Accompagnement sur mesure, adapté au niveau de maturité de la structure et à ses enjeux d'impact.</p>
                     </div>
-                    <p><a class="btn btn-main" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit de 30 min<span class="sr"> pour l'offre Pilotage et métriques</span></a></p>
+                    <p><a class="btn btn-principal" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit de 30 min<span class="sr"> pour l'offre Pilotage et métriques</span></a></p>
+                    <p><a class="lien retour-lien" href="#vue-ensemble">↑ Retour aux offres</a></p>
                 </div>
             </div>
         </section>
 
         <!-- OFFRE 3 -->
-        <section class="off-detail sec" id="offre-3" aria-labelledby="o3">
+        <section class="det sec" id="offre-3" aria-labelledby="o3">
             <span class="ancre" id="commerce"></span>
             <div class="wrap det-in">
                 <div class="det-tete">
-                    <span class="num" aria-hidden="true">3</span>
-                    <p class="kick">Offre 3</p>
+                    <span class="badge c3" aria-hidden="true">3</span>
+                    <p class="sous-titre">Offre 3</p>
                     <h2 id="o3">Développement commercial et Growth marketing</h2>
-                    <p class="lead"><strong>Développer votre activité de manière structurée et mesurable.</strong></p>
+                    <p class="chapeau"><strong>Développer votre activité de manière structurée et mesurable.</strong></p>
                     <p>Cette offre s'adresse aux structures qui souhaitent développer leur activité de manière structurée et mesurable. Elle vise à transformer une stratégie définie en actions commerciales concrètes, capables de générer de la traction, des opportunités qualifiées et du revenu.</p>
                 </div>
                 <div class="det-corps">
                     <div class="rubrique">
-                        <h3>Le problème</h3>
-                        <p class="det-pb">« Ma stratégie est claire, mais les rendez-vous et les ventes ne suivent pas. »</p>
+                        <h3 class="ts-rubrique">Le problème</h3>
+                        <p class="chapeau">« Ma stratégie est claire, mais les rendez-vous et les ventes ne suivent pas. »</p>
                     </div>
                     <div class="rubrique">
-                        <h3>Pour qui</h3>
+                        <h3 class="ts-rubrique">Pour qui</h3>
                         <p>Structures qui veulent accélérer.</p>
                     </div>
                     <div class="rubrique">
-                        <h3>Ce que vous obtenez</h3>
-                        <ul class="detail-liste">
+                        <h3 class="ts-rubrique">Ce que vous obtenez</h3>
+                        <ul class="liste">
                             <li>Définition des cibles et priorisation des segments</li>
                             <li>Structuration du pipeline commercial et du suivi des opportunités</li>
                             <li>Mise en place ou optimisation du CRM</li>
@@ -229,7 +246,7 @@
                             <li>Appui au closing et à la négociation</li>
                         </ul>
                         <h4>Bénéfices clés</h4>
-                        <ul class="detail-liste">
+                        <ul class="liste">
                             <li>Générer des opportunités commerciales qualifiées</li>
                             <li>Structurer et sécuriser le développement des ventes</li>
                             <li>Améliorer l'acquisition, l'activation et la conversion</li>
@@ -238,8 +255,8 @@
                         </ul>
                     </div>
                     <div class="rubrique">
-                        <h3>Format et durée</h3>
-                        <ul class="detail-liste">
+                        <h3 class="ts-rubrique">Format et durée</h3>
+                        <ul class="liste">
                             <li>Diagnostic des pratiques commerciales existantes</li>
                             <li>Plan d'actions opérationnel et priorisé</li>
                             <li>Mise en œuvre directe des actions (ou co-pilotage)</li>
@@ -249,55 +266,56 @@
                         <p><strong>Durée :</strong> sur mesure, selon votre besoin.</p>
                         <p class="note">Accompagnement pragmatique, orienté résultats, adapté aux ressources et à la maturité de la structure.</p>
                     </div>
-                    <p><a class="btn btn-main" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit de 30 min<span class="sr"> pour l'offre Développement commercial et Growth marketing</span></a></p>
+                    <p><a class="btn btn-principal" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit de 30 min<span class="sr"> pour l'offre Développement commercial et Growth marketing</span></a></p>
+                    <p><a class="lien retour-lien" href="#vue-ensemble">↑ Retour aux offres</a></p>
                 </div>
             </div>
         </section>
 
         <!-- OFFRE 4 : IA sur mesure (#ia, alias utilisé par des liens existants) -->
-        <section class="off-detail teinte sec" id="offre-4" aria-labelledby="o4">
+        <section class="det sec fond-mauve" id="offre-4" aria-labelledby="o4">
             <span class="ancre" id="ia"></span>
             <div class="wrap det-in">
                 <div class="det-tete">
-                    <span class="num" aria-hidden="true">4</span>
-                    <p class="kick">Offre 4</p>
+                    <span class="badge c4" aria-hidden="true">4</span>
+                    <p class="sous-titre">Offre 4</p>
                     <h2 id="o4">IA sur mesure</h2>
                     <p class="long">Adaptons l'IA à votre développement commercial</p>
-                    <p class="lead"><strong>Mettre l'intelligence artificielle au service de vos ventes, sans perdre la main et en sachant ce qui sort de chez vous.</strong></p>
+                    <p class="chapeau"><strong>Mettre l'intelligence artificielle au service de vos ventes, sans perdre la main et en sachant ce qui sort de chez vous.</strong></p>
                     <p>Cette offre s'adresse aux structures qui veulent gagner du temps commercial grâce à l'intelligence artificielle. Elle commence par un diagnostic court : où l'IA peut-elle réellement vous aider ? Avec quels outils ? Sous quels risques ? Puis je la mets en place avec vous, lot par lot, connectée à vos outils, et votre équipe garde la décision.</p>
                 </div>
                 <div class="det-corps">
-                    <div class="det-pilote">
-                        <h3>Le pilote : 3 structures</h3>
-                        <p>Je recherche 3 structures pilotes, à conditions préférentielles, en échange d'un retour d'expérience.</p>
+                    <div class="encadre encadre--pilote">
+                        <h3 class="ts-rubrique">Le pilote : 3 structures</h3>
+                        <p>Je recherche 3 structures pilotes, à conditions préférentielles, en échange d'un retour d'expérience.</p>
                     </div>
-                    <div class="det-engs">
-                        <h3>Mes engagements</h3>
-                        <ul class="detail-liste">
+                    <div class="encadre encadre--blanc">
+                        <h3 class="ts-rubrique">Mes engagements</h3>
+                        <ul class="liste">
                             <li>Je travaille avec les outils que vous avez ou choisissez, et je vous dis ce qui part chez un fournisseur d'IA.</li>
                             <li>L'IA prépare, votre équipe relit, corrige et décide : rien ne part vers vos clients sans la validation d'une personne de votre équipe.</li>
                         </ul>
                         <p>J'applique cette méthode à Bon Impact avec <a class="lien" href="luna.html">Luna</a>, l'assistante IA que je construis depuis la fin de l'été 2026.</p>
                     </div>
                     <div class="rubrique">
-                        <h3>Le problème</h3>
-                        <p class="det-pb">« Je perds du temps commercial, et je ne sais ni où l'IA m'aiderait ni ce qu'elle ferait de mes données. »</p>
+                        <h3 class="ts-rubrique">Le problème</h3>
+                        <p class="chapeau">« Je perds du temps commercial, et je ne sais ni où l'IA m'aiderait ni ce qu'elle ferait de mes données. »</p>
                     </div>
                     <div class="rubrique">
-                        <h3>Pour qui</h3>
+                        <h3 class="ts-rubrique">Pour qui</h3>
                         <p>Structures à impact qui veulent s'outiller d'IA en sachant ce qui sort de chez elles, sans trahir leurs valeurs.</p>
                     </div>
                     <div class="rubrique">
-                        <h3>Ce que vous obtenez</h3>
-                        <ul class="detail-liste">
-                            <li>Un diagnostic et une feuille de route IA en 2 à 3 jours : usages prioritaires, risques RGPD et AI Act, outils, priorités</li>
+                        <h3 class="ts-rubrique">Ce que vous obtenez</h3>
+                        <ul class="liste">
+                            <li>Un diagnostic et une feuille de route IA en 2 à 3 jours : usages prioritaires, risques RGPD et AI Act, outils, priorités</li>
                             <li>Des consignes et des modèles adaptés à votre méthode commerciale</li>
                             <li>L'IA connectée à vos outils (CRM, documents, messagerie)</li>
                             <li>De premiers agents simples, sous validation humaine</li>
                             <li>Une transmission à l'équipe, pour pérenniser</li>
                         </ul>
                         <h4>Bénéfices clés</h4>
-                        <ul class="detail-liste">
+                        <ul class="liste">
                             <li>Savoir où l'IA vous fait gagner du temps, et où elle ne sert à rien</li>
                             <li>Rendre du temps à l'écoute de vos clients, à la qualification, à la négociation</li>
                             <li>Garder la maîtrise de vos données : vous savez ce qui part chez un fournisseur d'IA</li>
@@ -306,17 +324,18 @@
                         </ul>
                     </div>
                     <div class="rubrique">
-                        <h3>Format et durée</h3>
-                        <ul class="detail-liste">
-                            <li>Diagnostic court (2 à 3 jours) : entretiens, revue des outils et des données</li>
+                        <h3 class="ts-rubrique">Format et durée</h3>
+                        <ul class="liste">
+                            <li>Diagnostic court (2 à 3 jours) : entretiens, revue des outils et des données</li>
                             <li>Plan d'actions par lots, priorisé</li>
                             <li>Mise en œuvre lot par lot, avec votre équipe</li>
                             <li>Transmission des méthodes et des outils</li>
                         </ul>
-                        <p><strong>Durée :</strong> diagnostic de 2 à 3 jours.</p>
+                        <p><strong>Durée :</strong> diagnostic de 2 à 3 jours.</p>
                         <p class="note">Accompagnement sur mesure, sur devis, adapté à la maturité numérique de la structure.</p>
                     </div>
-                    <p><a class="btn btn-main" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit de 30 min<span class="sr"> pour l'offre IA sur mesure</span></a></p>
+                    <p><a class="btn btn-principal" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit de 30 min<span class="sr"> pour l'offre IA sur mesure</span></a></p>
+                    <p><a class="lien retour-lien" href="#vue-ensemble">↑ Retour aux offres</a></p>
                 </div>
             </div>
         </section>
@@ -326,11 +345,11 @@
             <div class="wrap final-in">
                 <div>
                     <h2 id="fin-t">Prêt à donner de l'impact à votre activité ?</h2>
-                    <p>Discutons de votre projet lors d'un appel gratuit de 30 minutes. Sans engagement.</p>
-                    <a class="btn btn-main" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver mon appel gratuit</a>
+                    <p>Discutons de votre projet lors d'un appel gratuit de 30 minutes. Sans engagement.</p>
+                    <a class="btn btn-principal" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver mon appel gratuit</a>
                 </div>
                 <div class="final-ecrire">
-                    <h3>Vous préférez écrire ?</h3>
+                    <h3 class="ts-rubrique">Vous préférez écrire ?</h3>
                     <p><a class="lien" href="mailto:jeremie.seguin@bonimpact.bzh">jeremie.seguin@bonimpact.bzh</a></p>
                     <p class="donnees"><b>Vos données.</b> Ce site ne dépose aucun cookie et ne charge rien d'un autre site tant que vous n'ouvrez pas la prise de rendez-vous (Cal.com). <a href="mentions-legales.html#rendez-vous">Détails dans les mentions légales</a>.</p>
                 </div>
@@ -344,7 +363,7 @@
         <div class="wrap">
             <div class="foot-grid">
                 <nav aria-label="Navigation du pied de page">
-                    <h2>Navigation</h2>
+                    <h2 class="sous-titre">Navigation</h2>
                     <ul>
                         <li><a href="index.html">Accueil</a></li>
                         <li><a href="a-propos.html">Mes expériences</a></li>
@@ -353,13 +372,13 @@
                     </ul>
                 </nav>
                 <div>
-                    <h2>Le labo</h2>
+                    <h2 class="sous-titre">Le labo</h2>
                     <ul>
                         <li><a href="luna.html">Luna</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h2>Contact</h2>
+                    <h2 class="sous-titre">Contact</h2>
                     <ul>
                         <li>Jérémie Seguin</li>
                         <li><a href="mailto:jeremie.seguin@bonimpact.bzh">jeremie.seguin@bonimpact.bzh</a></li>
@@ -368,13 +387,35 @@
                 </div>
             </div>
             <p class="sig">Donnez de l'impact à vos actions commerciales</p>
-            <p class="copy">© <span data-current-year>2026</span> Bon Impact · <a href="mentions-legales.html">Mentions légales</a></p>
+            <p class="copy petit">© <span data-current-year>2026</span> Bon Impact · <a href="mentions-legales.html">Mentions légales</a></p>
         </div>
     </footer>
 
 
-    <script src="annees.js?v=2026-12-01b"></script>
-    <script src="rdv.js?v=2026-12-01b"></script>
+    <script>
+        /* Sous-menu : marque l'offre en cours de lecture, en texte (aria-current et mention masquée). */
+        (function () {
+            'use strict';
+            var liens = document.querySelectorAll('.sousmenu a'), dets = document.querySelectorAll('.det');
+            if (!('IntersectionObserver' in window)) { return; }
+            var io = new IntersectionObserver(function (es) {
+                es.forEach(function (e) {
+                    if (!e.isIntersecting) { return; }
+                    liens.forEach(function (a) {
+                        var cur = a.getAttribute('href') === '#' + e.target.id, m = a.querySelector('.sr');
+                        if (m) { m.remove(); }
+                        if (cur) {
+                            a.setAttribute('aria-current', 'location');
+                            var sp = document.createElement('span'); sp.className = 'sr'; sp.textContent = ' (offre en cours de lecture)'; a.appendChild(sp);
+                        } else { a.removeAttribute('aria-current'); }
+                    });
+                });
+            }, { rootMargin: '-30% 0px -60% 0px' });
+            dets.forEach(function (d) { io.observe(d); });
+        })();
+    </script>
+    <script src="annees.js?v=2026-12-02a"></script>
+    <script src="rdv.js?v=2026-12-02a"></script>
 </body>
 
 </html>
