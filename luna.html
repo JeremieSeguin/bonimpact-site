@@ -11,13 +11,13 @@
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="style.css?v=2026-11-13c">
+    <link rel="stylesheet" href="style.css?v=2026-12-01a">
 
     <!-- Page-specific styles: LUNA -->
     <style>
         :root {
             /* Les cinq façons de répondre : couleurs de la charte, plus un ocre pour l'agent. */
-            --f-code: var(--bleu-nuit);
+            --f-code: var(--bleu-fonce);
             --f-conversation: var(--bleu-clair);
             --f-competence: var(--mauve);
             --f-ecran: var(--vert);
@@ -25,18 +25,19 @@
         }
 
         .hero-luna {
-            background: var(--bleu-nuit);
-            padding: 150px 0 80px;
+            background: var(--bleu-fonce);
+            padding: 64px 0 80px;
             color: var(--blanc);
         }
 
-        .hero-luna .section-label { color: var(--mauve-light); }
-        .hero-luna .section-label::before { background: var(--mauve-light); }
+        .hero-luna .section-label { color: #fff; }
+        .hero-luna .section-label::before { background: var(--vert); }
 
         .hero-luna h1 {
             font-family: var(--font-display);
             font-size: clamp(36px, 6vw, 60px);
-            font-weight: 800;
+            font-weight: 400;
+            color: var(--blanc);
             letter-spacing: -0.02em;
             line-height: 1.08;
             margin-bottom: 22px;
@@ -252,9 +253,9 @@
             transition: all 0.4s var(--ease-out-expo);
         }
 
-        .famille:hover { border-color: var(--mauve-light); box-shadow: 0 12px 32px rgba(46, 83, 104, 0.08); }
+        .famille:hover { border-color: var(--mauve); box-shadow: 0 12px 32px rgba(46, 83, 104, 0.08); }
         .famille[aria-pressed="true"] { border-color: var(--mauve); box-shadow: inset 0 0 0 1px var(--mauve); }
-        .famille:focus-visible { outline: 2px solid var(--mauve); outline-offset: 2px; }
+        .famille:focus-visible { outline: 3px solid var(--bleu-fonce); outline-offset: 2px; }
 
         .famille h3 {
             font-family: var(--font-display);
@@ -268,7 +269,7 @@
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.12em;
-            color: var(--mauve);
+            color: var(--mauve-profond);
         }
 
         .famille .points { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -323,9 +324,9 @@
         }
 
         .puce.facon-puce { background: var(--gris-clair); color: var(--bleu-fonce); }
-        .puce.service { background: rgba(169, 186, 133, 0.2); color: var(--vert-deep); }
-        .puce.rodage { background: rgba(158, 187, 216, 0.25); color: var(--bleu-fonce); }
-        .puce.essai { background: rgba(178, 116, 157, 0.15); color: var(--mauve-deep); }
+        .puce.service { background: var(--t-vert); color: var(--encre); }
+        .puce.rodage { background: var(--t-bleu); color: var(--bleu-fonce); }
+        .puce.essai { background: var(--t-mauve); color: var(--mauve-deep); }
         .puce.etude { border: 1px dashed var(--gris-moyen); color: var(--texte); opacity: 0.8; }
 
         @keyframes ouvrir { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
@@ -350,7 +351,7 @@
 
         .garde li {
             padding: 18px 20px;
-            border: 1px dashed var(--mauve-light);
+            border: 1px dashed var(--mauve);
             border-radius: 14px;
             font-size: 15px;
             line-height: 1.6;
@@ -398,23 +399,24 @@
 </head>
 
 <body>
-    <!-- NAV -->
-    <nav class="nav" id="nav">
-        <div class="container">
-            <div class="nav-inner">
-                <a href="index.html"><img src="Logo_Bon_impact.svg" alt="Bon Impact" class="nav-logo"></a>
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="index.html" class="nav-link">Accueil</a></li>
-                    <li><a href="a-propos.html" class="nav-link">Mes expériences</a></li>
-                    <li><a href="offres.html" class="nav-link">Offres</a></li>
-                    <li><a href="https://cal.com/bonimpact/appel-decouverte" data-rdv class="nav-cta">Prendre rendez-vous</a></li>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+
+    <!-- 1. MENU -->
+    <header class="menu">
+        <div class="wrap menu-in">
+            <a class="logo" href="index.html"><img src="Logo_Bon_impact.svg" alt="Bon Impact, accueil" width="144" height="44"></a>
+            <nav aria-label="Principal">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="a-propos.html">Mes expériences</a></li>
+                    <li><a href="offres.html">Offres</a></li>
+                    <li><a class="btn btn-menu" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Prendre rendez-vous</a></li>
                 </ul>
-                <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
-                    <span></span><span></span><span></span>
-                </div>
-            </div>
+            </nav>
         </div>
-    </nav>
+    </header>
+
+    <main id="contenu">
 
     <!-- HERO -->
     <section class="hero-luna">
@@ -532,45 +534,47 @@
         </div>
     </section>
 
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div><img
-                        src="Logo_Bon_impact.svg"
-                        alt="Bon Impact" class="footer-logo">
-                    <p>Ensemble, donnons de l'impact à vos actions commerciales.</p>
-                </div>
-                <div>
-                    <h4>Navigation</h4>
+    </main>
+    <div class="vague" aria-hidden="true" style="background:var(--t-vert);color:var(--bg-pied)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 25C260 75 540 5 820 45S1240 65 1440 20V80H0Z" fill="currentColor"/></svg></div>
+
+    <!-- 10. PIED DE PAGE -->
+    <footer class="pied sombre">
+        <div class="wrap">
+            <div class="foot-grid">
+                <nav aria-label="Navigation du pied de page">
+                    <h2>Navigation</h2>
                     <ul>
                         <li><a href="index.html">Accueil</a></li>
                         <li><a href="a-propos.html">Mes expériences</a></li>
                         <li><a href="offres.html">Offres</a></li>
-                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                        <li><a href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Prendre rendez-vous</a></li>
+                    </ul>
+                </nav>
+                <div>
+                    <h2>Le labo</h2>
+                    <ul>
+                        <li><a href="luna.html">Luna</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4>Contact</h4>
+                    <h2>Contact</h2>
                     <ul>
-                        <li>Jérémie SEGUIN</li>
+                        <li>Jérémie Seguin</li>
                         <li><a href="mailto:jeremie.seguin@bonimpact.bzh">jeremie.seguin@bonimpact.bzh</a></li>
-                        <li><a href="https://www.linkedin.com/in/jeremieseguin/" target="_blank"
-                                rel="noopener">LinkedIn</a></li>
+                        <li><a href="https://www.linkedin.com/in/jeremieseguin/" target="_blank" rel="noopener">LinkedIn</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>© <span data-current-year>2026</span> Bon Impact. Tous droits réservés. · <a href="mentions-legales.html">Mentions légales</a></p>
-            </div>
+            <p class="sig">Donnez de l'impact à vos actions commerciales</p>
+            <p class="copy">© <span data-current-year>2026</span> Bon Impact · <a href="mentions-legales.html">Mentions légales</a></p>
         </div>
     </footer>
 
-    <script src="luna-donnees.js?v=2026-11-13"></script>
+
+    <script src="luna-donnees.js?v=2026-12-01a"></script>
     <script>
         (function () {
             'use strict';
-            var nav = document.getElementById('nav');
-            window.addEventListener('scroll', function () { nav.classList.toggle('scrolled', window.scrollY > 60); });
 
             var DONNEES = window.LUNA;
             var FACONS = {
@@ -661,8 +665,8 @@
             document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
         })();
     </script>
-    <script src="annees.js"></script>
-    <script src="rdv.js"></script>
+    <script src="annees.js?v=2026-12-01a"></script>
+    <script src="rdv.js?v=2026-12-01a"></script>
 </body>
 
 </html>
