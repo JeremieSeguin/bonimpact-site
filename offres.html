@@ -10,7 +10,7 @@
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="style.css?v=2026-12-02a">
+    <link rel="stylesheet" href="style.css?v=2026-12-02b">
 </head>
 
 <body>
@@ -393,29 +393,34 @@
 
 
     <script>
-        /* Sous-menu : marque l'offre en cours de lecture, en texte (aria-current et mention masquée). */
+        /* Sous-menu : marque l'offre en cours de lecture, en texte (aria-current et mention masquée),
+           et fait défiler son lien dans la vue sur téléphone. La première offre est marquée au chargement. */
         (function () {
             'use strict';
             var liens = document.querySelectorAll('.sousmenu a'), dets = document.querySelectorAll('.det');
+            var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            function marquer(id, defiler) {
+                liens.forEach(function (a) {
+                    var cur = a.getAttribute('href') === '#' + id, m = a.querySelector('.sr');
+                    if (m) { m.remove(); }
+                    if (cur) {
+                        a.setAttribute('aria-current', 'location');
+                        var sp = document.createElement('span'); sp.className = 'sr'; sp.textContent = ' (offre en cours de lecture)'; a.appendChild(sp);
+                        if (defiler) { a.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: calme ? 'auto' : 'smooth' }); }
+                    } else { a.removeAttribute('aria-current'); }
+                });
+            }
+            /* au chargement : pas de défilement, la page ne doit pas bouger */
+            if (dets.length) { marquer(dets[0].id, false); }
             if (!('IntersectionObserver' in window)) { return; }
             var io = new IntersectionObserver(function (es) {
-                es.forEach(function (e) {
-                    if (!e.isIntersecting) { return; }
-                    liens.forEach(function (a) {
-                        var cur = a.getAttribute('href') === '#' + e.target.id, m = a.querySelector('.sr');
-                        if (m) { m.remove(); }
-                        if (cur) {
-                            a.setAttribute('aria-current', 'location');
-                            var sp = document.createElement('span'); sp.className = 'sr'; sp.textContent = ' (offre en cours de lecture)'; a.appendChild(sp);
-                        } else { a.removeAttribute('aria-current'); }
-                    });
-                });
+                es.forEach(function (e) { if (e.isIntersecting) { marquer(e.target.id, true); } });
             }, { rootMargin: '-30% 0px -60% 0px' });
             dets.forEach(function (d) { io.observe(d); });
         })();
     </script>
-    <script src="annees.js?v=2026-12-02a"></script>
-    <script src="rdv.js?v=2026-12-02a"></script>
+    <script src="annees.js?v=2026-12-02b"></script>
+    <script src="rdv.js?v=2026-12-02b"></script>
 </body>
 
 </html>

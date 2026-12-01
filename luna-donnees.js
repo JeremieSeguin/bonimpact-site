@@ -282,7 +282,7 @@ window.LUNA = {
  ]
 };
 
-/* Les encarts : la vente en sept étapes, un carré par usage. */
+/* Les encarts : la vente en sept étapes, une forme par usage. */
 (function () {
     'use strict';
     var F = { 'Code': '--f-code', 'Conversation': '--f-conversation', 'Compétence': '--f-competence', 'Écran': '--f-ecran', 'Agent': '--f-agent' };
