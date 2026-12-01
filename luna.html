@@ -11,390 +11,8 @@
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="style.css?v=2026-12-01b">
+    <link rel="stylesheet" href="style.css?v=2026-12-02a">
 
-    <!-- Page-specific styles: LUNA -->
-    <style>
-        :root {
-            /* Les cinq façons de répondre : couleurs de la charte, plus un ocre pour l'agent. */
-            --f-code: var(--bleu-fonce);
-            --f-conversation: var(--bleu-clair);
-            --f-competence: var(--mauve);
-            --f-ecran: var(--vert);
-            --f-agent: #C9A15A;
-        }
-
-        .hero-luna {
-            background: var(--bleu-fonce);
-            padding: 64px 0 80px;
-            color: var(--blanc);
-        }
-
-        .hero-luna .section-label { color: #fff; }
-        .hero-luna .section-label::before { background: var(--vert); }
-
-        .hero-luna h1 {
-            font-family: var(--font-display);
-            font-size: clamp(36px, 6vw, 60px);
-            font-weight: 400;
-            color: var(--blanc);
-            letter-spacing: -0.02em;
-            line-height: 1.08;
-            margin-bottom: 22px;
-        }
-
-        .hero-luna p {
-            font-size: 19px;
-            line-height: 1.7;
-            max-width: 720px;
-            color: rgba(255, 255, 255, 0.78);
-        }
-
-        /* La frise du héros : les sept étapes, en miniature. */
-        .frise {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px 6px;
-            margin-top: 40px;
-            align-items: center;
-        }
-
-        .frise span {
-            font-size: 13px;
-            font-weight: 600;
-            padding: 6px 12px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            color: rgba(255, 255, 255, 0.85);
-        }
-
-        .frise i {
-            width: 14px;
-            height: 1px;
-            background: rgba(255, 255, 255, 0.3);
-        }
-
-        .recit {
-            background: var(--creme);
-            padding: 100px 0 40px;
-        }
-
-        .recit-grille {
-            display: grid;
-            grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-            gap: 56px;
-            align-items: center;
-        }
-
-        .recit-texte {
-            font-size: 17px;
-            line-height: 1.8;
-            color: var(--texte);
-            text-align: justify;
-            hyphens: auto;
-        }
-
-        .demandes { display: grid; gap: 14px; }
-
-        .demande {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
-            gap: 14px;
-            align-items: center;
-            background: var(--blanc);
-            border: 1px solid var(--gris-moyen);
-            border-left: 5px solid var(--c);
-            border-radius: 14px;
-            padding: 16px 20px;
-        }
-
-        .demande q {
-            font-family: var(--font-display);
-            font-weight: 700;
-            color: var(--bleu-fonce);
-            font-size: 16px;
-            quotes: "«\00a0" "\00a0»";
-        }
-
-        .demande span {
-            font-size: 13px;
-            font-weight: 700;
-            padding: 5px 12px;
-            border-radius: 999px;
-            background: var(--gris-clair);
-            color: var(--bleu-fonce);
-            white-space: nowrap;
-        }
-
-        .recit-texte p + p { margin-top: 16px; }
-
-        .facons {
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 16px;
-            margin-top: 56px;
-        }
-
-        .facon {
-            background: var(--blanc);
-            border: 1px solid var(--gris-moyen);
-            border-radius: 16px;
-            padding: 24px 20px;
-            border-top: 5px solid var(--c);
-        }
-
-        .facon { display: flex; flex-direction: column; }
-
-        .facon p { flex: 1; }
-
-        .tech {
-            align-self: flex-end;
-            margin-top: 14px;
-            font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-            color: var(--bleu-fonce);
-            background: var(--gris-clair);
-            border: 1px solid var(--gris-moyen);
-            border-radius: 6px;
-            padding: 2px 7px;
-            white-space: nowrap;
-        }
-
-        .facon h3 {
-            font-family: var(--font-display);
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--bleu-fonce);
-            margin-bottom: 8px;
-        }
-
-        .facon p {
-            font-size: 14px;
-            line-height: 1.65;
-            margin: 0;
-            text-align: justify;
-            hyphens: auto;
-        }
-
-        .recit .section-subtitle, .carte .section-subtitle, .garde .section-subtitle {
-            max-width: none;
-            opacity: 1;
-            font-size: 17px;
-            line-height: 1.8;
-            color: var(--texte);
-        }
-
-        .carte {
-            background: var(--creme);
-            padding: 80px 0 100px;
-        }
-
-        .carte-aide {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px 24px;
-            margin: 28px 0 36px;
-            font-size: 14px;
-            color: var(--texte);
-        }
-
-        .carte-aide span { display: inline-flex; align-items: center; gap: 8px; }
-
-        .point {
-            width: 12px;
-            height: 12px;
-            border-radius: 4px;
-            flex: none;
-            background: var(--c);
-            border: 2px solid var(--c);
-        }
-
-        .point.etude { background: transparent; }
-
-        .bande {
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--bleu-fonce);
-            margin: 28px 0 12px;
-        }
-
-        .chaine {
-            display: grid;
-            grid-template-columns: repeat(7, minmax(0, 1fr));
-            gap: 14px;
-        }
-
-        .socle {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
-
-        .famille {
-            position: relative;
-            display: grid;
-            align-content: start;
-            gap: 8px;
-            text-align: left;
-            font: inherit;
-            color: inherit;
-            background: var(--blanc);
-            border: 1px solid var(--gris-moyen);
-            border-radius: 14px;
-            padding: 16px;
-            cursor: pointer;
-            min-width: 0;
-            transition: all 0.4s var(--ease-out-expo);
-        }
-
-        .famille:hover { border-color: var(--mauve); box-shadow: 0 12px 32px rgba(46, 83, 104, 0.08); }
-        .famille[aria-pressed="true"] { border-color: var(--mauve); box-shadow: inset 0 0 0 1px var(--mauve); }
-        .famille:focus-visible { outline: 3px solid var(--bleu-fonce); outline-offset: 2px; }
-
-        .famille h3 {
-            font-family: var(--font-display);
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--bleu-fonce);
-            line-height: 1.3;
-        }
-
-        .famille .numero {
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            color: var(--mauve-profond);
-        }
-
-        .famille .points { display: flex; flex-wrap: wrap; gap: 5px; }
-
-        .chaine .famille:not(:last-child)::after {
-            content: '';
-            position: absolute;
-            right: -12px;
-            top: 24px;
-            width: 9px;
-            height: 9px;
-            border-top: 2px solid var(--gris-moyen);
-            border-right: 2px solid var(--gris-moyen);
-            transform: rotate(45deg);
-        }
-
-        .detail {
-            margin-top: 16px;
-            animation: ouvrir 0.4s var(--ease-out-expo);
-            background: var(--blanc);
-            border: 1px solid var(--gris-moyen);
-            border-radius: 18px;
-            padding: 32px;
-        }
-
-        .detail h3 {
-            font-family: var(--font-display);
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--bleu-fonce);
-            margin-bottom: 18px;
-        }
-
-        .detail ul { list-style: none; padding: 0; margin: 0; }
-
-        .detail li {
-            display: grid;
-            grid-template-columns: auto minmax(0, 1fr) auto auto;
-            gap: 12px;
-            align-items: center;
-            padding: 12px 0;
-            border-top: 1px solid var(--gris-clair);
-            font-size: 15px;
-        }
-
-        .puce {
-            font-size: 12px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-
-        .puce.facon-puce { background: var(--gris-clair); color: var(--bleu-fonce); }
-        .puce.service { background: var(--t-vert); color: var(--encre); }
-        .puce.rodage { background: var(--t-bleu); color: var(--bleu-fonce); }
-        .puce.essai { background: var(--t-mauve); color: var(--mauve-deep); }
-        .puce.etude { border: 1px dashed var(--gris-moyen); color: var(--texte); opacity: 0.8; }
-
-        @keyframes ouvrir { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
-
-        .chaine .detail, .socle .detail { grid-column: 1 / -1; margin-top: 0; }
-
-        @media (prefers-reduced-motion: reduce) { .detail { animation: none; } }
-
-        .garde {
-            background: var(--blanc);
-            padding: 90px 0;
-        }
-
-        .garde ul {
-            list-style: none;
-            padding: 0;
-            margin-top: 32px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 14px;
-        }
-
-        .garde li {
-            padding: 18px 20px;
-            border: 1px dashed var(--mauve);
-            border-radius: 14px;
-            font-size: 15px;
-            line-height: 1.6;
-        }
-
-        .garde-titre {
-            margin-top: 32px;
-            font-size: 17px;
-            color: var(--mauve-deep);
-        }
-
-        .garde .garde-titre + ul { margin-top: 14px; }
-
-        .garde li::before { content: 'Jamais : '; font-weight: 700; color: var(--mauve-deep); }
-
-        .ou-en-est {
-            margin-top: 40px;
-            padding: 24px 28px;
-            border-left: 4px solid var(--mauve);
-            background: var(--gris-clair);
-            border-radius: 0 12px 12px 0;
-            font-size: 15px;
-            line-height: 1.7;
-        }
-
-        .ou-en-est p + p { margin-top: 8px; }
-
-        @media (max-width: 1080px) {
-            .chaine { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-            .chaine .famille::after { display: none; }
-            .facons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .recit-grille { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-        }
-
-        @media (max-width: 640px) {
-            .chaine, .socle, .facons { grid-template-columns: minmax(0, 1fr); }
-            .detail { padding: 22px 18px; }
-            .detail li { grid-template-columns: auto minmax(0, 1fr); }
-            .detail li .puce { grid-column: 2; justify-self: start; }
-            .recit-texte { text-align: left; }
-            .demande { grid-template-columns: minmax(0, 1fr); }
-            .demande span { justify-self: start; }
-        }
-    </style>
 </head>
 
 <body>
@@ -409,7 +27,7 @@
                     <li><a href="index.html">Accueil</a></li>
                     <li><a href="a-propos.html">Mes expériences</a></li>
                     <li><a href="offres.html">Offres</a></li>
-                    <li><a class="btn btn-menu" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Prendre rendez-vous</a></li>
+                    <li><a class="btn btn-principal btn-menu" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Prendre rendez-vous</a></li>
                 </ul>
             </nav>
         </div>
@@ -418,13 +36,13 @@
     <main id="contenu">
 
     <!-- HERO -->
-    <section class="hero-luna">
-        <div class="container">
-            <div class="section-label">Le labo Bon Impact</div>
+    <section class="hero-luna sec">
+        <div class="wrap">
+            <p class="sous-titre">Le labo Bon Impact</p>
             <h1>Luna, au fil de la vente</h1>
-            <p>Ce que l'assistante IA de Bon Impact fait pour moi, étape par étape de la vente, et ce qui est
+            <p class="chapeau">Ce que l'assistante IA de Bon Impact fait pour moi, étape par étape de la vente, et ce qui est
                 encore en chantier.</p>
-            <div class="frise" aria-hidden="true">
+            <div class="etapes" aria-hidden="true">
                 <span>Connaître son marché</span><i></i><span>Prospecter</span><i></i><span>Qualifier</span><i></i>
                 <span>Proposer</span><i></i><span>Négocier</span><i></i><span>Conclure</span><i></i>
                 <span>Suivre et fidéliser</span>
@@ -433,10 +51,10 @@
     </section>
 
     <!-- RÉCIT -->
-    <section class="recit">
-        <div class="container">
-            <div class="section-label">La démarche</div>
-            <h2 class="section-title">Une IA utile ne répond pas à tout de la même façon</h2>
+    <section class="recit sec">
+        <div class="wrap">
+            <p class="sous-titre">La démarche</p>
+            <h2>Une IA utile ne répond pas à tout de la même façon</h2>
             <div class="recit-grille">
             <div class="recit-texte reveal">
                 <p>Depuis la fin de l'été 2026, je construis Luna pour mon propre travail commercial.</p>
@@ -457,27 +75,27 @@
             </div>
             </div>
             <div class="facons">
-                <div class="facon reveal" style="--c: var(--f-code)">
+                <div class="facon sh-carre reveal" style="--c: var(--f-code)">
                     <h3>Le code</h3>
                     <p>La réponse est un fait : mes tâches, ce qui attend ma validation. Exact et immédiat, sans
                         faire tourner l'IA.</p>
                 </div>
-                <div class="facon reveal" style="--c: var(--f-conversation)">
+                <div class="facon sh-rond reveal" style="--c: var(--f-conversation)">
                     <h3>La conversation</h3>
                     <p>Il faut juger ou conseiller. L'IA raisonne à partir de mes méthodes et de mes dossiers.</p>
                     <span class="tech">RAG</span>
                 </div>
-                <div class="facon reveal" style="--c: var(--f-competence)">
+                <div class="facon sh-feuille reveal" style="--c: var(--f-competence)">
                     <h3>La compétence</h3>
                     <p>Une procédure complète pour une tâche qui revient : bâtir le plan d'une lettre d'infos,
-                        préparer un rendez-vous, relancer un prospect. Le résultat est vérifié avant de m'arriver.</p>
+                        préparer un rendez-vous, relancer un prospect. Le code en contrôle la forme avant qu'il m'arrive ; je relis le fond.</p>
                     <span class="tech">Skill</span>
                 </div>
-                <div class="facon reveal" style="--c: var(--f-ecran)">
+                <div class="facon sh-losange reveal" style="--c: var(--f-ecran)">
                     <h3>L'écran</h3>
                     <p>Voir ou valider beaucoup d'un coup : un tableau fait mieux qu'une conversation.</p>
                 </div>
-                <div class="facon reveal" style="--c: var(--f-agent)">
+                <div class="facon sh-anneau reveal" style="--c: var(--f-agent)">
                     <h3>L'agent</h3>
                     <p>Agir à l'extérieur ou à heure fixe, toujours après ma validation. À l'étude.</p>
                     <span class="tech">MCP / API</span>
@@ -486,49 +104,53 @@
         </div>
     </section>
 
+    <div class="vague" aria-hidden="true" style="background:var(--papier);color:var(--t-bleu)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 30C240 0 480 70 760 40S1220 10 1440 50V80H0Z" fill="currentColor"/></svg></div>
+
     <!-- CARTE -->
-    <section class="carte" id="carte">
-        <div class="container">
-            <div class="section-label">La carte</div>
-            <h2 class="section-title">Chaque étape de la vente, et qui s'en charge</h2>
-            <div class="section-subtitle">Chaque carré est un usage. Sa couleur dit qui y répond aujourd’hui, ou qui y répondra ; un carré
-                vide, un usage encore à l'étude. Choisissez une étape pour voir le détail.</div>
+    <section class="carte-luna sec fond-bleu" id="carte">
+        <div class="wrap">
+            <p class="sous-titre">La carte</p>
+            <h2>Chaque étape de la vente, et qui s'en charge</h2>
+            <p>Chaque carré est un usage. Sa couleur dit qui y répond aujourd’hui, ou qui y répondra ; un carré
+                vide, un usage encore à l'étude. Choisissez une étape pour voir le détail.</p>
             <div class="carte-aide" id="aide"></div>
 
-            <div class="bande">En continu</div>
+            <p class="bande sous-titre">En continu</p>
             <div id="haut"></div>
-            <div class="bande">La vente, étape par étape</div>
+            <p class="bande sous-titre">La vente, étape par étape</p>
             <div class="chaine" id="chaine"></div>
-            <div class="bande">Au quotidien</div>
+            <p class="bande sous-titre">Au quotidien</p>
             <div class="socle" id="socle"></div>
         </div>
     </section>
 
+    <div class="vague" aria-hidden="true" style="background:var(--t-bleu);color:var(--papier)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 45C220 5 500 75 780 35S1220 10 1440 50V80H0Z" fill="currentColor"/></svg></div>
+
     <!-- GARDE-FOUS -->
-    <section class="garde">
-        <div class="container">
-            <div class="section-label">Les garde-fous</div>
-            <h2 class="section-title">Ce que Luna ne fait pas</h2>
-            <div class="section-subtitle">Ces limites ne dépendent pas de la bonne volonté de l'IA.</div>
-            <h3 class="garde-titre">Tenu par le code</h3>
+    <section class="garde sec">
+        <div class="wrap">
+            <p class="sous-titre">Les garde-fous</p>
+            <h2>Ce que Luna ne fait pas</h2>
+            <p>Ces limites ne dépendent pas de la bonne volonté de l'IA.</p>
+            <h3 class="garde-titre ts-rubrique">Tenu par le code</h3>
             <ul id="garde"></ul>
-            <h3 class="garde-titre">Tenu par ma relecture</h3>
+            <h3 class="garde-titre ts-rubrique">Tenu par ma relecture</h3>
             <ul id="garde-relecture"></ul>
-            <div class="ou-en-est reveal">
+            <div class="ou-en-est encadre fond-vert reveal">
                 <p>Aujourd'hui outil interne de Bon Impact ; une version pour d'autres structures est à l'étude.
-                    Luna est en construction : elle n'agit pas encore seule à l'extérieur.</p>
-                <p>Carte à jour au <span id="date-carte">13 novembre 2026</span>.</p>
+                    Luna est en construction : elle n'agit pas encore à l'extérieur.</p>
+                <p>Carte à jour au <span id="date-carte">2 décembre 2026</span>.</p>
             </div>
         </div>
     </section>
 
     <!-- CTA -->
-    <section class="cta-section">
-        <div class="container">
-            <div class="cta-inner reveal">
+    <section class="final sec">
+        <div class="wrap">
+            <div class="reveal">
                 <h2>Et chez vous, qui devrait répondre ?</h2>
-                <p>Parlons de vos usages lors d'un appel gratuit de 30 minutes. Sans engagement.</p>
-                <a href="https://cal.com/bonimpact/appel-decouverte" data-rdv class="btn-cta">Réserver mon appel gratuit</a>
+                <p>Parlons de vos usages lors d'un appel gratuit de 30 minutes. Sans engagement.</p>
+                <a href="https://cal.com/bonimpact/appel-decouverte" data-rdv class="btn btn-principal">Réserver mon appel gratuit</a>
             </div>
         </div>
     </section>
@@ -541,7 +163,7 @@
         <div class="wrap">
             <div class="foot-grid">
                 <nav aria-label="Navigation du pied de page">
-                    <h2>Navigation</h2>
+                    <h2 class="sous-titre">Navigation</h2>
                     <ul>
                         <li><a href="index.html">Accueil</a></li>
                         <li><a href="a-propos.html">Mes expériences</a></li>
@@ -550,13 +172,13 @@
                     </ul>
                 </nav>
                 <div>
-                    <h2>Le labo</h2>
+                    <h2 class="sous-titre">Le labo</h2>
                     <ul>
                         <li><a href="luna.html">Luna</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h2>Contact</h2>
+                    <h2 class="sous-titre">Contact</h2>
                     <ul>
                         <li>Jérémie Seguin</li>
                         <li><a href="mailto:jeremie.seguin@bonimpact.bzh">jeremie.seguin@bonimpact.bzh</a></li>
@@ -565,17 +187,18 @@
                 </div>
             </div>
             <p class="sig">Donnez de l'impact à vos actions commerciales</p>
-            <p class="copy">© <span data-current-year>2026</span> Bon Impact · <a href="mentions-legales.html">Mentions légales</a></p>
+            <p class="copy petit">© <span data-current-year>2026</span> Bon Impact · <a href="mentions-legales.html">Mentions légales</a></p>
         </div>
     </footer>
 
 
-    <script src="luna-donnees.js?v=2026-12-01b"></script>
+    <script src="luna-donnees.js?v=2026-12-02a"></script>
     <script>
         (function () {
             'use strict';
 
             var DONNEES = window.LUNA;
+            var SH = { 'Code': 'sh-carre', 'Conversation': 'sh-rond', 'Compétence': 'sh-feuille', 'Écran': 'sh-losange', 'Agent': 'sh-anneau' };
             var FACONS = {
                 'Code': ['--f-code', 'Le code'], 'Conversation': ['--f-conversation', 'La conversation'],
                 'Compétence': ['--f-competence', 'Une compétence'], 'Écran': ['--f-ecran', "L'écran"],
@@ -591,11 +214,11 @@
             var echap = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
             var de = function (nom) { return DONNEES.usages.filter(function (u) { return u.etape === nom; }); };
             var point = function (u) {
-                return '<i class="point' + (u.etat === "À l'étude" ? ' etude' : '') + '" style="--c: var(' + FACONS[u.mieux][0] + ')" title="' + echap(u.usage) + '"></i>';
+                return '<i class="point ' + SH[u.mieux] + (u.etat === "À l'étude" ? ' etude' : '') + '" style="--c: var(' + FACONS[u.mieux][0] + ')" title="' + echap(u.usage) + '"></i>';
             };
 
             document.getElementById('aide').innerHTML = Object.keys(FACONS).map(function (k) {
-                return '<span><i class="point" style="--c: var(' + FACONS[k][0] + ')"></i>' + FACONS[k][1] + '</span>';
+                return '<span><i class="point ' + SH[k] + '" style="--c: var(' + FACONS[k][0] + ')"></i>' + FACONS[k][1] + '</span>';
             }).join('') + '<span><i class="point etude" style="--c: var(--bleu-fonce)"></i>À l\'étude</span>';
 
             function zoneDe(nom) {
@@ -664,8 +287,8 @@
             document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
         })();
     </script>
-    <script src="annees.js?v=2026-12-01b"></script>
-    <script src="rdv.js?v=2026-12-01b"></script>
+    <script src="annees.js?v=2026-12-02a"></script>
+    <script src="rdv.js?v=2026-12-02a"></script>
 </body>
 
 </html>

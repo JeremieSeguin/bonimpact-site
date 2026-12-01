@@ -1,5 +1,5 @@
 /**
- * Les usages de Luna, version publique de la carte des usages (13 novembre 2026).
+ * Les usages de Luna, version publique de la carte des usages (2 décembre 2026).
  * Une seule source : luna.html et les encarts de l'accueil et de Mes expériences.
  * mieux : qui y répond (Code, Conversation, Compétence, Écran, Agent) ; etat : En service,
  * En rodage, En essai, À l'étude.
@@ -133,7 +133,7 @@ window.LUNA = {
    "etat": "En service"
   },
   {
-   "usage": "Marquer une affaire gagnée ou perdue, avec sa raison",
+   "usage": "Marquer une affaire gagnée ou perdue",
    "etape": "Conclure",
    "mieux": "Conversation",
    "etat": "En rodage"
@@ -229,7 +229,7 @@ window.LUNA = {
    "etat": "En service"
   },
   {
-   "usage": "Régler Luna (casquettes, réponses immédiates)",
+   "usage": "Régler Luna (casquettes, compétences, réponses immédiates)",
    "etape": "Faire vivre Luna",
    "mieux": "Écran",
    "etat": "En service"
@@ -262,7 +262,7 @@ window.LUNA = {
    "usage": "Garder une façon de faire comme compétence",
    "etape": "Faire vivre Luna",
    "mieux": "Compétence",
-   "etat": "À l'étude"
+   "etat": "En rodage"
   },
   {
    "usage": "Basculer sur le bon espace",
@@ -273,7 +273,7 @@ window.LUNA = {
  ],
  "garde": [
   "Envoyer un message sans que je l'aie validé",
-  "Publier seule sur un réseau social",
+  "Publier sur un réseau social",
   "Effacer une donnée sans retour possible : elle archive",
   "Lire les données d'une autre structure"
  ],
