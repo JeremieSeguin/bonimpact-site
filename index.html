@@ -11,7 +11,7 @@
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="style.css?v=2026-12-01b">
+    <link rel="stylesheet" href="style.css?v=2026-12-02a">
 </head>
 
 <body>
@@ -26,7 +26,7 @@
                     <li><a href="index.html" aria-current="page">Accueil</a></li>
                     <li><a href="a-propos.html">Mes expériences</a></li>
                     <li><a href="offres.html">Offres</a></li>
-                    <li><a class="btn btn-menu" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Prendre rendez-vous</a></li>
+                    <li><a class="btn btn-principal btn-menu" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Prendre rendez-vous</a></li>
                 </ul>
             </nav>
         </div>
@@ -37,11 +37,10 @@
         <section class="hero sec" aria-labelledby="h1">
             <div class="wrap hero-in">
                 <div class="hero-txt">
-                    <p class="kick">Bon Impact · à Rennes, pour les structures à impact</p>
                     <h1 id="h1">J'accompagne les <span class="mot">structures à impact</span> (associations, coopératives, entreprises de l'ESS, services publics) dans leur développement, et à tirer de l'IA <span class="mot2">ce qui est utile</span>.</h1>
-                    <p class="ligne">Jérémie Seguin, Rennes</p>
+                    <p class="chapeau">Jérémie Seguin, Rennes</p>
                     <div class="actions">
-                        <a class="btn btn-main" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit</a>
+                        <a class="btn btn-principal" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit</a>
                         <a class="lien" href="offres.html">Voir les offres</a>
                     </div>
                 </div>
@@ -53,48 +52,47 @@
                 </div>
             </div>
         </section>
-        <div class="vague" aria-hidden="true" style="background:var(--bg-hero);color:var(--bg-chiffres)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 50C200 90 420 10 700 40S1200 80 1440 30V80H0Z" fill="currentColor"/></svg></div>
+        <div class="vague" aria-hidden="true" style="background:var(--papier);color:var(--bleu-fonce)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 50C200 90 420 10 700 40S1200 80 1440 30V80H0Z" fill="currentColor"/></svg></div>
 
         <!-- 3. CHIFFRES -->
         <section class="chiffres sombre" aria-label="Quelques chiffres">
             <div class="wrap">
                 <ul class="stats">
-                    <li><b data-years-since="2015-09">11</b><span>Années d'expérience</span></li>
-                    <li><b>20+</b><span>Comptes clients adressés</span></li>
-                    <li><b>25</b><span>Consultant·es IT que je dirigeais chez ALTEN</span></li>
-                    <li><b>3</b><span>Univers : grands comptes, service public, économie sociale et solidaire</span></li>
+                    <li><span class="chiffre" data-years-since="2015-09">11</span><span>Années d'expérience</span></li>
+                    <li><span class="chiffre">20+</span><span>Comptes clients adressés</span></li>
+                    <li><span class="chiffre">25</span><span>Consultant·es IT que je dirigeais chez ALTEN</span></li>
+                    <li><span class="chiffre">3</span><span>Univers : grands comptes, service public, économie sociale et solidaire</span></li>
                 </ul>
             </div>
         </section>
-        <div class="vague" aria-hidden="true" style="background:var(--bg-chiffres);color:var(--bg-cas)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 40C300 80 520 0 800 30S1240 70 1440 20V80H0Z" fill="currentColor"/></svg></div>
+        <div class="vague" aria-hidden="true" style="background:var(--bleu-fonce);color:var(--t-vert)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 40C300 80 520 0 800 30S1240 70 1440 20V80H0Z" fill="currentColor"/></svg></div>
 
         <!-- 4. CAS CONCRET -->
-        <section class="cas sec" aria-labelledby="cas-t">
+        <section class="cas sec fond-vert" aria-labelledby="cas-t">
             <div class="wrap">
                 <div class="cas-tete">
-                    <p class="kick">Une histoire vraie</p>
                     <h2 id="cas-t">Mon Diag Artif</h2>
                     <p class="cas-periode">Déc. 2022 – mars 2026</p>
-                    <p class="cas-sous">Service public numérique du Ministère de la transition écologique. Ma mission : chargé de déploiement.</p>
+                    <p class="chapeau">Service public numérique de la Fabrique numérique du ministère de la Transition écologique (beta.gouv). Ma mission : chargé de déploiement.</p>
                 </div>
                 <div class="cas-corps">
                     <div class="cas-item cas-probleme">
-                        <h3>Problème</h3>
+                        <h3 class="ts-rubrique">Problème</h3>
                         <p>Les collectivités devaient établir une trajectoire de sobriété foncière (loi « Zéro artificialisation nette ») sans savoir mesurer leur consommation d'espaces naturels, agricoles et forestiers (NAF). Le service public conçu pour les y aider devait encore trouver ses utilisateurs et prouver son utilité.</p>
                     </div>
                     <div class="cas-item cas-fait">
-                        <h3>Ce que j'ai fait</h3>
+                        <h3 class="ts-rubrique">Ce que j'ai fait</h3>
                         <p>J'ai appliqué le cadre AARRI (Acquisition, Activation, Rétention, Référence, Impact) : prospection avec un CRM, webinaires de présentation, lettre d'information, partenariats (ADEME, CNFPT, AMRF), mise en place et suivi d'indicateurs d'impact.</p>
                     </div>
                     <div class="cas-item cas-resultat sombre">
-                        <h3>Résultats du service, auxquels j'ai contribué (mars 2026)</h3>
+                        <h3 class="ts-rubrique">Résultats du service, auxquels j'ai contribué (mars 2026)</h3>
                         <ul class="cas-chiffres">
-                            <li><b>≈ 50 000</b> visites par an (2024-2025)</li>
-                            <li><b>160 000+</b> diagnostics réalisés</li>
-                            <li><b>+2 000 ha</b> déclarés préservés par les collectivités (déclaratif, mars 2026)</li>
+                            <li><span class="chiffre">≈ 50 000</span>visites par an (2024-2025)</li>
+                            <li><span class="chiffre">160 000+</span>diagnostics réalisés</li>
+                            <li><span class="chiffre">+2 000 ha</span>déclarés préservés par les collectivités (déclaratif, mars 2026)</li>
                         </ul>
                     </div>
-                    <figure class="cas-cit">
+                    <figure class="citation">
                         <blockquote>
                             <p>« Jérémie a mené le déploiement du produit de la phase de construction à l'outil qui fait référence. De centaines de collectivités à plus de 75 % des territoires français couverts, il a identifié les relais de déploiement et activé une diversité de canaux pour créer les conditions de prise en main de l'outil. Je recommande Jérémie pour son écoute des utilisateurs, son engagement à porter leurs besoins auprès de l'équipe et sa pédagogie pour transformer des sujets complexes en informations actionnables. »</p>
                         </blockquote>
@@ -103,106 +101,104 @@
                 </div>
             </div>
         </section>
-        <div class="vague" aria-hidden="true" style="background:var(--bg-cas);color:var(--bg-appel)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 30C240 0 480 70 760 40S1220 10 1440 50V80H0Z" fill="currentColor"/></svg></div>
+        <div class="vague" aria-hidden="true" style="background:var(--t-vert);color:var(--t-mauve)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 30C240 0 480 70 760 40S1220 10 1440 50V80H0Z" fill="currentColor"/></svg></div>
 
-        <!-- 5. APPEL DE 30 MINUTES -->
-        <section class="appel sec" aria-labelledby="appel-t">
-            <div class="wrap appel-in">
-                <div>
-                    <p class="kick">Prenons le temps</p>
+        <!-- 5. APPEL DE 30 MINUTES : frise A -->
+        <section class="appel sec fond-mauve" aria-labelledby="appel-t">
+            <div class="wrap">
+                <div class="sec-tete">
+                    <p class="sous-titre">Prenons le temps</p>
                     <h2 id="appel-t">Trente minutes pour y voir clair</h2>
                 </div>
-                <div>
-                    <ol class="appel-lignes">
-                        <li>Audit de votre activité : où vous en êtes et ce qui coince.</li>
-                        <li>Je vous dis ce que je ferais, ou que je ne suis pas la bonne personne.</li>
-                        <li>Vous repartez avec une piste, sans engagement.</li>
-                    </ol>
-                    <a class="btn btn-main" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver mon appel gratuit</a>
-                </div>
+                <ol class="frise" role="list">
+                    <li><p class="t"><span class="sr">Étape 1 : </span>Votre situation</p><p>Vous me racontez où vous en êtes et ce qui coince.</p></li>
+                    <li><p class="t"><span class="sr">Étape 2 : </span>Mon avis franc</p><p>Je vous dis ce que je ferais, ou que je ne suis pas la bonne personne.</p></li>
+                    <li><p class="t"><span class="sr">Étape 3 : </span>Une piste</p><p>Vous repartez avec une première piste, sans engagement.</p>
+                        <p class="cta"><a class="btn btn-principal" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver mon appel gratuit</a></p></li>
+                </ol>
             </div>
         </section>
-        <div class="vague" aria-hidden="true" style="background:var(--bg-appel);color:var(--bg-offres)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 20C260 70 520 10 800 50S1240 0 1440 40V80H0Z" fill="currentColor"/></svg></div>
+        <div class="vague" aria-hidden="true" style="background:var(--t-mauve);color:var(--papier)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 20C260 70 520 10 800 50S1240 0 1440 40V80H0Z" fill="currentColor"/></svg></div>
 
         <!-- 6. OFFRES -->
         <section class="offres sec" aria-labelledby="offres-t">
             <div class="wrap">
                 <div class="sec-tete">
-                    <p class="kick">Mes quatre offres</p>
+                    <p class="sous-titre">Mes quatre offres</p>
                     <h2 id="offres-t">Partez de ce qui vous gêne</h2>
-                    <p class="intro">Pas de catalogue : une porte d'entrée pour chaque situation.</p>
+                    <p class="chapeau">Pas de catalogue : une porte d'entrée pour chaque situation.</p>
                 </div>
                 <div class="offres-liste">
                     <article class="offre">
-                        <span class="num" aria-hidden="true">1</span>
+                        <span class="chiffre" aria-hidden="true">1</span>
                         <h3>Cadrage stratégique et passage à l'échelle</h3>
                         <p class="pb"><span class="sr">Le problème : </span>« Je lance un projet ou je change d'échelle, et je ne sais pas si mon modèle tient. »</p>
                         <dl>
-                            <div><dt>Pour qui</dt><dd>Projets en lancement, structures qui changent d'échelle.</dd></div>
-                            <div><dt>Format</dt><dd>Diagnostic, ateliers de travail, enquête terrain si nécessaire, restitution.</dd></div>
-                            <div><dt>Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
+                            <div><dt class="sous-titre">Pour qui</dt><dd>Projets en lancement, structures qui changent d'échelle.</dd></div>
+                            <div><dt class="sous-titre">Format</dt><dd>Diagnostic, ateliers de travail, enquête terrain si nécessaire, restitution.</dd></div>
+                            <div><dt class="sous-titre">Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
                         </dl>
                         <p class="liens"><a class="lien" href="offres.html#offre-1">Voir l'offre<span class="sr"> Cadrage stratégique et passage à l'échelle</span> →</a></p>
                     </article>
                     <article class="offre">
-                        <span class="num" aria-hidden="true">2</span>
+                        <span class="chiffre" aria-hidden="true">2</span>
                         <h3>Pilotage et métriques</h3>
                         <p class="pb"><span class="sr">Le problème : </span>« Je pilote à l'intuition : mes chiffres ne me disent pas si ça marche. »</p>
                         <dl>
-                            <div><dt>Pour qui</dt><dd>Structures qui veulent piloter sérieusement.</dd></div>
-                            <div><dt>Format</dt><dd>Ateliers sur les indicateurs, tableaux de bord, formation à leur lecture.</dd></div>
-                            <div><dt>Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
+                            <div><dt class="sous-titre">Pour qui</dt><dd>Structures qui veulent piloter sérieusement.</dd></div>
+                            <div><dt class="sous-titre">Format</dt><dd>Ateliers sur les indicateurs, tableaux de bord, formation à leur lecture.</dd></div>
+                            <div><dt class="sous-titre">Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
                         </dl>
                         <p class="liens"><a class="lien" href="offres.html#offre-2">Voir l'offre<span class="sr"> Pilotage et métriques</span> →</a></p>
                     </article>
                     <article class="offre">
-                        <span class="num" aria-hidden="true">3</span>
+                        <span class="chiffre" aria-hidden="true">3</span>
                         <h3>Développement commercial et Growth marketing</h3>
                         <p class="pb"><span class="sr">Le problème : </span>« Ma stratégie est claire, mais les rendez-vous et les ventes ne suivent pas. »</p>
                         <dl>
-                            <div><dt>Pour qui</dt><dd>Structures qui veulent accélérer.</dd></div>
-                            <div><dt>Format</dt><dd>Plan d'actions priorisé, mise en œuvre directe ou co-pilotage, suivi des résultats.</dd></div>
-                            <div><dt>Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
+                            <div><dt class="sous-titre">Pour qui</dt><dd>Structures qui veulent accélérer.</dd></div>
+                            <div><dt class="sous-titre">Format</dt><dd>Plan d'actions priorisé, mise en œuvre directe ou co-pilotage, suivi des résultats.</dd></div>
+                            <div><dt class="sous-titre">Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
                         </dl>
                         <p class="liens"><a class="lien" href="offres.html#offre-3">Voir l'offre<span class="sr"> Développement commercial et Growth marketing</span> →</a></p>
                     </article>
                     <article class="offre">
-                        <span class="num" aria-hidden="true">4</span>
+                        <span class="chiffre" aria-hidden="true">4</span>
                         <h3>IA sur mesure</h3>
                         <p class="long">Adaptons l'IA à votre développement commercial</p>
                         <p class="pb"><span class="sr">Le problème : </span>« Je perds du temps commercial, et je ne sais ni où l'IA m'aiderait ni ce qu'elle ferait de mes données. »</p>
                         <dl>
-                            <div><dt>Pour qui</dt><dd>Structures à impact qui veulent s'outiller d'IA en sachant ce qui sort de chez elles, sans trahir leurs valeurs.</dd></div>
-                            <div><dt>Format</dt><dd>Diagnostic court, puis mise en œuvre lot par lot avec votre équipe.</dd></div>
-                            <div><dt>Durée</dt><dd>Diagnostic de 2 à 3 jours</dd></div>
+                            <div><dt class="sous-titre">Pour qui</dt><dd>Structures à impact qui veulent s'outiller d'IA en sachant ce qui sort de chez elles, sans trahir leurs valeurs.</dd></div>
+                            <div><dt class="sous-titre">Format</dt><dd>Diagnostic court, puis mise en œuvre lot par lot avec votre équipe.</dd></div>
+                            <div><dt class="sous-titre">Durée</dt><dd>Diagnostic de 2 à 3 jours</dd></div>
                         </dl>
-                        <p class="liens"><a class="lien" href="offres.html#offre-4">Voir l'offre<span class="sr"> IA sur mesure</span> →</a><a class="lien" href="#pilote">Le pilote à 3 structures ↓</a></p>
+                        <p class="liens"><a class="lien" href="offres.html#offre-4">Voir l'offre<span class="sr"> IA sur mesure</span> →</a><a class="lien" href="#pilote">Le pilote à 3 structures ↓</a></p>
                     </article>
                 </div>
             </div>
         </section>
-        <div class="vague" aria-hidden="true" style="background:var(--bg-offres);color:var(--bg-garantie)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 55C240 10 520 80 800 35S1200 20 1440 60V80H0Z" fill="currentColor"/></svg></div>
+        <div class="vague" aria-hidden="true" style="background:var(--papier);color:var(--t-bleu)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 55C240 10 520 80 800 35S1200 20 1440 60V80H0Z" fill="currentColor"/></svg></div>
 
         <!-- 7. L'IA COMME GARANTIE (id « labo » gardé pour les anciens liens) -->
-        <section class="garantie sec" id="labo" aria-labelledby="gar-t">
+        <section class="garantie sec fond-bleu" id="labo" aria-labelledby="gar-t">
             <div class="wrap">
                 <div class="sec-tete">
-                    <p class="kick">Ce que je promets</p>
+                    <p class="sous-titre">Ce que je promets</p>
                     <h2 id="gar-t">Une IA qui reste à sa place</h2>
                 </div>
                 <ul class="engs">
-                    <li class="eng eng-1"><h3>L'IA prépare, vous décidez</h3><p>Rien ne part vers vos clients sans la validation d'une personne de votre équipe.</p></li>
-                    <li class="eng eng-2"><h3>Vous savez ce qui part chez un fournisseur</h3><p>Je vous dis ce qui est envoyé à un fournisseur d'IA, et je travaille avec les outils que vous avez ou choisissez.</p></li>
-                    <li class="eng eng-3"><h3>Une IA à la taille du besoin</h3><p>Là où l'IA ne sert à rien, je vous le dis ; là où elle sert, nous comparons ensemble des outils de taille différente, avec ce que l'on sait de leur consommation, et ce que l'on n'en sait pas.</p></li>
+                    <li class="eng eng-1"><h3 class="ts-rubrique">L'IA prépare, vous décidez</h3><p>Rien ne part vers vos clients sans la validation d'une personne de votre équipe.</p></li>
+                    <li class="eng eng-2"><h3 class="ts-rubrique">Vous savez ce qui part chez un fournisseur</h3><p>Je vous dis ce qui est envoyé à un fournisseur d'IA, et je travaille avec les outils que vous avez ou choisissez.</p></li>
+                    <li class="eng eng-3"><h3 class="ts-rubrique">Une IA à la taille du besoin</h3><p>Là où l'IA ne sert à rien, je vous le dis ; là où elle sert, nous comparons ensemble des outils de taille différente, avec ce que l'on sait de leur consommation, et ce que l'on n'en sait pas.</p></li>
                 </ul>
                 <div class="garantie-bas">
-                    <div class="pilote" id="pilote">
-                        <h3>Le pilote : 3 structures</h3>
-                        <p>Je recherche 3 structures pilotes, à conditions préférentielles, en échange d'un retour d'expérience.</p>
+                    <div class="pilote encadre encadre--pilote" id="pilote">
+                        <h3 class="ts-rubrique">Le pilote : 3 structures</h3>
+                        <p>Je recherche 3 structures pilotes, à conditions préférentielles, en échange d'un retour d'expérience.</p>
                         <a class="lien" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>En parler lors d'un appel</a>
                     </div>
                     <div class="preuves">
-                        <h3>Chez moi d'abord</h3>
+                        <h3 class="ts-rubrique">Chez moi d'abord</h3>
                         <p>J'applique cette méthode à Bon Impact avec Luna, l'assistante IA que je construis depuis la fin de l'été 2026. C'est aujourd'hui un outil interne ; une version pour d'autres structures est à l'étude.</p>
                         <ul>
                             <li><a class="lien" href="luna.html">Luna, au fil de la vente →</a></li>
@@ -211,44 +207,43 @@
                 </div>
             </div>
         </section>
-        <div class="vague" aria-hidden="true" style="background:var(--bg-garantie);color:var(--bg-parcours)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 30C300 70 540 0 820 40S1240 70 1440 25V80H0Z" fill="currentColor"/></svg></div>
+        <div class="vague" aria-hidden="true" style="background:var(--t-bleu);color:var(--papier)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 30C300 70 540 0 820 40S1240 70 1440 25V80H0Z" fill="currentColor"/></svg></div>
 
         <!-- 8. PARCOURS -->
         <section class="parcours sec" id="parcours" aria-labelledby="par-t">
             <div class="wrap">
                 <div class="sec-tete">
-                    <p class="kick">D'où je viens</p>
+                    <p class="sous-titre">D'où je viens</p>
                     <h2 id="par-t">Des équipes techniques aux coopératives</h2>
                 </div>
                 <div class="par-liste">
                     <article class="par par-1">
-                        <p class="par-dates">Sept. 2015 – nov. 2020</p>
+                        <p class="dates">Sept. 2015 – nov. 2020</p>
                         <h3>ALTEN</h3>
-                        <p class="par-role">Développeur, product owner, ingénieur d'affaires, puis responsable d'agence.</p>
-                        <p>Responsable d'une agence de 25 consultant·es en technologies de l'information : développement de portefeuille client, prospection, closing, recrutement et management.</p>
+                        <p>Développeur puis product owner, puis côté commercial à partir de déc. 2017 : ingénieur d'affaires, puis responsable d'agence. J'ai fait grandir une équipe jusqu'à 25 consultant·es, chez plus de 20 clients.</p>
                     </article>
                     <article class="par par-2">
-                        <p class="par-dates">Depuis nov. 2020</p>
+                        <p class="dates">Depuis nov. 2020</p>
                         <h3>Breizhicoop <span class="etiquette">engagement</span></h3>
-                        <p class="par-role">Engagement dans une épicerie coopérative rennaise.</p>
-                        <p>Plus de 1 100 coopérateurs ; trésorier en 2022-2023 (budget prévisionnel sur 3 ans, subventions), bénévole épicier depuis 2020.</p>
+                        <p class="fort">Engagement dans une épicerie coopérative rennaise.</p>
+                        <p>Plus de 1 100 coopérateurs ; trésorier en 2022-2023 (budget prévisionnel sur 3 ans, subventions), bénévole épicier depuis 2020.</p>
                     </article>
                 </div>
                 <p><a class="lien" href="a-propos.html">Voir toutes mes expériences →</a></p>
             </div>
         </section>
-        <div class="vague" aria-hidden="true" style="background:var(--bg-parcours);color:var(--bg-final)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 45C220 5 500 75 780 35S1220 10 1440 50V80H0Z" fill="currentColor"/></svg></div>
+        <div class="vague" aria-hidden="true" style="background:var(--papier);color:var(--bg-final)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 45C220 5 500 75 780 35S1220 10 1440 50V80H0Z" fill="currentColor"/></svg></div>
 
         <!-- 9. APPEL FINAL -->
         <section class="final sec" aria-labelledby="fin-t">
             <div class="wrap final-in">
                 <div>
                     <h2 id="fin-t">Et si on s'appelait ?</h2>
-                    <p>Un appel gratuit de 30 minutes, sans engagement, pour voir si je peux vous aider.</p>
-                    <a class="btn btn-main" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver mon appel gratuit</a>
+                    <p>Un appel gratuit de 30 minutes, sans engagement, pour voir si je peux vous aider.</p>
+                    <a class="btn btn-principal" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver mon appel gratuit</a>
                 </div>
                 <div class="final-ecrire">
-                    <h3>Vous préférez écrire ?</h3>
+                    <h3 class="ts-rubrique">Vous préférez écrire ?</h3>
                     <p><a class="lien" href="mailto:jeremie.seguin@bonimpact.bzh">jeremie.seguin@bonimpact.bzh</a></p>
                     <p class="donnees"><b>Vos données.</b> Ce site ne dépose aucun cookie et ne charge rien d'un autre site tant que vous n'ouvrez pas la prise de rendez-vous (Cal.com). <a href="mentions-legales.html#rendez-vous">Détails dans les mentions légales</a>.</p>
                 </div>
@@ -262,7 +257,7 @@
         <div class="wrap">
             <div class="foot-grid">
                 <nav aria-label="Navigation du pied de page">
-                    <h2>Navigation</h2>
+                    <h2 class="sous-titre">Navigation</h2>
                     <ul>
                         <li><a href="index.html">Accueil</a></li>
                         <li><a href="a-propos.html">Mes expériences</a></li>
@@ -271,13 +266,13 @@
                     </ul>
                 </nav>
                 <div>
-                    <h2>Le labo</h2>
+                    <h2 class="sous-titre">Le labo</h2>
                     <ul>
                         <li><a href="luna.html">Luna</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h2>Contact</h2>
+                    <h2 class="sous-titre">Contact</h2>
                     <ul>
                         <li>Jérémie Seguin</li>
                         <li><a href="mailto:jeremie.seguin@bonimpact.bzh">jeremie.seguin@bonimpact.bzh</a></li>
@@ -286,12 +281,12 @@
                 </div>
             </div>
             <p class="sig">Donnez de l'impact à vos actions commerciales</p>
-            <p class="copy">© <span data-current-year>2026</span> Bon Impact · <a href="mentions-legales.html">Mentions légales</a></p>
+            <p class="copy petit">© <span data-current-year>2026</span> Bon Impact · <a href="mentions-legales.html">Mentions légales</a></p>
         </div>
     </footer>
 
-    <script src="annees.js?v=2026-12-01b"></script>
-    <script src="rdv.js?v=2026-12-01b"></script>
+    <script src="annees.js?v=2026-12-02a"></script>
+    <script src="rdv.js?v=2026-12-02a"></script>
 </body>
 
 </html>
