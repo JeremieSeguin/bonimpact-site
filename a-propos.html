@@ -10,7 +10,7 @@
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="style.css?v=2026-12-01b">
+    <link rel="stylesheet" href="style.css?v=2026-12-02a">
 </head>
 
 <body>
@@ -25,7 +25,7 @@
                     <li><a href="index.html">Accueil</a></li>
                     <li><a href="a-propos.html" aria-current="page">Mes expériences</a></li>
                     <li><a href="offres.html">Offres</a></li>
-                    <li><a class="btn btn-menu" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Prendre rendez-vous</a></li>
+                    <li><a class="btn btn-principal btn-menu" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Prendre rendez-vous</a></li>
                 </ul>
             </nav>
         </div>
@@ -33,39 +33,50 @@
 
     <main id="contenu">
         <!-- EN-TÊTE -->
-        <section class="exp-tete sec" aria-labelledby="h1">
-            <span class="blob b1" aria-hidden="true"></span>
+        <section class="tete-page sec" aria-labelledby="h1">
+            <span class="blob b1 bleu" aria-hidden="true"></span>
             <div class="wrap">
                 <h1 id="h1">Mes expériences</h1>
-                <p class="intro">Ce que j'ai fait, classé par ce qu'on peut en vérifier.</p>
-                <div class="actions"><a class="btn btn-main" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit de 30 min</a></div>
+                <p class="chapeau">Ce que j'ai fait, classé par ce qu'on peut en vérifier.</p>
+                <div class="actions"><a class="btn btn-principal" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit de 30 min</a></div>
+            </div>
+        </section>
+
+        <!-- 1. IA APPLIQUÉE (texte provisoire, à relire par Jérémie) -->
+        <section class="sec" id="ia-appliquee" aria-labelledby="ia-t">
+            <div class="wrap">
+                <article class="carte carte--vert">
+                    <p class="dates">Depuis avril 2026</p>
+                    <h2 id="ia-t">IA appliquée au développement commercial</h2>
+                    <p>Depuis avril 2026, je me forme chaque jour à l'IA appliquée au développement commercial, sur des cas réels. Depuis la fin de l'été 2026, je construis Luna, l'assistante IA de Bon Impact : un outil interne, qui tourne sur ma machine et prépare sans jamais rien envoyer seul. Ce que j'en apprends nourrit l'offre IA sur mesure.</p>
+                    <p class="liens"><a class="lien" href="luna.html">Luna, au fil de la vente →</a> <a class="lien" href="offres.html#ia">L'offre IA sur mesure →</a></p>
+                </article>
             </div>
         </section>
         <div class="vague" aria-hidden="true" style="background:var(--papier);color:var(--t-vert)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 40C300 80 520 0 800 30S1240 70 1440 20V80H0Z" fill="currentColor"/></svg></div>
 
-        <!-- A. MON DIAG ARTIF, CAS CONCRET -->
-        <section class="cas sec exp-bloc" id="mon-diag-artif" aria-labelledby="mda-t">
+        <!-- 2. MON DIAG ARTIF, CAS CONCRET -->
+        <section class="cas sec fond-vert" id="mon-diag-artif" aria-labelledby="mda-t">
             <div class="wrap">
                 <div class="cas-tete">
-                    <p class="kick">Une histoire vraie</p>
-                    <h2 id="mda-t">Mon Diag Artif · Ministère de la Transition écologique</h2>
+                    <h2 id="mda-t">Mon Diag Artif · ministère de la Transition écologique</h2>
                     <p class="cas-periode">Déc. 2022 – mars 2026 · Chargé de déploiement, mission freelance</p>
-                    <p class="cas-sous">Service public numérique destiné en priorité aux collectivités et aux services de l'État. Lancé en 2021 en start-up d'État.</p>
-                    <ol class="frise-mda" id="frise-mon-diag-artif" aria-label="Frise du service">
-                        <li><b>2021</b>Lancement en start-up d'État</li>
-                        <li class="ma-mission"><b>Déc. 2022 – mars 2026</b>Ma mission : déploiement, indicateurs d'impact, adoption</li>
-                        <li><b>2026</b>Repris par le Cerema et l'IGN. Service pérennisé.</li>
-                    </ol>
+                    <p class="chapeau">Service public numérique destiné en priorité aux collectivités et aux services de l'État. Lancé en 2021 en start-up d'État.</p>
                 </div>
+                <ol class="frise" id="frise-mon-diag-artif" role="list" aria-label="Frise du service">
+                    <li><p class="t">2021</p><p>Lancement en start-up d'État</p></li>
+                    <li class="ici"><p class="t">Déc. 2022 – mars 2026</p><p>Ma mission : déploiement, indicateurs d'impact, adoption</p></li>
+                    <li><p class="t">2026</p><p>Repris par le Cerema et l'IGN. Service pérennisé.</p></li>
+                </ol>
                 <div class="cas-corps">
                     <div class="cas-item cas-probleme">
-                        <h3>Problème</h3>
+                        <h3 class="ts-rubrique">Problème</h3>
                         <p>Les collectivités devaient établir une trajectoire de sobriété foncière (loi « Zéro artificialisation nette ») sans savoir mesurer leur consommation d'espaces naturels, agricoles et forestiers (NAF). Le service public conçu pour les y aider devait encore trouver ses utilisateurs et prouver son utilité.</p>
                     </div>
                     <div class="cas-item cas-fait">
-                        <h3>Ce que j'ai fait</h3>
+                        <h3 class="ts-rubrique">Ce que j'ai fait</h3>
                         <p>Le cadre AARRI (Acquisition, Activation, Rétention, Référence, Impact), appliqué métier par métier :</p>
-                        <ul class="detail-liste">
+                        <ul class="liste">
                             <li>Définition de l'objectif d'impact, indicateurs, CRM</li>
                             <li>Prospection de collectivités et services de l'État</li>
                             <li>Partenariats (ADEME, FNCAUE, CNFPT, AMRF, Idéalco)</li>
@@ -74,14 +85,14 @@
                         </ul>
                     </div>
                     <div class="cas-item cas-resultat sombre">
-                        <h3>Résultats du service, auxquels j'ai contribué (mars 2026)</h3>
+                        <h3 class="ts-rubrique">Résultats du service, auxquels j'ai contribué (mars 2026)</h3>
                         <ul class="niveaux">
-                        <li><b>Usages :</b> environ 50 000 visites par an (2024-2025) · 160 000+ diagnostics · 26 000 téléchargés · 100 % des DDT(M) utilisatrices. Chiffres à la fin de ma mission, mars 2026 ; le service continue.</li>
-                        <li><b>Mesurable (depuis juin 2025) :</b> plus de 1 500 collectivités ont activé au moins un levier de sobriété foncière sur la plateforme.</li>
+                        <li><b>Usages :</b> environ 50 000 visites par an (2024-2025) · 160 000+ diagnostics · 26 000 téléchargés · 100 % des DDT(M) utilisatrices. Chiffres à la fin de ma mission, mars 2026 ; le service continue.</li>
+                        <li><b>Mesurable (depuis juin 2025) :</b> plus de 1 500 collectivités ont activé au moins un levier de sobriété foncière sur la plateforme.</li>
                         <li><b>Déclaré :</b> +2 000 ha déclarés préservés par les collectivités (déclaratif, mars 2026).</li>
                     </ul>
                     </div>
-                    <figure class="cas-cit">
+                    <figure class="citation">
                         <blockquote>
                             <p>« Jérémie a mené le déploiement du produit de la phase de construction à l'outil qui fait référence. De centaines de collectivités à plus de 75 % des territoires français couverts, il a identifié les relais de déploiement et activé une diversité de canaux pour créer les conditions de prise en main de l'outil. Je recommande Jérémie pour son écoute des utilisateurs, son engagement à porter leurs besoins auprès de l'équipe et sa pédagogie pour transformer des sujets complexes en informations actionnables. »</p>
                         </blockquote>
@@ -93,52 +104,74 @@
         </section>
         <div class="vague" aria-hidden="true" style="background:var(--t-vert);color:var(--papier)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 30C240 0 480 70 760 40S1220 10 1440 50V80H0Z" fill="currentColor"/></svg></div>
 
-        <!-- B, C, D -->
-        <section class="sec" aria-label="Autres expériences">
-            <div class="wrap exp-liste">
-                <article class="exp-carte exp-bloc" id="breizhicoop" aria-labelledby="bzh-t">
-                    <p class="par-dates">Depuis nov. 2020 · plus de 1 100 coopérateurs · plus de 550 000 € de chiffre d'affaires en 2024</p>
+        <!-- 3. BREIZHICOOP, ENGAGEMENT -->
+        <section class="sec" id="breizhicoop" aria-labelledby="bzh-t">
+            <div class="wrap">
+                <article class="carte carte--mauve exp-carte">
+                    <p class="dates">Depuis nov. 2020 · plus de 1 100 coopérateurs · plus de 550 000 € de chiffre d'affaires en 2024</p>
                     <h2 id="bzh-t">Breizhicoop <span class="etiquette">engagement</span></h2>
-                    <p class="exp-sous">Épicerie coopérative et participative rennaise.</p>
-                    <ul class="roles">
-                        <li><b>Trésorier (2022-2023).</b> Budget prévisionnel sur 3 ans, recherche de subventions, réponse à un AMI de Rennes Métropole, assemblée générale.</li>
-                        <li><b>Comité de suivi salarié (2021-2022).</b> Rôle d'employeur partagé pour les 2 salariées.</li>
+                    <p class="fort">Épicerie coopérative et participative rennaise.</p>
+                    <ul class="roles liste">
+                        <li><b>Trésorier (2022-2023).</b> Budget prévisionnel sur 3 ans, recherche de subventions, réponse à un AMI de Rennes Métropole, assemblée générale.</li>
+                        <li><b>Comité de suivi salarié (2021-2022).</b> Rôle d'employeur partagé pour les 2 salariées.</li>
                         <li><b>Bénévole épicier.</b> 3 h par mois depuis 2020.</li>
                     </ul>
                     <p class="actions"><a class="lien" href="https://breizhicoop.fr" target="_blank" rel="noopener">Découvrir Breizhicoop →</a></p>
                 </article>
-
-                <article class="exp-carte bleu exp-bloc" id="alten" aria-labelledby="alten-t">
-                    <p class="par-dates">Sept. 2015 – nov. 2020</p>
-                    <h2 id="alten-t">ALTEN</h2>
-                    <p class="exp-sous">Développeur, product owner, ingénieur d'affaires, puis responsable d'une agence de 25 consultant·es en technologies de l'information, 20+ clients.</p>
-                    <ul class="roles">
-                        <li><b>Responsable d'agence (juin 2019 – nov. 2020).</b> Équipe de 15 à 25 consultant·es, 20+ clients, division Système d'Information, Réseaux et Télécom : portefeuille client et CRM, prospection, closing, recrutement, management, suivi financier de l'agence.</li>
-                        <li><b>Ingénieur d'affaires (déc. 2017 – juin 2019).</b> Équipe de 4 à 15 consultant·es, environ 10 clients.</li>
-                        <li><b>Consultant développeur, puis product owner (sept. 2015 – déc. 2017).</b> Orange Business Services, Arkéa Banque, Orange : ateliers utilisateurs, user stories, recette, développement et support.</li>
-                    </ul>
-                    <p class="actions"><a class="lien" href="https://www.alten.fr" target="_blank" rel="noopener">Découvrir ALTEN →</a></p>
-                </article>
-
-                <article class="exp-carte vert exp-bloc" id="ia-appliquee" aria-labelledby="ia-t">
-                    <p class="par-dates">Depuis avril 2026</p>
-                    <h2 id="ia-t">IA appliquée au développement commercial</h2>
-                    <p>Je m'y forme chaque jour sur des cas réels, et je construis Luna, l'assistante IA de Bon Impact.</p>
-                    <p><a class="lien" href="luna.html">Luna, au fil de la vente →</a></p>
-                </article>
             </div>
         </section>
-        <div class="vague" aria-hidden="true" style="background:var(--papier);color:var(--bg-final)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 45C220 5 500 75 780 35S1220 10 1440 50V80H0Z" fill="currentColor"/></svg></div>
+        <div class="vague" aria-hidden="true" style="background:var(--papier);color:var(--t-bleu)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 55C240 10 520 80 800 35S1200 20 1440 60V80H0Z" fill="currentColor"/></svg></div>
+
+        <!-- 4. ALTEN, AU FORMAT CAS -->
+        <section class="cas sec fond-bleu" id="alten" aria-labelledby="alten-t">
+            <div class="wrap">
+                <div class="cas-tete">
+                    <h2 id="alten-t">ALTEN · systèmes d'information, réseaux et télécoms</h2>
+                    <p class="cas-periode">Sept. 2015 – nov. 2020 · Développeur, product owner, ingénieur d'affaires, puis responsable d'agence</p>
+                    <p class="chapeau">Entreprise de conseil et d'ingénierie : elle met des consultant·es à la disposition de ses clients, sur leurs projets.</p>
+                </div>
+                <ol class="frise frise--4" role="list" aria-label="Frise de mes postes chez ALTEN">
+                    <li><p class="t">Sept. 2015 – fév. 2017</p><p>Développeur, chez Orange Business Services</p></li>
+                    <li><p class="t">Fév. – déc. 2017</p><p>Product owner, chez Arkéa Banque puis Orange</p></li>
+                    <li><p class="t">Déc. 2017 – juin 2019</p><p>Ingénieur d'affaires</p></li>
+                    <li class="ici"><p class="t">Juin 2019 – nov. 2020</p><p>Responsable d'agence</p></li>
+                </ol>
+                <div class="cas-corps">
+                    <div class="cas-item cas-probleme">
+                        <h3 class="ts-rubrique">Situation et problème</h3>
+                        <p>Une agence tient à deux équilibres : trouver des projets chez les clients, et recruter les personnes capables de les mener. Une consultante ou un consultant sans mission coûte à l'agence. Ma tâche était de faire grandir l'équipe sans rompre ces deux équilibres.</p>
+                    </div>
+                    <div class="cas-item cas-fait">
+                        <h3 class="ts-rubrique">Ce que j'ai fait</h3>
+                        <ul class="liste">
+                            <li>Deux ans côté technique : développement, assistance aux utilisateurs, puis ateliers avec les utilisateurs, maquettes, rédaction des besoins et recette.</li>
+                            <li>Prospection par courriel, par téléphone et en rendez-vous, avec un suivi dans un CRM.</li>
+                            <li>Recrutement de consultant·es de 0 à 15 ans d'expérience, et recherche du bon projet pour chacun.</li>
+                            <li>Management et suivi de carrière de l'équipe ; à partir de 2019, suivi financier de l'agence.</li>
+                        </ul>
+                    </div>
+                    <div class="cas-item cas-resultat sombre">
+                        <h3 class="ts-rubrique">Résultats</h3>
+                        <ul class="niveaux">
+                            <li><b>Déc. 2017 – juin 2019 :</b> l'équipe passe de 4 à 15 consultant·es, chez une dizaine de clients.</li>
+                            <li><b>Juin 2019 – nov. 2020 :</b> de 15 à 25 consultant·es, chez plus de 20 clients.</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="actions"><a class="lien" href="https://www.alten.fr" target="_blank" rel="noopener">Découvrir ALTEN →</a></p>
+            </div>
+        </section>
+        <div class="vague" aria-hidden="true" style="background:var(--t-bleu);color:var(--bg-final)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 45C220 5 500 75 780 35S1220 10 1440 50V80H0Z" fill="currentColor"/></svg></div>
         <!-- APPEL FINAL -->
         <section class="final sec" aria-labelledby="fin-t">
             <div class="wrap final-in">
                 <div>
                     <h2 id="fin-t">Prêt à donner de l'impact à votre activité ?</h2>
-                    <p>Discutons de votre projet lors d'un appel gratuit de 30 minutes. Sans engagement.</p>
-                    <a class="btn btn-main" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver mon appel gratuit</a>
+                    <p>Discutons de votre projet lors d'un appel gratuit de 30 minutes. Sans engagement.</p>
+                    <a class="btn btn-principal" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver mon appel gratuit</a>
                 </div>
                 <div class="final-ecrire">
-                    <h3>Vous préférez écrire ?</h3>
+                    <h3 class="ts-rubrique">Vous préférez écrire ?</h3>
                     <p><a class="lien" href="mailto:jeremie.seguin@bonimpact.bzh">jeremie.seguin@bonimpact.bzh</a></p>
                     <p class="donnees"><b>Vos données.</b> Ce site ne dépose aucun cookie et ne charge rien d'un autre site tant que vous n'ouvrez pas la prise de rendez-vous (Cal.com). <a href="mentions-legales.html#rendez-vous">Détails dans les mentions légales</a>.</p>
                 </div>
@@ -152,7 +185,7 @@
         <div class="wrap">
             <div class="foot-grid">
                 <nav aria-label="Navigation du pied de page">
-                    <h2>Navigation</h2>
+                    <h2 class="sous-titre">Navigation</h2>
                     <ul>
                         <li><a href="index.html">Accueil</a></li>
                         <li><a href="a-propos.html">Mes expériences</a></li>
@@ -161,13 +194,13 @@
                     </ul>
                 </nav>
                 <div>
-                    <h2>Le labo</h2>
+                    <h2 class="sous-titre">Le labo</h2>
                     <ul>
                         <li><a href="luna.html">Luna</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h2>Contact</h2>
+                    <h2 class="sous-titre">Contact</h2>
                     <ul>
                         <li>Jérémie Seguin</li>
                         <li><a href="mailto:jeremie.seguin@bonimpact.bzh">jeremie.seguin@bonimpact.bzh</a></li>
@@ -176,13 +209,13 @@
                 </div>
             </div>
             <p class="sig">Donnez de l'impact à vos actions commerciales</p>
-            <p class="copy">© <span data-current-year>2026</span> Bon Impact · <a href="mentions-legales.html">Mentions légales</a></p>
+            <p class="copy petit">© <span data-current-year>2026</span> Bon Impact · <a href="mentions-legales.html">Mentions légales</a></p>
         </div>
     </footer>
 
 
-    <script src="annees.js?v=2026-12-01b"></script>
-    <script src="rdv.js?v=2026-12-01b"></script>
+    <script src="annees.js?v=2026-12-02a"></script>
+    <script src="rdv.js?v=2026-12-02a"></script>
 </body>
 
 </html>
