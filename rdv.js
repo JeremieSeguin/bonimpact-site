@@ -43,23 +43,24 @@
         window.Cal('init', 'rdv', { origin: ORIGIN });
         window.Cal.ns.rdv('ui', {
             theme: 'light',
-            // Couleurs de style.css : bleu-fonce, vert-light, creme, texte.
+            // Couleurs de la charte (style.css) : mauve profond pour la marque,
+            // encre et bleu foncé pour le texte, teintes pâles pour les fonds.
             cssVarsPerTheme: {
                 light: {
-                    'cal-brand': '#2E5368',
-                    'cal-brand-emphasis': '#1B3344',
+                    'cal-brand': '#8A4C76',
+                    'cal-brand-emphasis': '#7A4268',
                     'cal-brand-text': '#FFFFFF',
                     'cal-bg': '#FAFAF7',
-                    'cal-bg-emphasis': '#E4EBD6',
-                    'cal-bg-subtle': '#F2F0ED',
-                    'cal-bg-muted': '#F2F0ED',
-                    'cal-border': '#D8D5D0',
-                    'cal-border-subtle': '#E8E5E0',
-                    'cal-border-booker': '#D8D5D0',
-                    'cal-text': '#2E3A40',
-                    'cal-text-emphasis': '#1B3344',
-                    'cal-text-subtle': '#5E6A70',
-                    'cal-text-muted': '#8A9499'
+                    'cal-bg-emphasis': '#EAEFDF',
+                    'cal-bg-subtle': '#E3EDF5',
+                    'cal-bg-muted': '#E3EDF5',
+                    'cal-border': '#C9D7E5',
+                    'cal-border-subtle': '#E3EDF5',
+                    'cal-border-booker': '#C9D7E5',
+                    'cal-text': '#1F3B4B',
+                    'cal-text-emphasis': '#1F3B4B',
+                    'cal-text-subtle': '#2E5368',
+                    'cal-text-muted': '#2E5368'
                 }
             },
             hideEventTypeDetails: false

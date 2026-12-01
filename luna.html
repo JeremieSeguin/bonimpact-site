@@ -7,11 +7,11 @@
     <title>Luna, au fil de la vente | Bon Impact</title>
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <meta name="description" content="Luna, l'assistante IA de Bon Impact, étape par étape de la vente : ce qu'elle fait, qui y répond le mieux, et ce qui est encore en chantier.">
+    <meta name="description" content="Luna, l'assistante IA de Bon Impact, étape par étape de la vente : ce qu'elle fait, qui y répond le mieux, et ce qui est encore en chantier.">
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="style.css?v=2026-12-01a">
+    <link rel="stylesheet" href="style.css?v=2026-12-01b">
 
     <!-- Page-specific styles: LUNA -->
     <style>
@@ -220,7 +220,6 @@
             letter-spacing: 0.15em;
             text-transform: uppercase;
             color: var(--bleu-fonce);
-            opacity: 0.6;
             margin: 28px 0 12px;
         }
 
@@ -437,7 +436,7 @@
     <section class="recit">
         <div class="container">
             <div class="section-label">La démarche</div>
-            <div class="section-title">Une IA utile ne répond pas à tout de la même façon</div>
+            <h2 class="section-title">Une IA utile ne répond pas à tout de la même façon</h2>
             <div class="recit-grille">
             <div class="recit-texte reveal">
                 <p>Depuis la fin de l'été 2026, je construis Luna pour mon propre travail commercial.</p>
@@ -491,7 +490,7 @@
     <section class="carte" id="carte">
         <div class="container">
             <div class="section-label">La carte</div>
-            <div class="section-title">Chaque étape de la vente, et qui s'en charge</div>
+            <h2 class="section-title">Chaque étape de la vente, et qui s'en charge</h2>
             <div class="section-subtitle">Chaque carré est un usage. Sa couleur dit qui y répond aujourd’hui, ou qui y répondra ; un carré
                 vide, un usage encore à l'étude. Choisissez une étape pour voir le détail.</div>
             <div class="carte-aide" id="aide"></div>
@@ -509,7 +508,7 @@
     <section class="garde">
         <div class="container">
             <div class="section-label">Les garde-fous</div>
-            <div class="section-title">Ce que Luna ne fait pas</div>
+            <h2 class="section-title">Ce que Luna ne fait pas</h2>
             <div class="section-subtitle">Ces limites ne dépendent pas de la bonne volonté de l'IA.</div>
             <h3 class="garde-titre">Tenu par le code</h3>
             <ul id="garde"></ul>
@@ -571,7 +570,7 @@
     </footer>
 
 
-    <script src="luna-donnees.js?v=2026-12-01a"></script>
+    <script src="luna-donnees.js?v=2026-12-01b"></script>
     <script>
         (function () {
             'use strict';
@@ -665,8 +664,8 @@
             document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
         })();
     </script>
-    <script src="annees.js?v=2026-12-01a"></script>
-    <script src="rdv.js?v=2026-12-01a"></script>
+    <script src="annees.js?v=2026-12-01b"></script>
+    <script src="rdv.js?v=2026-12-01b"></script>
 </body>
 
 </html>
