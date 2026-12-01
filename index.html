@@ -7,1397 +7,291 @@
     <title>Bon Impact | Développement commercial et IA sur mesure</title>
     <meta name="description"
         content="Dans le numérique depuis 2015, en fonctions stratégiques et commerciales depuis 2017. J'accompagne les structures à impact : cadrage, pilotage, développement commercial et IA adaptée à leurs usages.">
-
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-
-    <!-- Fonts -->
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="fonts/fonts.css">
-
-    <!-- Shared design system -->
-    <link rel="stylesheet" href="style.css?v=2026-11-13c">
-
-    <!--
-        Page-specific styles: HOME (index.html)
-        Contains: hero, stats band, about, services cards, timeline summary.
-    -->
-    <style>
-        /* ==================================================================
-           HERO
-           Full-viewport landing with photo card + floating stat badge.
-           ================================================================== */
-
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-            background: var(--bleu-nuit);
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(ellipse 80% 60% at 15% 80%, rgba(169, 186, 133, 0.15) 0%, transparent 70%),
-                radial-gradient(ellipse 60% 50% at 85% 20%, rgba(178, 116, 157, 0.12) 0%, transparent 70%),
-                radial-gradient(ellipse 40% 40% at 50% 50%, rgba(158, 187, 216, 0.06) 0%, transparent 60%);
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            right: -100px;
-            width: 600px;
-            height: 600px;
-            border: 1px solid rgba(178, 116, 157, 0.08);
-            border-radius: 50%;
-            transform: translateY(-50%);
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 80px;
-            align-items: center;
-            position: relative;
-            z-index: 2;
-            padding: 140px 0 100px;
-        }
-
-        /* Tag */
-        .hero-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--vert-light);
-            margin-bottom: 28px;
-            opacity: 0;
-            animation: fadeUp 0.8s var(--ease-out-expo) 0.2s forwards;
-        }
-
-        .hero-tag::before {
-            content: '';
-            display: block;
-            width: 32px;
-            height: 1px;
-            background: var(--vert);
-        }
-
-        /* Heading */
-        .hero h1 {
-            font-family: var(--font-display);
-            font-size: clamp(38px, 5vw, 62px);
-            font-weight: 800;
-            line-height: 1.08;
-            color: var(--blanc);
-            letter-spacing: -0.02em;
-            margin-bottom: 28px;
-            opacity: 0;
-            animation: fadeUp 0.9s var(--ease-out-expo) 0.35s forwards;
-        }
-
-        .hero h1 em {
-            font-style: normal;
-            color: var(--mauve-light);
-            position: relative;
-        }
-
-        .hero h1 em::after {
-            content: '';
-            position: absolute;
-            bottom: 2px;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: var(--mauve);
-            opacity: 0.5;
-            border-radius: 2px;
-        }
-
-        /* Lead */
-        .hero-lead {
-            font-size: 18px;
-            line-height: 1.75;
-            color: rgba(255, 255, 255, 0.75);
-            max-width: 520px;
-            margin-bottom: 40px;
-            opacity: 0;
-            animation: fadeUp 0.9s var(--ease-out-expo) 0.5s forwards;
-        }
-
-        /* Actions */
-        .hero-actions {
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-            opacity: 0;
-            animation: fadeUp 0.9s var(--ease-out-expo) 0.65s forwards;
-        }
-
-        .btn-hero-primary {
-            background: var(--mauve);
-            color: var(--blanc);
-            font-family: var(--font-body);
-            font-weight: 700;
-            font-size: 14px;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            padding: 18px 36px;
-            border-radius: 60px;
-            transition: all 0.4s var(--ease-out-expo);
-            box-shadow: 0 6px 24px rgba(178, 116, 157, 0.35);
-        }
-
-        .btn-hero-primary:hover {
-            background: var(--mauve-deep);
-            transform: translateY(-3px);
-            box-shadow: 0 12px 36px rgba(178, 116, 157, 0.4);
-        }
-
-        .btn-hero-secondary {
-            color: rgba(255, 255, 255, 0.8);
-            font-family: var(--font-body);
-            font-weight: 600;
-            font-size: 14px;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            padding: 18px 36px;
-            border-radius: 60px;
-            border: 1.5px solid rgba(255, 255, 255, 0.2);
-            transition: all 0.4s var(--ease-out-expo);
-        }
-
-        .btn-hero-secondary:hover {
-            border-color: rgba(255, 255, 255, 0.5);
-            color: var(--blanc);
-            transform: translateY(-2px);
-        }
-
-        /* Photo card */
-        .hero-visual {
-            position: relative;
-            opacity: 0;
-            animation: fadeUp 1s var(--ease-out-expo) 0.6s forwards;
-        }
-
-        .hero-photo-card {
-            position: relative;
-            border-radius: 24px;
-            overflow: hidden;
-            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.35);
-        }
-
-        .hero-photo-card img {
-            width: 100%;
-            aspect-ratio: 3/4;
-            object-fit: cover;
-            object-position: top;
-        }
-
-        .hero-photo-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 40px 32px 32px;
-            background: linear-gradient(to top, rgba(27, 51, 68, 0.95) 0%, transparent 100%);
-        }
-
-        .hero-photo-name {
-            font-family: var(--font-display);
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--blanc);
-            margin-bottom: 4px;
-        }
-
-        .hero-photo-role {
-            font-size: 14px;
-            color: var(--vert-light);
-            font-weight: 500;
-        }
-
-        /* Floating badge */
-        .hero-float-card {
-            position: absolute;
-            bottom: -20px;
-            right: -32px;
-            background: var(--blanc);
-            padding: 12px 18px;
-            border-radius: 12px;
-            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
-            z-index: 3;
-            animation: float 6s ease-in-out infinite;
-        }
-
-        .hero-float-number {
-            font-family: var(--font-display);
-            font-size: 22px;
-            font-weight: 800;
-            color: var(--mauve);
-            line-height: 1;
-        }
-
-        .hero-float-label {
-            font-size: 10px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--bleu-fonce);
-            margin-top: 3px;
-        }
-
-        @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-12px);
-            }
-        }
-
-
-        /* ==================================================================
-           STATS BAND
-           ================================================================== */
-
-        .stats-band {
-            background: var(--vert);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .stats-band::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: repeating-linear-gradient(90deg, transparent, transparent 120px, rgba(255, 255, 255, 0.04) 120px, rgba(255, 255, 255, 0.04) 121px);
-        }
-
-        .stats-inner {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            position: relative;
-            z-index: 1;
-        }
-
-        .stat-item {
-            text-align: center;
-            padding: 48px 24px;
-            position: relative;
-            transition: background 0.3s ease;
-        }
-
-        .stat-item:hover {
-            background: rgba(255, 255, 255, 0.08);
-        }
-
-        .stat-item:not(:last-child)::after {
-            content: '';
-            position: absolute;
-            right: 0;
-            top: 30%;
-            bottom: 30%;
-            width: 1px;
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        .stat-number {
-            font-family: var(--font-display);
-            font-size: clamp(40px, 5vw, 56px);
-            font-weight: 900;
-            color: var(--blanc);
-            line-height: 1;
-            letter-spacing: -0.02em;
-        }
-
-        .stat-label {
-            font-size: 14px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: rgba(255, 255, 255, 0.85);
-            margin-top: 8px;
-        }
-
-
-        /* ==================================================================
-           ABOUT SECTION
-           ================================================================== */
-
-        .about {
-            padding: 120px 0;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 100px;
-            align-items: start;
-            margin-top: 64px;
-        }
-
-        .about-text p {
-            font-size: 16px;
-            line-height: 1.85;
-            color: var(--texte);
-            margin-bottom: 18px;
-        }
-
-        .about-text p strong {
-            color: var(--bleu-fonce);
-            font-weight: 700;
-        }
-
-        .about-text a {
-            color: var(--bleu-fonce);
-            text-decoration: underline;
-            text-decoration-color: var(--mauve);
-            text-decoration-thickness: 2px;
-            text-underline-offset: 4px;
-            transition: color 0.2s;
-        }
-
-        .about-text a:hover {
-            color: var(--mauve);
-        }
-
-        /* Value cards */
-        .values-grid {
-            display: grid;
-            gap: 16px;
-            margin-top: 40px;
-        }
-
-        .value-card {
-            display: flex;
-            align-items: flex-start;
-            gap: 18px;
-            padding: 22px 24px;
-            background: var(--blanc);
-            border-radius: 14px;
-            border: 1px solid var(--gris-moyen);
-            transition: all 0.4s var(--ease-out-expo);
-        }
-
-        .value-card:hover {
-            transform: translateX(6px);
-            border-color: var(--vert);
-            box-shadow: 0 8px 24px rgba(46, 83, 104, 0.08);
-        }
-
-        .value-icon {
-            flex-shrink: 0;
-            width: 44px;
-            height: 44px;
-            background: linear-gradient(135deg, var(--vert-light), var(--vert));
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .value-icon svg {
-            width: 22px;
-            height: 22px;
-            color: var(--blanc);
-        }
-
-        .value-card h4 {
-            font-family: var(--font-body);
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--bleu-fonce);
-            margin-bottom: 3px;
-        }
-
-        .value-card p {
-            font-size: 13px;
-            line-height: 1.5;
-            color: var(--texte);
-            opacity: 0.7;
-            margin: 0;
-        }
-
-        /* Photo composition */
-        .about-visual {
-            position: relative;
-        }
-
-        .about-photo-main {
-            border-radius: 20px;
-            box-shadow: 0 32px 72px rgba(46, 83, 104, 0.18);
-            position: relative;
-            z-index: 2;
-        }
-
-        .about-visual::before {
-            content: '';
-            position: absolute;
-            top: -24px;
-            right: -24px;
-            width: 60%;
-            height: 60%;
-            background: linear-gradient(135deg, var(--mauve-light), var(--vert-light));
-            opacity: 0.2;
-            border-radius: 20px;
-            z-index: 0;
-        }
-
-        .about-logo-badge {
-            position: absolute;
-            bottom: -20px;
-            left: -20px;
-            background: var(--blanc);
-            padding: 18px 28px;
-            border-radius: 14px;
-            box-shadow: 0 12px 36px rgba(46, 83, 104, 0.12);
-            z-index: 3;
-            border: 1px solid var(--gris-clair);
-        }
-
-        .about-logo-badge img {
-            height: 36px;
-        }
-
-
-        /* ==================================================================
-           SERVICES CARDS
-           ================================================================== */
-
-        .services {
-            padding: 120px 0;
-            background: var(--bleu-nuit);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .services::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(ellipse 50% 50% at 0% 100%, rgba(169, 186, 133, 0.08) 0%, transparent 70%), radial-gradient(ellipse 50% 50% at 100% 0%, rgba(178, 116, 157, 0.06) 0%, transparent 70%);
-        }
-
-        /* Override section-header on dark bg */
-        .services .section-label {
-            color: var(--vert-light);
-        }
-
-        .services .section-label::before {
-            background: var(--vert-light);
-        }
-
-        .services .section-title {
-            color: var(--blanc);
-        }
-
-        .services .section-subtitle {
-            color: rgba(255, 255, 255, 0.6);
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 28px;
-            margin-top: 72px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .service-card {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 20px;
-            padding: 40px 32px 36px;
-            transition: all 0.5s var(--ease-out-expo);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: var(--bleu-clair);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.5s var(--ease-out-expo);
-        }
-
-        .service-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .service-card:hover {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.15);
-            transform: translateY(-8px);
-            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25);
-        }
-
-        .service-card:nth-child(2)::before {
-            background: var(--mauve);
-        }
-
-        .service-card:nth-child(3)::before {
-            background: var(--vert);
-        }
-
-        .service-card:nth-child(4)::before {
-            background: linear-gradient(90deg, var(--mauve), var(--vert));
-        }
-
-        .card-number {
-            font-family: var(--font-display);
-            font-size: 64px;
-            font-weight: 900;
-            color: rgba(255, 255, 255, 0.04);
-            line-height: 1;
-            margin-bottom: 20px;
-        }
-
-        .card-tag {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            padding: 6px 14px;
-            border-radius: 20px;
-            margin-bottom: 20px;
-        }
-
-        .card-tag-blue {
-            background: rgba(158, 187, 216, 0.15);
-            color: var(--bleu-clair);
-        }
-
-        .card-tag-pink {
-            background: rgba(178, 116, 157, 0.15);
-            color: var(--mauve-light);
-        }
-
-        .card-tag-green {
-            background: rgba(169, 186, 133, 0.15);
-            color: var(--vert-light);
-        }
-
-        .card-tag-ia {
-            background: linear-gradient(90deg, rgba(178, 116, 157, 0.18), rgba(169, 186, 133, 0.18));
-            color: var(--blanc);
-        }
-
-        .service-card h3 {
-            font-family: var(--font-display);
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--blanc);
-            line-height: 1.3;
-            margin-bottom: 16px;
-        }
-
-        .service-card .card-desc {
-            font-size: 15px;
-            line-height: 1.7;
-            color: rgba(255, 255, 255, 0.55);
-            margin-bottom: 28px;
-        }
-
-        .card-benefits {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 32px;
-        }
-
-        .benefit {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 14px;
-            color: rgba(255, 255, 255, 0.7);
-        }
-
-        .benefit::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            background: var(--vert);
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        .btn-card {
-            display: block;
-            text-align: center;
-            font-family: var(--font-body);
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            padding: 16px 24px;
-            border-radius: 12px;
-            transition: all 0.4s var(--ease-out-expo);
-        }
-
-        .btn-blue {
-            background: var(--bleu-clair);
-            color: var(--bleu-nuit);
-        }
-
-        .btn-blue:hover {
-            background: #b5cedf;
-            transform: translateY(-2px);
-        }
-
-        .btn-pink {
-            background: var(--mauve);
-            color: var(--blanc);
-        }
-
-        .btn-pink:hover {
-            background: var(--mauve-deep);
-            transform: translateY(-2px);
-        }
-
-        .btn-green {
-            background: var(--vert);
-            color: var(--bleu-nuit);
-        }
-
-        .btn-green:hover {
-            background: #b8c898;
-            transform: translateY(-2px);
-        }
-
-        .btn-ia {
-            background: linear-gradient(90deg, var(--mauve-light), var(--vert-light));
-            color: var(--bleu-nuit);
-        }
-
-        .btn-ia:hover {
-            filter: brightness(1.06);
-            transform: translateY(-2px);
-        }
-
-
-        /* ==================================================================
-           LABO — Luna
-           ================================================================== */
-
-        .labo {
-            padding: 120px 0;
-            background: var(--creme);
-        }
-
-        .labo-head {
-            display: flex;
-            align-items: flex-start;
-            gap: 28px;
-            margin-top: 40px;
-        }
-
-        .labo-icon {
-            flex-shrink: 0;
-            width: 72px;
-            height: 72px;
-        }
-
-        .labo-intro {
-            font-size: 17px;
-            line-height: 1.75;
-            max-width: 760px;
-            margin: 0;
-        }
-
-        .labo-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
-            margin-top: 56px;
-        }
-
-        .labo-card {
-            background: var(--blanc);
-            border: 1px solid var(--gris-moyen);
-            border-radius: 18px;
-            padding: 32px 28px;
-            transition: all 0.4s var(--ease-out-expo);
-        }
-
-        .labo-card:hover {
-            border-color: var(--mauve-light);
-            box-shadow: 0 12px 32px rgba(46, 83, 104, 0.08);
-        }
-
-        .labo-card h3 {
-            font-family: var(--font-display);
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--bleu-fonce);
-            line-height: 1.35;
-            margin-bottom: 12px;
-        }
-
-        .labo-card p {
-            font-size: 15px;
-            line-height: 1.7;
-            margin: 0;
-        }
-
-        .labo-foot {
-            margin-top: 40px;
-            padding: 24px 28px;
-            border-left: 4px solid var(--mauve);
-            background: var(--gris-clair);
-            border-radius: 0 12px 12px 0;
-            font-size: 15px;
-            line-height: 1.7;
-        }
-
-        .labo-foot p {
-            margin: 0;
-        }
-
-        .labo-foot p + p {
-            margin-top: 8px;
-        }
-
-
-        /* ==================================================================
-           TIMELINE SUMMARY
-           ================================================================== */
-
-        .parcours {
-            padding: 120px 0;
-            background: var(--gris-clair);
-        }
-
-        .parcours-link {
-            display: inline-block;
-            margin-top: 16px;
-            color: var(--mauve);
-            font-weight: 600;
-            font-size: 15px;
-            border-bottom: 1px solid rgba(178, 116, 157, 0.3);
-            transition: color 0.3s ease;
-        }
-
-        .parcours-link:hover {
-            color: var(--mauve-deep);
-        }
-
-        .timeline {
-            margin-top: 72px;
-            position: relative;
-            padding-left: 48px;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 8px;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: linear-gradient(180deg, var(--mauve) 0%, var(--vert) 50%, var(--bleu-clair) 100%);
-        }
-
-        .tl-item {
-            position: relative;
-            margin-bottom: 48px;
-            background: var(--blanc);
-            padding: 36px 40px;
-            border-radius: 16px;
-            border: 1px solid var(--gris-moyen);
-            transition: all 0.4s var(--ease-out-expo);
-        }
-
-        .tl-item:hover {
-            transform: translateX(6px);
-            box-shadow: 0 12px 32px rgba(46, 83, 104, 0.08);
-            border-color: var(--mauve);
-        }
-
-        .tl-item::before {
-            content: '';
-            position: absolute;
-            left: -48px;
-            top: 40px;
-            width: 18px;
-            height: 18px;
-            background: var(--creme);
-            border: 3px solid var(--mauve);
-            border-radius: 50%;
-            z-index: 1;
-        }
-
-        .tl-dates {
-            display: inline-block;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            background: var(--mauve);
-            color: var(--blanc);
-            padding: 6px 16px;
-            border-radius: 20px;
-            margin-bottom: 14px;
-        }
-
-        .tl-item h3 {
-            font-family: var(--font-display);
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--bleu-fonce);
-            margin-bottom: 4px;
-        }
-
-        .tl-company {
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--vert);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-bottom: 12px;
-        }
-
-        .tl-item p {
-            font-size: 15px;
-            line-height: 1.75;
-            color: var(--texte);
-            opacity: 0.8;
-        }
-
-        .tl-highlight {
-            display: inline-block;
-            background: rgba(169, 186, 133, 0.15);
-            color: var(--vert-deep);
-            font-weight: 700;
-            padding: 4px 12px;
-            border-radius: 8px;
-            font-size: 14px;
-            margin-top: 8px;
-        }
-
-
-        /* ==================================================================
-           RESPONSIVE — Page-specific
-           ================================================================== */
-
-        @media (max-width: 1024px) {
-            .hero-grid {
-                grid-template-columns: 1fr;
-                gap: 48px;
-                padding: 120px 0 80px;
-            }
-
-            .hero-visual {
-                max-width: 400px;
-                margin: 0 auto;
-            }
-
-            .hero-float-card {
-                right: 0;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 60px;
-            }
-
-            .about-visual {
-                max-width: 400px;
-                margin: 0 auto;
-            }
-
-            .services-grid {
-                grid-template-columns: 1fr;
-                max-width: 520px;
-                margin-left: auto;
-                margin-right: auto;
-                margin-top: 60px;
-            }
-
-            .stats-inner {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .stat-item:nth-child(2n)::after {
-                display: none;
-            }
-
-            .labo-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .stats-inner {
-                grid-template-columns: 1fr;
-            }
-
-            .stat-item:not(:last-child)::after {
-                display: none;
-            }
-
-            .stat-item {
-                padding: 28px 24px;
-            }
-
-            .timeline {
-                padding-left: 36px;
-            }
-
-            .tl-item {
-                padding: 28px;
-            }
-
-            .tl-item::before {
-                left: -36px;
-            }
-
-            .hero-float-card {
-                display: none;
-            }
-
-            .labo-head {
-                flex-direction: column;
-                gap: 20px;
-            }
-
-            .labo-icon {
-                width: 56px;
-                height: 56px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css?v=2026-12-01a">
 </head>
 
 <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
 
-    <!-- ================================================================
-         NAVIGATION — Active: Accueil
-         ================================================================ -->
-    <nav class="nav" id="nav">
-        <div class="container">
-            <div class="nav-inner">
-                <a href="index.html"><img src="Logo_Bon_impact.svg" alt="Bon Impact" class="nav-logo"></a>
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="index.html" class="nav-link active">Accueil</a></li>
-                    <li><a href="a-propos.html" class="nav-link">Mes expériences</a></li>
-                    <li><a href="offres.html" class="nav-link">Offres</a></li>
-                    <li><a href="https://cal.com/bonimpact/appel-decouverte" data-rdv class="nav-cta">Prendre rendez-vous</a></li>
+    <!-- 1. MENU -->
+    <header class="menu">
+        <div class="wrap menu-in">
+            <a class="logo" href="index.html"><img src="Logo_Bon_impact.svg" alt="Bon Impact, accueil" width="144" height="44"></a>
+            <nav aria-label="Principal">
+                <ul>
+                    <li><a href="index.html" aria-current="page">Accueil</a></li>
+                    <li><a href="a-propos.html">Mes expériences</a></li>
+                    <li><a href="offres.html">Offres</a></li>
+                    <li><a class="btn btn-menu" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Prendre rendez-vous</a></li>
                 </ul>
-                <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
-                    <span></span><span></span><span></span>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenu">
+        <!-- 2. EN-TÊTE -->
+        <section class="hero sec" aria-labelledby="h1">
+            <div class="wrap hero-in">
+                <div class="hero-txt">
+                    <p class="kick">Bon Impact · à Rennes, pour les structures à impact</p>
+                    <h1 id="h1">J'accompagne les <span class="mot">structures à impact</span> (associations, coopératives, entreprises de l'ESS, services publics) dans leur développement, et à tirer de l'IA <span class="mot2">ce qui est utile</span>.</h1>
+                    <p class="ligne">Jérémie Seguin, Rennes</p>
+                    <div class="actions">
+                        <a class="btn btn-main" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit</a>
+                        <a class="lien" href="offres.html">Voir les offres</a>
+                    </div>
+                </div>
+                <div class="hero-vis">
+                    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+                    <span class="feuille f1"><svg viewBox="0 0 80 64" aria-hidden="true"><path d="M4 60C4 30 28 6 76 4C74 40 50 62 4 60Z" fill="currentColor"/><path d="M8 57C30 38 50 22 70 8" stroke="var(--papier)" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+                    <span class="feuille f2"><svg viewBox="0 0 80 64" aria-hidden="true"><path d="M4 60C4 30 28 6 76 4C74 40 50 62 4 60Z" fill="currentColor"/><path d="M8 57C30 38 50 22 70 8" stroke="var(--papier)" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+                    <img class="portrait" src="Jeremie_Bon_Impact.png" alt="Portrait de Jérémie Seguin" width="600" height="937">
                 </div>
             </div>
-        </div>
-    </nav>
+        </section>
+        <div class="vague" aria-hidden="true" style="background:var(--bg-hero);color:var(--bg-chiffres)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 50C200 90 420 10 700 40S1200 80 1440 30V80H0Z" fill="currentColor"/></svg></div>
 
-    <!-- HERO -->
-    <section class="hero" id="hero">
-        <div class="container">
-            <div class="hero-grid">
+        <!-- 3. CHIFFRES -->
+        <section class="chiffres sombre" aria-label="Quelques chiffres">
+            <div class="wrap">
+                <ul class="stats">
+                    <li><b data-years-since="2015-09">11</b><span>Années d'expérience</span></li>
+                    <li><b>20+</b><span>Comptes clients adressés</span></li>
+                    <li><b>25</b><span>Consultant·es IT que je dirigeais chez ALTEN</span></li>
+                    <li><b>3</b><span>Univers : grands comptes, service public, économie sociale et solidaire</span></li>
+                </ul>
+            </div>
+        </section>
+        <div class="vague" aria-hidden="true" style="background:var(--bg-chiffres);color:var(--bg-cas)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 40C300 80 520 0 800 30S1240 70 1440 20V80H0Z" fill="currentColor"/></svg></div>
+
+        <!-- 4. CAS CONCRET -->
+        <section class="cas sec" aria-labelledby="cas-t">
+            <div class="wrap">
+                <div class="cas-tete">
+                    <p class="kick">Une histoire vraie</p>
+                    <h2 id="cas-t">Mon Diag Artif</h2>
+                    <p class="cas-periode">Déc. 2022 – mars 2026</p>
+                    <p class="cas-sous">Service public numérique du Ministère de la transition écologique. Ma mission : chargé de déploiement.</p>
+                </div>
+                <div class="cas-corps">
+                    <div class="cas-item cas-probleme">
+                        <h3>Problème</h3>
+                        <p>Les collectivités devaient établir une trajectoire de sobriété foncière (loi « Zéro artificialisation nette ») sans savoir mesurer leur consommation d'espaces naturels, agricoles et forestiers (NAF). Le service public conçu pour les y aider devait encore trouver ses utilisateurs et prouver son utilité.</p>
+                    </div>
+                    <div class="cas-item cas-fait">
+                        <h3>Ce que j'ai fait</h3>
+                        <p>J'ai appliqué le cadre AARRI (Acquisition, Activation, Rétention, Référence, Impact) : prospection avec un CRM, webinaires de présentation, lettre d'information, partenariats (ADEME, CNFPT, AMRF), mise en place et suivi d'indicateurs d'impact.</p>
+                    </div>
+                    <div class="cas-item cas-resultat sombre">
+                        <h3>Résultats</h3>
+                        <ul class="cas-chiffres">
+                            <li><b>≈ 50 000</b> visiteurs par an</li>
+                            <li><b>160 000+</b> diagnostics réalisés</li>
+                            <li><b>+2 000 ha</b> déclarés préservés (chiffre déclaratif, non mesuré)</li>
+                        </ul>
+                    </div>
+                    <figure class="cas-cit">
+                        <blockquote>
+                            <p>« Jérémie a mené le déploiement du produit de la phase de construction à l'outil qui fait référence. De centaines de collectivités à plus de 75 % des territoires français couverts, il a identifié les relais de déploiement et activé une diversité de canaux pour créer les conditions de prise en main de l'outil. Je recommande Jérémie pour son écoute des utilisateurs, son engagement à porter leurs besoins auprès de l'équipe et sa pédagogie pour transformer des sujets complexes en informations actionnables. »</p>
+                        </blockquote>
+                        <figcaption>Inès, équipe Mon Diag Artif (beta.gouv)</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+        <div class="vague" aria-hidden="true" style="background:var(--bg-cas);color:var(--bg-appel)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 30C240 0 480 70 760 40S1220 10 1440 50V80H0Z" fill="currentColor"/></svg></div>
+
+        <!-- 5. APPEL DE 30 MINUTES -->
+        <section class="appel sec" aria-labelledby="appel-t">
+            <div class="wrap appel-in">
                 <div>
-                    <div class="hero-tag">Développement commercial</div>
-                    <h1>Donnez de <em>l'impact</em> à vos actions commerciales</h1>
-                    <p class="hero-lead">J'accompagne les structures à impact dans leur croissance, et je les aide à tirer de
-                        l'IA ce qu'elle a vraiment d'utile. Toujours en partant du terrain : avec les utilisateurs et les
-                        équipes produit, pour que chaque outil évolue par l'usage.</p>
-                    <div class="hero-actions">
-                        <a href="https://cal.com/bonimpact/appel-decouverte" data-rdv class="btn-hero-primary">Réservez un appel
-                            gratuit</a>
-                        <a href="offres.html" class="btn-hero-secondary">Découvrir mes offres</a>
-                    </div>
-                </div>
-                <div class="hero-visual">
-                    <div class="hero-photo-card">
-                        <img src="Hero_index.png"
-                            alt="Image décorative sur les couleurs de Bon Impact et symbolisant le cycle stratégie, pilotage et growth marketing">
-                        <div class="hero-photo-overlay">
-                            <div class="hero-photo-name">Jérémie Seguin</div>
-                            <div class="hero-photo-role">Fondateur — Bon Impact</div>
-                        </div>
-                    </div>
-                    <div class="hero-float-card">
-                        <div class="hero-float-number">Rennes</div>
-                        <div class="hero-float-label">Bretagne</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- STATS -->
-    <section class="stats-band">
-        <div class="container-wide">
-            <div class="stats-inner">
-                <div class="stat-item">
-                    <div class="stat-number" data-years-since="2015-09">11</div>
-                    <div class="stat-label">Années d'expérience</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">20+</div>
-                    <div class="stat-label">Comptes clients adressés</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">25</div>
-                    <div class="stat-label">Consultant·es IT que je dirigeais chez ALTEN</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">3</div>
-                    <div class="stat-label">Univers : grands comptes, service public, économie sociale et solidaire</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ABOUT — Summary (full version: a-propos.html) -->
-    <section class="about" id="about">
-        <div class="container">
-            <div class="section-label">Qui suis-je ?</div>
-            <div class="section-title">Bon Impact, c'est quoi ?</div>
-            <div class="section-subtitle">Transformez votre stratégie en résultats concrets</div>
-            <div class="about-grid">
-                <div class="about-text reveal">
-                    <p>Je suis <strong>Jérémie Seguin</strong>. Développeur puis product owner à mes débuts, je parle le
-                        langage des équipes techniques. En 2017, j'ai pris des fonctions stratégiques et commerciales
-                        chez ALTEN, jusqu'à diriger une agence.</p>
-                    <p>Comme beaucoup, j'ai cherché plus de sens pendant la pandémie de 2020. Je me suis engagé dans
-                        deux coopératives rennaises : <a href="https://www.breizhicoop.fr" target="_blank" rel="noopener">Breizhicoop</a>,
-                        une épicerie participative, pour mieux manger, et <a href="https://www.commeunetabli.fr" target="_blank" rel="noopener">Comme Un Établi</a>,
-                        un atelier partagé dont je suis sociétaire, pour soutenir l'artisanat local. Fin 2020, j'ai
-                        quitté ALTEN.</p>
-                    <p>En 2022, j'ai créé Bon Impact pour mettre cette expérience au service des <strong>structures à
-                        impact</strong> : associations, coopératives, entreprises de l'économie sociale et solidaire,
-                        services publics. Leur point commun : un projet qui sert d'abord une cause sociale ou
-                        écologique.</p>
-                    <p>Dernière étape, l'IA : elle prend une place croissante dans les métiers commerciaux. Depuis
-                        avril 2026, je me forme pour l'appliquer à la stratégie et au développement commercial, et
-                        j'en ai fait un outil concret :
-                        <a href="#labo"><strong>Luna</strong></a>, l'assistante IA de Bon Impact.</p>
-                    <p>Mon approche ? <strong>Pragmatique, mesurable et adaptée</strong> à vos moyens. Je ne vous
-                        propose pas de recettes miracles, mais des méthodes éprouvées pour clarifier vos priorités,
-                        structurer vos décisions et générer des résultats.</p>
-                    <div class="values-grid">
-                        <div class="value-card">
-                            <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                </svg></div>
-                            <div>
-                                <h4>Stratégie claire</h4>
-                                <p>Vision à long terme et plan d'action concret</p>
-                            </div>
-                        </div>
-                        <div class="value-card">
-                            <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path
-                                        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                                </svg></div>
-                            <div>
-                                <h4>Pilotage par la data</h4>
-                                <p>Métriques fiables pour décisions éclairées</p>
-                            </div>
-                        </div>
-                        <div class="value-card">
-                            <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                                </svg></div>
-                            <div>
-                                <h4>Croissance mesurable</h4>
-                                <p>Actions commerciales qui génèrent du CA</p>
-                            </div>
-                        </div>
-                        <div class="value-card">
-                            <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path
-                                        d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />
-                                </svg></div>
-                            <div>
-                                <h4>IA sur mesure</h4>
-                                <p>L'IA prépare, l'humain relit, corrige et décide</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-visual reveal">
-                    <img src="Jeremie_Bon_Impact.png" alt="Jérémie Seguin — Bon Impact" class="about-photo-main">
-                    <div class="about-logo-badge"><img
-                            src="Logo_Bon_impact.svg"
-                            alt="Logo Bon Impact"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SERVICES — Summary (full version: offres.html) -->
-    <section class="services" id="services">
-        <div class="container">
-            <div class="section-label">Mes services</div>
-            <div class="section-title">4 offres pour accélérer votre croissance</div>
-            <div class="section-subtitle">Choisissez l'accompagnement adapté à votre niveau de maturité</div>
-            <div class="services-grid">
-                <div class="service-card reveal">
-                    <div class="card-number">01</div>
-                    <span class="card-tag card-tag-blue">Pour démarrer</span>
-                    <h3>Cadrage stratégique et passage à l'échelle</h3>
-                    <p class="card-desc">Clarifiez votre concept, validez votre marché et construisez un business plan
-                        solide avant d'investir temps et ressources.</p>
-                    <div class="card-benefits">
-                        <div class="benefit">Business model validé</div>
-                        <div class="benefit">Cible précisément définie</div>
-                        <div class="benefit">Feuille de route claire</div>
-                    </div>
-                    <a href="offres.html" class="btn-card btn-blue">Découvrir l'offre</a>
-                </div>
-                <div class="service-card reveal">
-                    <div class="card-number">02</div>
-                    <span class="card-tag card-tag-pink">Pour piloter</span>
-                    <h3>Pilotage et métriques</h3>
-                    <p class="card-desc">Définissez les bons KPI, configurez vos outils et pilotez vos décisions avec
-                        des données fiables et exploitables.</p>
-                    <div class="card-benefits">
-                        <div class="benefit">Indicateurs pertinents</div>
-                        <div class="benefit">Tableaux de bord opérationnels</div>
-                        <div class="benefit">Reporting automatisé</div>
-                    </div>
-                    <a href="offres.html" class="btn-card btn-pink">Découvrir l'offre</a>
-                </div>
-                <div class="service-card reveal">
-                    <div class="card-number">03</div>
-                    <span class="card-tag card-tag-green">Pour accélérer</span>
-                    <h3>Développement commercial et Growth marketing</h3>
-                    <p class="card-desc">Générez des opportunités qualifiées, structurez votre pipeline et transformez
-                        vos efforts en chiffre d'affaires.</p>
-                    <div class="card-benefits">
-                        <div class="benefit">Pipeline commercial structuré</div>
-                        <div class="benefit">Prospection ciblée</div>
-                        <div class="benefit">Actions mesurables</div>
-                    </div>
-                    <a href="offres.html" class="btn-card btn-green">Découvrir l'offre</a>
-                </div>
-                <div class="service-card reveal">
-                    <div class="card-number">04</div>
-                    <span class="card-tag card-tag-ia">Pour s'outiller</span>
-                    <h3>Adaptons l'IA à votre développement commercial</h3>
-                    <p class="card-desc">Repérez où l'IA vous fait vraiment gagner du temps, choisissez l'outil à la
-                        taille de la tâche, et gardez la main sur chaque décision.</p>
-                    <div class="card-benefits">
-                        <div class="benefit">Diagnostic et feuille de route en 2 à 3 jours</div>
-                        <div class="benefit">IA connectée à votre CRM et à vos documents</div>
-                        <div class="benefit">L'IA prépare, votre équipe relit, corrige et décide</div>
-                    </div>
-                    <a href="offres.html#ia" class="btn-card btn-ia">Découvrir l'offre</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PARCOURS — Summary (full version: a-propos.html) -->
-    <section class="parcours" id="parcours">
-        <div class="container">
-            <div class="section-label">Mon parcours</div>
-            <div class="section-title"><span data-years-since="2015-09">11</span> ans d'expérience terrain</div>
-            <div class="section-subtitle">Du développement logiciel au business development, un parcours forgé par
-                l'action</div>
-            <a href="a-propos.html" class="parcours-link">Voir toutes mes expériences →</a>
-            <div class="timeline">
-                <div class="tl-item reveal">
-                    <span class="tl-dates">Avr 2026 — aujourd'hui</span>
-                    <h3>IA appliquée au développement commercial</h3>
-                    <div class="tl-company">Bon Impact</div>
-                    <p>Autoformation quotidienne : consignes (prompt engineering), connecteurs, agents, protocole MCP.
-                        Conception de Luna, l'assistante IA de Bon Impact, depuis la fin de l'été 2026.</p>
-                    <a href="luna.html" class="luna-puce"><span class="neuf">Nouveau</span>Voir Luna au fil de la vente →</a>
-                </div>
-                <div class="tl-item reveal">
-                    <span class="tl-dates">Déc 2022 — Mars 2026</span>
-                    <h3>Chargé de déploiement, mission freelance</h3>
-                    <div class="tl-company">Mon Diag Artif · Ministère de la Transition Écologique</div>
-                    <p>Service public numérique destiné aux collectivités pour mesurer l'artificialisation des sols.
-                        Prospection, CRM, webinaires, newsletters, partenariats (ADEME, CNFPT, AMRF).</p>
-                    <span class="tl-highlight">160 000+ diagnostics réalisés · +2 000 hectares déclarés préservés par les collectivités utilisatrices</span>
-                </div>
-                <div class="tl-item reveal">
-                    <span class="tl-dates">Nov 2020 — aujourd'hui</span>
-                    <h3>Engagement coopératif</h3>
-                    <div class="tl-company">Breizhicoop · Épicerie coopérative</div>
-                    <p>Épicerie coopérative et participative de plus de 1 100 coopérateurs. Trésorier (2022-2023) :
-                        budget prévisionnel sur 3 ans, subventions, réponse à un AMI de Rennes Métropole. Comité de
-                        suivi salarié (2021-2022). Bénévole épicier depuis 2020.</p>
-                    <span class="tl-highlight">+550 000 € de CA en 2024</span>
-                </div>
-                <div class="tl-item reveal">
-                    <span class="tl-dates">Sep 2015 — Nov 2020</span>
-                    <h3>Développeur, product owner, ingénieur d'affaires, puis responsable d'agence</h3>
-                    <div class="tl-company">ALTEN · Conseil & Ingénierie</div>
-                    <p>Responsable d'une agence de 25 consultant·es en technologies de l'information (2019-2020).
-                        Développement de portefeuille client, prospection, closing, recrutement et management.
-                        Division Système d'Information, Réseaux & Télécom.</p>
-                    <span class="tl-highlight">Équipe de 4 à 25 consultant·es · 20+ comptes clients adressés</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- LABO — Luna -->
-    <section class="labo" id="labo">
-        <div class="container">
-            <div class="section-label">Le labo Bon Impact</div>
-            <div class="section-title">Luna, l'assistante IA que je construis pour Bon Impact</div>
-            <div class="labo-head reveal">
-                <svg class="labo-icon" viewBox="0 0 64 64" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="lunaTile" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#C45A9C" />
-                            <stop offset="1" stop-color="#8BA840" />
-                        </linearGradient>
-                        <mask id="lunaCut">
-                            <rect width="64" height="64" fill="#fff" />
-                            <circle cx="41" cy="25" r="15" fill="#000" />
-                        </mask>
-                    </defs>
-                    <rect width="64" height="64" rx="15" fill="url(#lunaTile)" />
-                    <circle cx="30" cy="34" r="19" fill="#fff" mask="url(#lunaCut)" />
-                </svg>
-                <p class="labo-intro">Depuis la fin de l'été 2026, je construis Luna. Elle conseille, rédige et
-                    prépare ; je relis, je corrige, puis je décide. Au fil de l'usage, j'affine ses fiches et son
-                    contexte. Elle répond à partir de mes méthodes et de mes dossiers, pas de la seule culture
-                    générale d'un modèle.</p>
-            </div>
-            <div class="labo-grid">
-                <div class="labo-card reveal">
-                    <h3>Aucune conversation chez un fournisseur d'IA</h3>
-                    <p>Luna tourne sur mon ordinateur de travail, joignable seulement par un réseau privé. Aucune
-                        conversation ne part chez un fournisseur d'IA. Chaque nuit, une copie chiffrée part vers un
-                        stockage en ligne ; la clé qui l'ouvre n'est pas sur la machine.</p>
-                </div>
-                <div class="labo-card reveal">
-                    <h3>Un modèle à la taille du besoin</h3>
-                    <p>Un modèle moyen, qui tient sur un puissant ordinateur de bureau, appuyé sur une recherche
-                        documentaire soignée et mise à jour chaque nuit. Mon parti pris : un modèle moyen bien
-                        documenté bat un modèle plus gros mal documenté.</p>
-                </div>
-                <div class="labo-card reveal">
-                    <h3>Elle prépare, je relis et je décide</h3>
-                    <p>Toute écriture devient une carte à Valider / Refuser, inscrite dans un journal. Ses sources
-                        s'affichent sous chaque réponse.</p>
-                </div>
-                <div class="labo-card reveal">
-                    <h3>Pas d'IA quand elle ne sert à rien</h3>
-                    <p>Les demandes simples (« mes tâches », « à valider ») ont une réponse immédiate, sans faire
-                        tourner le modèle.</p>
-                </div>
-            </div>
-            <a href="luna.html" class="luna-encart large reveal">
-                <div><span class="etiq">Nouveau · La carte de Luna</span><span class="titre">Ce qu'elle fait, au fil de la vente</span>
-                    <p>De la prospection au suivi client : pour chaque usage, qui y répond le mieux, et ce qui est encore en chantier.</p>
-                    <span class="aller">Explorer la carte →</span></div>
-                <div class="luna-mini" data-luna-mini data-etiquettes aria-hidden="true"></div>
-            </a>
-            <div class="labo-foot reveal">
-                <p>Pensée pour les organisations qui ne peuvent pas confier leurs données à un fournisseur d'IA :
-                    services publics, santé, juridique, PME qui protègent leurs clients.</p>
-                <p>Aujourd'hui outil interne de Bon Impact ; une version pour d'autres structures est à l'étude.
-                    Luna est en construction : elle n'agit pas encore seule à l'extérieur.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta-section">
-        <div class="container">
-            <div class="cta-inner reveal">
-                <h2>Prêt à donner de l'impact à votre activité ?</h2>
-                <p>Discutons de votre projet lors d'un appel gratuit de 30 minutes. Sans engagement.</p>
-                <a href="https://cal.com/bonimpact/appel-decouverte" data-rdv class="btn-cta">Réserver mon appel gratuit</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div><img
-                        src="Logo_Bon_impact.svg"
-                        alt="Bon Impact" class="footer-logo">
-                    <p>Ensemble, donnons de l'impact à vos actions commerciales.</p>
+                    <p class="kick">Prenons le temps</p>
+                    <h2 id="appel-t">Trente minutes pour y voir clair</h2>
                 </div>
                 <div>
-                    <h4>Navigation</h4>
+                    <ol class="appel-lignes">
+                        <li>Audit de votre activité : où vous en êtes et ce qui coince.</li>
+                        <li>Je vous dis ce que je ferais, ou que je ne suis pas la bonne personne.</li>
+                        <li>Vous repartez avec une piste, sans engagement.</li>
+                    </ol>
+                    <a class="btn btn-main" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver mon appel gratuit</a>
+                </div>
+            </div>
+        </section>
+        <div class="vague" aria-hidden="true" style="background:var(--bg-appel);color:var(--bg-offres)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 20C260 70 520 10 800 50S1240 0 1440 40V80H0Z" fill="currentColor"/></svg></div>
+
+        <!-- 6. OFFRES -->
+        <section class="offres sec" aria-labelledby="offres-t">
+            <div class="wrap">
+                <div class="sec-tete">
+                    <p class="kick">Mes quatre offres</p>
+                    <h2 id="offres-t">Partez de ce qui vous gêne</h2>
+                    <p class="intro">Pas de catalogue : une porte d'entrée pour chaque situation.</p>
+                </div>
+                <div class="offres-liste">
+                    <article class="offre">
+                        <span class="num" aria-hidden="true">1</span>
+                        <h3>Cadrage stratégique et passage à l'échelle</h3>
+                        <p class="pb"><span class="sr">Le problème : </span>« Je lance un projet ou je change d'échelle, et je ne sais pas si mon modèle tient. »</p>
+                        <dl>
+                            <div><dt>Pour qui</dt><dd>Projets en lancement, structures qui changent d'échelle.</dd></div>
+                            <div><dt>Format</dt><dd>Diagnostic, ateliers de travail, enquête terrain si nécessaire, restitution.</dd></div>
+                            <div><dt>Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
+                        </dl>
+                        <p class="liens"><a class="lien" href="offres.html#offre-1">Voir l'offre<span class="sr"> Cadrage stratégique et passage à l'échelle</span> →</a></p>
+                    </article>
+                    <article class="offre">
+                        <span class="num" aria-hidden="true">2</span>
+                        <h3>Pilotage et métriques</h3>
+                        <p class="pb"><span class="sr">Le problème : </span>« Je pilote à l'intuition : mes chiffres ne me disent pas si ça marche. »</p>
+                        <dl>
+                            <div><dt>Pour qui</dt><dd>Structures qui veulent piloter sérieusement.</dd></div>
+                            <div><dt>Format</dt><dd>Ateliers sur les indicateurs, tableaux de bord, formation à leur lecture.</dd></div>
+                            <div><dt>Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
+                        </dl>
+                        <p class="liens"><a class="lien" href="offres.html#offre-2">Voir l'offre<span class="sr"> Pilotage et métriques</span> →</a></p>
+                    </article>
+                    <article class="offre">
+                        <span class="num" aria-hidden="true">3</span>
+                        <h3>Développement commercial et Growth marketing</h3>
+                        <p class="pb"><span class="sr">Le problème : </span>« Ma stratégie est claire, mais les rendez-vous et les ventes ne suivent pas. »</p>
+                        <dl>
+                            <div><dt>Pour qui</dt><dd>Structures qui veulent accélérer.</dd></div>
+                            <div><dt>Format</dt><dd>Plan d'actions priorisé, mise en œuvre directe ou co-pilotage, suivi des résultats.</dd></div>
+                            <div><dt>Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
+                        </dl>
+                        <p class="liens"><a class="lien" href="offres.html#offre-3">Voir l'offre<span class="sr"> Développement commercial et Growth marketing</span> →</a></p>
+                    </article>
+                    <article class="offre">
+                        <span class="num" aria-hidden="true">4</span>
+                        <h3>IA sur mesure</h3>
+                        <p class="long">Adaptons l'IA à votre développement commercial</p>
+                        <p class="pb"><span class="sr">Le problème : </span>« Je perds du temps commercial, et je ne sais ni où l'IA m'aiderait ni ce qu'elle ferait de mes données. »</p>
+                        <dl>
+                            <div><dt>Pour qui</dt><dd>Structures à impact qui veulent s'outiller d'IA sans exposer leurs données ni trahir leurs valeurs.</dd></div>
+                            <div><dt>Format</dt><dd>Diagnostic court, puis mise en œuvre lot par lot avec votre équipe.</dd></div>
+                            <div><dt>Durée</dt><dd>Diagnostic de 2 à 3 jours</dd></div>
+                        </dl>
+                        <p class="liens"><a class="lien" href="offres.html#offre-4">Voir l'offre<span class="sr"> IA sur mesure</span> →</a><a class="lien" href="#pilote">Le pilote à 3 structures ↓</a></p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <div class="vague" aria-hidden="true" style="background:var(--bg-offres);color:var(--bg-garantie)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 55C240 10 520 80 800 35S1200 20 1440 60V80H0Z" fill="currentColor"/></svg></div>
+
+        <!-- 7. L'IA COMME GARANTIE (id « labo » gardé pour les anciens liens) -->
+        <section class="garantie sec" id="labo" aria-labelledby="gar-t">
+            <div class="wrap">
+                <div class="sec-tete">
+                    <p class="kick">Ce que je promets</p>
+                    <h2 id="gar-t">Une IA qui reste à sa place</h2>
+                </div>
+                <ul class="engs">
+                    <li class="eng eng-1"><h3>L'IA prépare, vous décidez</h3><p>Rien ne part vers vos clients sans la validation d'une personne de votre équipe.</p></li>
+                    <li class="eng eng-2"><h3>Vous savez ce qui part chez un fournisseur</h3><p>Je vous dis ce qui est envoyé à un fournisseur d'IA, et je travaille avec les outils que vous avez ou choisissez.</p></li>
+                    <li class="eng eng-3"><h3>Une IA à la taille du besoin</h3><p>Là où l'IA ne sert à rien, je vous le dis ; là où elle sert, l'outil est cohérent avec vos engagements écologiques.</p></li>
+                </ul>
+                <div class="garantie-bas">
+                    <div class="pilote" id="pilote">
+                        <h3>Le pilote : 3 structures</h3>
+                        <p>Je recherche 3 structures pilotes, à conditions préférentielles, en échange d'un retour d'expérience.</p>
+                        <a class="lien" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>En parler lors d'un appel</a>
+                    </div>
+                    <div class="preuves">
+                        <h3>Les preuves, chez moi d'abord</h3>
+                        <p>J'applique cette méthode à Bon Impact avec Luna, l'assistante IA que je construis depuis la fin de l'été 2026. C'est aujourd'hui un outil interne ; une version pour d'autres structures est à l'étude.</p>
+                        <ul>
+                            <li><a class="lien" href="luna.html">Luna, au fil de la vente →</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="vague" aria-hidden="true" style="background:var(--bg-garantie);color:var(--bg-parcours)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 30C300 70 540 0 820 40S1240 70 1440 25V80H0Z" fill="currentColor"/></svg></div>
+
+        <!-- 8. PARCOURS -->
+        <section class="parcours sec" id="parcours" aria-labelledby="par-t">
+            <div class="wrap">
+                <div class="sec-tete">
+                    <p class="kick">D'où je viens</p>
+                    <h2 id="par-t">Des équipes techniques aux coopératives</h2>
+                </div>
+                <div class="par-liste">
+                    <article class="par par-1">
+                        <p class="par-dates">Sept. 2015 – nov. 2020</p>
+                        <h3>ALTEN</h3>
+                        <p class="par-role">Développeur, product owner, ingénieur d'affaires, puis responsable d'agence.</p>
+                        <p>Responsable d'une agence de 25 consultant·es en technologies de l'information : développement de portefeuille client, prospection, closing, recrutement et management.</p>
+                    </article>
+                    <article class="par par-2">
+                        <p class="par-dates">Depuis nov. 2020</p>
+                        <h3>Breizhicoop <span class="etiquette">engagement</span></h3>
+                        <p class="par-role">Engagement dans une épicerie coopérative rennaise.</p>
+                        <p>Plus de 1 100 coopérateurs ; trésorier en 2022-2023 (budget prévisionnel sur 3 ans, subventions), bénévole épicier depuis 2020.</p>
+                    </article>
+                </div>
+                <p><a class="lien" href="a-propos.html">Voir toutes mes expériences →</a></p>
+            </div>
+        </section>
+        <div class="vague" aria-hidden="true" style="background:var(--bg-parcours);color:var(--bg-final)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 45C220 5 500 75 780 35S1220 10 1440 50V80H0Z" fill="currentColor"/></svg></div>
+
+        <!-- 9. APPEL FINAL -->
+        <section class="final sec" aria-labelledby="fin-t">
+            <div class="wrap final-in">
+                <div>
+                    <h2 id="fin-t">Et si on s'appelait ?</h2>
+                    <p>Un appel gratuit de 30 minutes, sans engagement, pour voir si je peux vous aider.</p>
+                    <a class="btn btn-main" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver mon appel gratuit</a>
+                </div>
+                <div class="final-ecrire">
+                    <h3>Vous préférez écrire ?</h3>
+                    <p><a class="lien" href="mailto:jeremie.seguin@bonimpact.bzh">jeremie.seguin@bonimpact.bzh</a></p>
+                    <p class="donnees"><b>Vos données.</b> Ce site ne dépose aucun cookie et ne charge rien d'un autre site. <a href="mentions-legales.html#rendez-vous">Détails dans les mentions légales</a>.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div class="vague" aria-hidden="true" style="background:var(--bg-final);color:var(--bg-pied)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 25C260 75 540 5 820 45S1240 65 1440 20V80H0Z" fill="currentColor"/></svg></div>
+
+    <!-- 10. PIED DE PAGE -->
+    <footer class="pied sombre">
+        <div class="wrap">
+            <div class="foot-grid">
+                <nav aria-label="Navigation du pied de page">
+                    <h2>Navigation</h2>
                     <ul>
                         <li><a href="index.html">Accueil</a></li>
                         <li><a href="a-propos.html">Mes expériences</a></li>
                         <li><a href="offres.html">Offres</a></li>
-                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                        <li><a href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Prendre rendez-vous</a></li>
+                    </ul>
+                </nav>
+                <div>
+                    <h2>Le labo</h2>
+                    <ul>
+                        <li><a href="luna.html">Luna</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4>Contact</h4>
+                    <h2>Contact</h2>
                     <ul>
-                        <li>Jérémie SEGUIN</li>
+                        <li>Jérémie Seguin</li>
                         <li><a href="mailto:jeremie.seguin@bonimpact.bzh">jeremie.seguin@bonimpact.bzh</a></li>
-                        <li><a href="https://www.linkedin.com/in/jeremieseguin/" target="_blank"
-                                rel="noopener">LinkedIn</a></li>
+                        <li><a href="https://www.linkedin.com/in/jeremieseguin/" target="_blank" rel="noopener">LinkedIn</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>© <span data-current-year>2026</span> Bon Impact. Tous droits réservés. · <a href="mentions-legales.html">Mentions légales</a></p>
-            </div>
+            <p class="sig">Donnez de l'impact à vos actions commerciales</p>
+            <p class="copy">© <span data-current-year>2026</span> Bon Impact · <a href="mentions-legales.html">Mentions légales</a></p>
         </div>
     </footer>
 
-    <script>
-        (function () {
-            'use strict';
-
-            /* Nav glassmorphism on scroll */
-            var nav = document.getElementById('nav');
-            window.addEventListener('scroll', function () {
-                nav.classList.toggle('scrolled', window.scrollY > 60);
-            });
-
-            /* Scroll-triggered reveal */
-            var observer = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry, i) {
-                    if (entry.isIntersecting) {
-                        setTimeout(function () { entry.target.classList.add('visible'); }, i * 80);
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.15 });
-
-            document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
-        })();
-    </script>
-    <script src="luna-donnees.js?v=2026-11-13"></script>
-    <script src="annees.js"></script>
-    <script src="rdv.js"></script>
+    <script src="annees.js?v=2026-12-01a"></script>
+    <script src="rdv.js?v=2026-12-01a"></script>
 </body>
 
 </html>

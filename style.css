@@ -1,636 +1,403 @@
-/**
+/*
  * ============================================================================
- * BON IMPACT — Design System v2.0
+ * BON IMPACT : feuille de style commune, direction B « Feuille »
+ * Refonte d'après la charte graphique (décision de Jérémie du 1er déc. 2026).
  * ============================================================================
  *
- * Shared stylesheet for all pages (index, a-propos, offres).
- * Contains: design tokens, reset, layout, navigation, CTA section,
- * footer, animations, and responsive breakpoints.
- *
- * Page-specific styles live in <style> blocks within each HTML file.
- *
- * Color palette:
- *   - Mauve (#B2749D)   → Brand primary, CTAs, accents
- *   - Vert (#A9BA85)    → Success, highlights, nature/impact
- *   - Bleu clair (#9EBBD8) → Secondary, data/tech
- *   - Bleu foncé (#2E5368) → Headings, dark text
- *   - Bleu nuit (#1B3344)  → Dark backgrounds
- *
- * Typography:
- *   - Montserrat (display) → Headings, numbers, emphasis
- *   - Albert Sans (body)   → Body copy, UI elements
- *
- * Author: Bon Impact
- * Last updated: 2025
- * ============================================================================
+ * Étage 1, la charte telle quelle :
+ *   mauve #B2749D (jamais en texte : décor, soulignés, puces)
+ *   vert #A9BA85, bleu clair #9EBBD8, bleu foncé #2E5368
+ * Étage 2, écarts déclarés pour le contraste (tableau d'Interface, 1er déc.) :
+ *   encre #1F3B4B (texte courant), mauve profond #8A4C76 (texte mauve, boutons),
+ *   teintes pâles #F1E4EC, #EAEFDF, #E3EDF5, blanc cassé #FAFAF7.
+ * Polices : Montserrat (titres), Albert Sans (texte), servies par fonts/fonts.css.
+ * Rien n'est chargé d'un autre site.
  */
 
-
-/* ==========================================================================
-   1. DESIGN TOKENS
-   ========================================================================== */
+/* 1. JETONS ================================================================ */
 
 :root {
-    /* --- Brand colors --- */
-    --mauve:       #B2749D;
-    --mauve-deep:  #8E5A7D;
-    --mauve-light: #D4A5C4;
-    --vert:        #A9BA85;
-    --vert-deep:   #8EA06A;
-    --vert-light:  #C8D6AD;
-    --bleu-clair:  #9EBBD8;
-    --bleu-fonce:  #2E5368;
-    --bleu-nuit:   #1B3344;
+    --mauve: #B2749D;
+    --vert: #A9BA85;
+    --bleu-clair: #9EBBD8;
+    --bleu-fonce: #2E5368;
 
-    /* --- Neutrals --- */
-    --blanc:       #FFFFFF;
-    --creme:       #FAFAF7;
-    --gris-clair:  #F2F0ED;
-    --gris-moyen:  #D8D5D0;
-    --texte:       #2E3A40;
+    --encre: #1F3B4B;
+    --mauve-profond: #8A4C76;
+    --mauve-survol: #7A4268;
+    --papier: #FAFAF7;
+    --blanc: #FFFFFF;
+    --t-mauve: #F1E4EC;
+    --t-vert: #EAEFDF;
+    --t-bleu: #E3EDF5;
+    /* trait de séparation, jamais du texte : bleu clair mêlé de blanc */
+    --trait: #C9D7E5;
 
-    /* --- Typography --- */
-    --font-display: 'Montserrat', sans-serif;
-    --font-body:    'Albert Sans', sans-serif;
+    --f-titre: 'Montserrat', system-ui, sans-serif;
+    --f-texte: 'Albert Sans', system-ui, sans-serif;
 
-    /* --- Easing curves --- */
+    --s1: .5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2.5rem; --s5: 4rem; --s6: 6rem;
+    --t0: 1.0625rem; --t1: 1.25rem; --t2: 1.625rem; --t3: 2.25rem; --t4: clamp(2rem, 4.4vw, 3.25rem);
+
+    /* Noms de l'ancienne feuille, gardés pour les styles propres à luna.html
+       et mentions-legales.html (même valeur que la nouvelle charte). */
+    --creme: var(--papier);
+    --texte: var(--encre);
+    --font-display: var(--f-titre);
+    --font-body: var(--f-texte);
+    --mauve-deep: var(--mauve-profond);
+    --gris-clair: var(--t-bleu);
+    --gris-moyen: var(--trait);
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-    --ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* fonds des sections (les vagues les reprennent) */
+    --bg-hero: var(--papier); --bg-chiffres: var(--bleu-fonce); --bg-cas: var(--t-vert);
+    --bg-appel: var(--t-mauve); --bg-offres: var(--papier); --bg-garantie: var(--t-bleu);
+    --bg-parcours: var(--papier); --bg-final: var(--t-vert); --bg-pied: var(--bleu-fonce);
 }
 
+/* 2. FONDATIONS ============================================================ */
 
-/* ==========================================================================
-   2. RESET & FOUNDATIONS
-   ========================================================================== */
-
-*,
-*::before,
-*::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    font-size: 16px;
-}
-
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
-    font-family: var(--font-body);
-    color: var(--texte);
-    background: var(--creme);
+    margin: 0;
+    font-family: var(--f-texte);
+    font-size: var(--t0);
+    line-height: 1.6;
+    color: var(--encre);
+    background: var(--papier);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
 }
+img, svg { max-width: 100%; display: block; }
+h1, h2, h3, h4 { font-family: var(--f-titre); font-weight: 400; line-height: 1.2; margin: 0; color: var(--bleu-fonce); }
+h1 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.4; }
+h2 { font-size: var(--t3); }
+p { margin: 0 0 var(--s2); }
+ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; }
+blockquote, figure { margin: 0; }
 
-img {
-    max-width: 100%;
-    display: block;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-ul {
-    list-style: none;
-}
-
-
-/* ==========================================================================
-   3. GRAIN OVERLAY
-   --------------------------------------------------------------------------
-   Subtle noise texture applied globally via a fixed pseudo-element.
-   Non-interactive (pointer-events: none) and high z-index to sit on top.
-   ========================================================================== */
-
+/* Grain de la direction B : 5 % au plus (contraste mesuré au pire cas). */
 body::after {
-    content: '';
+    content: "";
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: 9999;
-    opacity: 0.025;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    z-index: 50;
+    opacity: .05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .2 0 0 0 0 .26 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* 3. ACCESSIBILITÉ ========================================================= */
 
-/* ==========================================================================
-   4. LAYOUT
-   ========================================================================== */
-
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 clamp(20px, 4vw, 40px);
+.skip {
+    position: absolute; left: -999px; top: 0; z-index: 100;
+    background: var(--bleu-fonce); color: #fff; padding: var(--s1) var(--s2);
+}
+.skip:focus { left: var(--s2); top: var(--s2); }
+:focus-visible { outline: 3px solid var(--bleu-fonce); outline-offset: 3px; border-radius: 2px; }
+.sombre :focus-visible { outline-color: #fff; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-.container-wide {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 clamp(20px, 4vw, 40px);
+/* 4. MISE EN PAGE ========================================================== */
+
+.wrap { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.sec { padding-block: var(--s5); }
+.sec-tete { max-width: 44rem; margin-bottom: var(--s4); }
+.kick {
+    font-family: var(--f-texte); text-transform: uppercase; letter-spacing: .08em;
+    font-size: 1rem; font-weight: 500; margin: 0 0 var(--s1); color: var(--mauve-profond);
+}
+.intro { font-size: var(--t1); }
+.lead { font-size: var(--t1); margin-top: var(--s2); }
+
+/* boutons et liens */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 48px; padding: .65rem 1.8rem; font: inherit; font-weight: 600;
+    text-decoration: none; cursor: pointer; border: 0;
+}
+.btn-main, .btn-menu {
+    background: var(--mauve-profond); color: #fff;
+    border-radius: 6px 28px 6px 28px;
+    transition: border-radius .2s, background-color .2s;
+}
+.btn-main:hover, .btn-menu:hover { border-radius: 28px 6px 28px 6px; background: var(--mauve-survol); }
+.lien { font-weight: 600; text-underline-offset: .25em; color: var(--bleu-fonce); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; margin-top: var(--s4); }
+
+/* soulignés tracés à la main */
+.mot, .mot2 { position: relative; white-space: normal; padding-bottom: .18em; }
+.mot { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8C40 2 80 11 120 5S180 4 197 7' stroke='%23B2749D' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") 0 100%/100% .28em no-repeat; }
+.mot2 { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 5C50 10 90 2 130 8S185 6 197 4' stroke='%23A9BA85' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") 0 100%/100% .3em no-repeat; }
+
+/* vagues entre sections */
+.vague { line-height: 0; margin-top: -1px; }
+.vague svg { width: 100%; height: clamp(30px, 5vw, 70px); }
+
+/* formes */
+.blob { position: absolute; display: block; }
+.feuille { position: absolute; display: block; width: 90px; z-index: 3; }
+
+/* 5. MENU ================================================================== */
+
+.menu-in {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: var(--s2) var(--s3); padding-block: var(--s2);
+}
+.menu .logo img { height: 44px; width: auto; }
+.menu ul { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); align-items: center; }
+.menu a:not(.btn) { text-decoration: none; display: inline-block; padding: .35rem .1rem; min-height: 24px; color: var(--bleu-fonce); font-weight: 500; }
+.menu a:not(.btn):hover { text-decoration: underline; text-underline-offset: .35em; }
+.menu a[aria-current] { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px; text-decoration-color: var(--mauve); }
+
+/* 6. APPEL FINAL ET PIED =================================================== */
+
+.final { background: var(--bg-final); }
+.final-in { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--s5); align-items: start; }
+.final h2 { margin-bottom: var(--s2); }
+.final h3 { font-size: var(--t2); margin-bottom: var(--s1); }
+.final-ecrire a { overflow-wrap: anywhere; }
+.donnees { margin-top: var(--s3); }
+
+.pied { background: var(--bg-pied); color: #fff; padding-block: var(--s5) var(--s3); }
+.pied a { color: #fff; }
+.foot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
+.foot-grid h2 {
+    font-family: var(--f-texte); text-transform: uppercase; letter-spacing: .08em;
+    font-size: .9rem; font-weight: 500; margin-bottom: var(--s2); color: #fff;
+}
+.foot-grid li { margin-bottom: .35rem; }
+.foot-grid a { display: inline-block; padding: .15rem 0; overflow-wrap: anywhere; }
+.sig { font-family: var(--f-titre); margin-top: var(--s4); font-size: var(--t2); color: var(--vert); }
+.copy { margin: 0; font-size: .95rem; }
+
+/* 7. ACCUEIL =============================================================== */
+
+.hero { position: relative; overflow: hidden; padding-bottom: var(--s6); }
+.hero-in { display: grid; grid-template-columns: 1.2fr .8fr; gap: var(--s4); align-items: end; position: relative; }
+.hero-txt { padding-bottom: var(--s3); }
+.ligne { margin-top: var(--s3); font-size: var(--t1); font-weight: 500; font-family: var(--f-titre); }
+.hero-vis { position: relative; display: grid; place-items: end center; min-height: 460px; }
+.portrait { position: relative; z-index: 2; width: min(290px, 72%); height: auto; }
+.hero .b1 { inset: 2% 0 0 16%; background: var(--vert); border-radius: 62% 38% 46% 54% / 55% 42% 58% 45%; }
+.hero .b2 { width: 110px; height: 110px; left: -6%; top: -2%; background: var(--bleu-clair); border-radius: 58% 42% 50% 50% / 45% 55% 45% 55%; }
+.hero .b3 { width: 60px; height: 60px; right: 0; top: 0; background: var(--mauve); border-radius: 50% 50% 40% 60%; }
+.f1 { left: 2%; bottom: 6%; color: var(--mauve); transform: rotate(-18deg); }
+.f2 { right: -2%; bottom: 30%; color: var(--bleu-fonce); transform: rotate(28deg) scale(.7); }
+
+/* bandeau de chiffres */
+.chiffres { background: var(--bleu-fonce); color: #fff; padding-block: var(--s4); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+.stats b { display: block; font-family: var(--f-titre); font-weight: 400; line-height: 1; font-size: clamp(2.4rem, 4.5vw, 3.6rem); color: var(--vert); }
+.stats li:nth-child(even) b { color: var(--bleu-clair); }
+.stats li:nth-child(even) { margin-top: var(--s2); }
+.stats span { display: block; margin-top: .5rem; }
+
+/* cas concret */
+.cas { background: var(--bg-cas); }
+.cas-tete { max-width: 46rem; margin-bottom: var(--s4); }
+.cas-sous { font-size: var(--t1); }
+.cas-periode { font-weight: 600; margin: .2rem 0 var(--s1); }
+.cas-corps { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--s3); }
+.cas-item { background: var(--blanc); padding: var(--s3); border-radius: 4px 64px 4px 64px; }
+.cas-item h3, .eng h3 { font-size: var(--t1); margin-bottom: var(--s1); }
+.cas-probleme { grid-column: 1 / 4; }
+.cas-fait { grid-column: 4 / 7; margin-top: var(--s4); border-radius: 64px 4px 64px 4px; }
+.cas-resultat { grid-column: 2 / 7; background: var(--bleu-fonce); color: #fff; border-radius: 64px 4px 64px 4px; padding: var(--s4); }
+.cas-resultat h3 { color: #fff; }
+.cas-chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); margin-top: var(--s2); }
+.cas-chiffres b { display: block; font-family: var(--f-titre); font-weight: 400; font-size: var(--t3); color: var(--vert); line-height: 1.1; }
+.cas-cit { grid-column: 1 / 7; margin-top: var(--s3); padding: var(--s3) var(--s4); border-radius: 4px 64px 4px 64px; background: var(--mauve-profond); color: #fff; }
+.cas-cit p { font-family: var(--f-titre); font-size: var(--t1); line-height: 1.55; margin: 0; }
+.cas-cit figcaption { margin-top: var(--s2); font-weight: 600; }
+
+/* appel de 30 minutes */
+.appel { background: var(--bg-appel); }
+.appel-in { display: grid; grid-template-columns: .9fr 1.1fr; gap: var(--s5); align-items: center; }
+.appel-lignes { display: grid; gap: var(--s2); margin-bottom: var(--s4); }
+.appel-lignes li { background: var(--blanc); padding: var(--s2) var(--s3); font-size: var(--t1); border-radius: 4px 40px 4px 40px; }
+.appel-lignes li:nth-child(2) { margin-left: var(--s4); border-radius: 40px 4px 40px 4px; }
+
+/* les quatre offres */
+.offres { background: var(--bg-offres); }
+.offres-liste { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+.offre { background: var(--t-bleu); padding: var(--s4) var(--s3) var(--s3); border-radius: 4px 80px 4px 80px; position: relative; }
+.offre:nth-child(even) { margin-top: var(--s5); border-radius: 80px 4px 80px 4px; background: var(--t-vert); }
+.offre:nth-child(3) { background: var(--t-mauve); }
+.offre .num { position: absolute; right: var(--s3); top: var(--s2); font-family: var(--f-titre); font-size: 4rem; line-height: 1; color: var(--mauve-profond); }
+.offre h3 { font-size: var(--t2); max-width: 80%; }
+.offre .long { font-weight: 600; margin: .3rem 0 0; color: var(--mauve-profond); }
+.pb { margin: var(--s2) 0; font-size: var(--t1); }
+.offre dl { display: grid; gap: .4rem; }
+.offre dt { font-weight: 600; font-size: .9rem; text-transform: uppercase; letter-spacing: .06em; color: var(--mauve-profond); }
+.offre .liens { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); margin-top: var(--s2); }
+
+/* l'IA comme garantie */
+.garantie { background: var(--bg-garantie); }
+.engs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); margin-bottom: var(--s5); }
+.eng { padding: var(--s3); background: var(--blanc); border-radius: 70px 4px 70px 4px; }
+.eng-2 { margin-top: var(--s3); border-radius: 4px 70px 4px 70px; }
+.eng-3 { margin-top: var(--s5); }
+.eng::before { content: ""; display: block; width: 54px; height: 54px; margin-bottom: var(--s2); background: var(--vert); border-radius: 0 100% 0 100%; }
+.eng-2::before { background: var(--mauve); }
+.eng-3::before { background: var(--bleu-clair); }
+.garantie-bas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+.garantie h3 { font-size: var(--t1); margin-bottom: var(--s1); }
+.pilote { background: var(--vert); color: var(--encre); padding: var(--s4); border-radius: 4px 80px 4px 80px; scroll-margin-top: var(--s3); }
+.garantie .pilote h3, .pilote .lien { color: var(--encre); }
+.preuves ul { display: grid; gap: .3rem; }
+.preuves a { display: inline-block; padding: .2rem 0; }
+
+/* parcours */
+.parcours { background: var(--bg-parcours); }
+.par-liste { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); margin-bottom: var(--s3); }
+.par { padding: var(--s3); border-radius: 4px 60px 4px 60px; background: var(--t-mauve); }
+.par-2 { border-radius: 60px 4px 60px 4px; background: var(--t-vert); margin-top: var(--s4); }
+.par-dates { font-weight: 600; color: var(--mauve-profond); margin-bottom: .2rem; }
+.par h3 { font-size: var(--t2); }
+.par-role { font-weight: 600; }
+.etiquette {
+    display: inline-block; vertical-align: middle; margin-left: .5rem;
+    font-family: var(--f-texte); font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
+    padding: .1rem .7rem; border-radius: 99px; background: var(--mauve-profond); color: #fff;
 }
 
+/* 8. OFFRES ================================================================ */
 
-/* ==========================================================================
-   5. SECTION HEADERS
-   --------------------------------------------------------------------------
-   Reusable label + title + subtitle pattern used across all pages.
-   ========================================================================== */
+.off-tete { position: relative; overflow: hidden; }
+.off-tete .b1 { width: 260px; height: 240px; right: -3%; top: -10%; background: var(--vert); border-radius: 62% 38% 46% 54% / 55% 42% 58% 45%; opacity: .55; }
+.off-tete h1, .exp-tete h1 { font-size: var(--t4); position: relative; }
+.off-tete .wrap, .exp-tete .wrap { position: relative; }
+.off-vue { background: var(--t-bleu); }
+.compar { width: 100%; border-collapse: separate; border-spacing: 0 var(--s2); }
+.compar caption { text-align: left; font-family: var(--f-titre); font-size: var(--t1); margin-bottom: var(--s2); color: var(--bleu-fonce); }
+.compar th, .compar td { text-align: left; vertical-align: top; padding: var(--s2); }
+.compar thead th { font-size: .9rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 500; color: var(--mauve-profond); padding-block: 0; }
+.compar tbody tr { background: var(--blanc); }
+.compar tbody th { font-family: var(--f-titre); font-weight: 400; font-size: var(--t1); }
+.compar tbody th a { color: var(--bleu-fonce); }
+.compar tbody tr > :first-child { border-radius: 4px 0 0 40px; }
+.compar tbody tr > :last-child { border-radius: 0 40px 4px 0; }
+.long-t { display: block; font-size: 1rem; color: var(--mauve-profond); font-family: var(--f-texte); font-weight: 600; margin-top: .3rem; }
 
+.off-detail { scroll-margin-top: var(--s2); }
+.off-detail.teinte { background: var(--t-mauve); }
+.ancre { display: block; position: relative; top: calc(-1 * var(--s2)); }
+.det-in { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--s5); }
+.det-tete .num {
+    display: grid; place-items: center; width: 4rem; height: 4rem; margin-bottom: var(--s2);
+    background: var(--vert); border-radius: 0 100% 0 100%; font-family: var(--f-titre); font-size: 1.8rem; color: var(--encre);
+}
+.det-tete .long { font-weight: 600; color: var(--mauve-profond); margin: .4rem 0 0; font-size: var(--t1); }
+.rubrique { margin-bottom: var(--s3); }
+.rubrique > h3 { font-size: var(--t1); margin-bottom: var(--s1); }
+.rubrique h4 { font-family: var(--f-texte); font-weight: 600; font-size: 1rem; color: var(--mauve-profond); margin: var(--s2) 0 var(--s1); }
+.det-pb { font-size: var(--t1); }
+.detail-liste { display: grid; gap: .5rem; margin-bottom: var(--s2); }
+.detail-liste li { padding-left: 1.4rem; position: relative; }
+.detail-liste li::before { content: ""; position: absolute; left: 0; top: .62em; width: .6rem; height: .6rem; border-radius: 50%; background: var(--vert); }
+.note { font-style: italic; }
+.det-pilote { background: var(--vert); color: var(--encre); padding: var(--s3); border-radius: 4px 60px 4px 60px; margin-bottom: var(--s3); }
+.det-pilote h3 { color: var(--encre); font-size: var(--t1); margin-bottom: var(--s1); }
+.det-pilote p:last-child { margin: 0; }
+.det-engs { background: var(--blanc); padding: var(--s3); border-radius: 60px 4px 60px 4px; margin-bottom: var(--s3); }
+
+/* 9. MES EXPÉRIENCES ======================================================= */
+
+.exp-tete { position: relative; overflow: hidden; }
+.exp-tete .b1 { width: 240px; height: 220px; right: -4%; top: -14%; background: var(--bleu-clair); border-radius: 58% 42% 50% 50% / 45% 55% 45% 55%; opacity: .55; }
+.exp-bloc { scroll-margin-top: var(--s2); }
+.exp-sous { font-weight: 600; }
+.frise-mda { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); margin: var(--s3) 0; }
+.frise-mda li { background: var(--blanc); padding: var(--s2); border-radius: 4px 40px 4px 40px; }
+.frise-mda li.ma-mission { background: var(--bleu-fonce); color: #fff; }
+.frise-mda b { display: block; font-family: var(--f-titre); font-weight: 400; font-size: var(--t1); }
+.niveaux { display: grid; gap: var(--s2); margin-top: var(--s2); }
+.niveaux li { padding-left: 1.4rem; position: relative; }
+.niveaux li::before { content: ""; position: absolute; left: 0; top: .62em; width: .6rem; height: .6rem; border-radius: 0 100% 0 100%; background: var(--vert); }
+.niveaux b { color: #fff; font-weight: 700; }
+.exp-liste { display: grid; gap: var(--s4); }
+.exp-carte { padding: var(--s4); border-radius: 4px 80px 4px 80px; background: var(--t-mauve); }
+.exp-carte.vert { background: var(--t-vert); border-radius: 80px 4px 80px 4px; }
+.exp-carte.bleu { background: var(--t-bleu); }
+.exp-carte h2 { margin-bottom: var(--s1); }
+.exp-carte h3 { font-size: var(--t1); margin: var(--s3) 0 .3rem; }
+.roles { display: grid; gap: var(--s2); margin-top: var(--s3); }
+.roles li { padding-left: 1.4rem; position: relative; }
+.roles li::before { content: ""; position: absolute; left: 0; top: .62em; width: .6rem; height: .6rem; border-radius: 0 100% 0 100%; background: var(--mauve); }
+.roles b { color: var(--bleu-fonce); }
+
+/* 10. GABARITS DE L'ANCIENNE FEUILLE (luna.html, mentions-legales.html) ==== */
+
+.container { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
 .section-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--mauve);
-    margin-bottom: 20px;
+    display: inline-flex; align-items: center; gap: 10px; margin-bottom: 20px;
+    font-size: .9rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mauve-profond);
 }
-
-.section-label::before {
-    content: '';
-    width: 28px;
-    height: 2px;
-    background: var(--mauve);
-    border-radius: 2px;
-}
-
+.section-label::before { content: ""; width: 28px; height: 3px; background: var(--mauve); border-radius: 2px; }
 .section-title {
-    font-family: var(--font-display);
-    font-size: clamp(32px, 4vw, 48px);
-    font-weight: 800;
-    color: var(--bleu-fonce);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    margin-bottom: 20px;
+    font-family: var(--f-titre); font-size: var(--t3); font-weight: 400; color: var(--bleu-fonce);
+    line-height: 1.2; margin-bottom: 20px;
 }
+.section-subtitle { font-size: var(--t1); line-height: 1.7; max-width: 780px; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease-out-expo), transform .8s var(--ease-out-expo); }
+.reveal.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
 
-.section-subtitle {
-    font-size: 18px;
-    line-height: 1.7;
-    color: var(--texte);
-    opacity: 0.75;
-    max-width: 780px;
-    text-wrap: balance;
-}
-
-
-/* ==========================================================================
-   6. NAVIGATION
-   --------------------------------------------------------------------------
-   Fixed top nav with glassmorphism on scroll (via .scrolled class).
-   Includes hamburger menu for mobile (hidden by default).
-   ========================================================================== */
-
-.nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    padding: 24px 0;
-    transition: all 0.5s var(--ease-out-expo);
-}
-
-/* Glassmorphism effect triggered by JS on scroll */
-.nav.scrolled {
-    background: rgba(250, 250, 247, 0.92);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    padding: 14px 0;
-    box-shadow: 0 1px 0 rgba(46, 83, 104, 0.06);
-}
-
-.nav-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.nav-logo {
-    height: 44px;
-    transition: transform 0.3s var(--ease-spring);
-}
-
-.nav-logo:hover {
-    transform: scale(1.04);
-}
-
-.nav-links {
-    display: flex;
-    gap: 36px;
-    align-items: center;
-}
-
-/* --- Nav link with animated underline --- */
-
-.nav-link {
-    font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--bleu-fonce);
-    position: relative;
-    padding: 4px 0;
-    transition: color 0.3s ease;
-}
-
-.nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: var(--mauve);
-    transition: width 0.4s var(--ease-out-expo);
-}
-
-.nav-link:hover {
-    color: var(--mauve);
-}
-
-.nav-link:hover::after,
-.nav-link.active::after {
-    width: 100%;
-}
-
-/* --- Nav CTA button --- */
-
-.nav-cta {
-    font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    background: var(--bleu-fonce);
-    color: var(--blanc);
-    padding: 14px 28px;
-    border-radius: 60px;
-    transition: all 0.4s var(--ease-out-expo);
-    box-shadow: 0 4px 16px rgba(46, 83, 104, 0.2);
-}
-
-.nav-cta:hover {
-    background: var(--mauve);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(178, 116, 157, 0.3);
-}
-
-/* --- Hamburger (mobile only) --- */
-
-.hamburger {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    cursor: pointer;
-    padding: 8px;
-    z-index: 110;
-}
-
-.hamburger span {
-    display: block;
-    width: 24px;
-    height: 2px;
-    background: var(--bleu-fonce);
-    transition: all 0.3s ease;
-}
-
-
-/* ==========================================================================
-   7. CTA SECTION
-   --------------------------------------------------------------------------
-   Gradient banner used as a call-to-action before the footer.
-   Shared across all pages.
-   ========================================================================== */
-
-.cta-section {
-    padding: 100px 0;
-    background: linear-gradient(135deg, var(--mauve) 0%, var(--bleu-fonce) 100%);
-    position: relative;
-    overflow: hidden;
-}
-
-/* Subtle radial light spots */
-.cta-section::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 80% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
-}
-
-.cta-inner {
-    text-align: center;
-    position: relative;
-    z-index: 1;
-    max-width: 700px;
-    margin: 0 auto;
-}
-
-.cta-inner h2 {
-    font-family: var(--font-display);
-    font-size: clamp(30px, 4vw, 44px);
-    font-weight: 800;
-    color: var(--blanc);
-    line-height: 1.15;
-    margin-bottom: 20px;
-}
-
-.cta-inner p {
-    font-size: 18px;
-    line-height: 1.7;
-    color: rgba(255, 255, 255, 0.8);
-    margin-bottom: 36px;
-}
-
+/* Appel de fin de luna.html : mêmes couleurs que l'appel final des autres pages */
+.cta-section { background: var(--t-vert); padding-block: var(--s5); }
+.cta-inner { max-width: 44rem; margin: 0 auto; text-align: center; }
+.cta-inner h2 { margin-bottom: var(--s2); }
+.cta-inner p { font-size: var(--t1); margin-bottom: var(--s3); }
 .btn-cta {
-    display: inline-block;
-    background: var(--blanc);
-    color: var(--bleu-fonce);
-    font-family: var(--font-body);
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    padding: 20px 48px;
-    border-radius: 60px;
-    transition: all 0.4s var(--ease-out-expo);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+    padding: .65rem 1.8rem; font-weight: 600; text-decoration: none;
+    background: var(--mauve-profond); color: #fff; border-radius: 6px 28px 6px 28px;
+    transition: border-radius .2s, background-color .2s;
 }
+.btn-cta:hover { border-radius: 28px 6px 28px 6px; background: var(--mauve-survol); }
 
-.btn-cta:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+/* 11. TÉLÉPHONE ============================================================ */
+
+@media (max-width: 820px) {
+    .hero-in, .appel-in, .final-in, .det-in, .garantie-bas, .par-liste, .engs,
+    .offres-liste, .cas-chiffres, .frise-mda { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .foot-grid { grid-template-columns: 1fr; }
+    .cas-corps { grid-template-columns: 1fr; }
+    .cas-corps > * { grid-column: 1 !important; margin-top: 0 !important; }
+    .offre:nth-child(even), .eng-2, .eng-3, .par-2 { margin-top: 0; }
+    .appel-lignes li:nth-child(2) { margin-left: 0; }
+    .stats li:nth-child(even) { margin-top: 0; }
+    .hero-vis { min-height: 380px; }
+    .off-tete .b1, .exp-tete .b1 { width: 130px; height: 120px; right: -12%; top: -6%; }
+    .sec { padding-block: var(--s4); }
+    .det-in { gap: var(--s3); }
+    .exp-carte, .cas-resultat, .pilote { padding: var(--s3); }
+    .cas-cit { padding: var(--s3); }
+    .compar, .compar tbody, .compar tr, .compar th, .compar td { display: block; width: 100%; }
+    .compar thead { position: absolute; left: -999px; }
+    .compar caption { display: block; width: 100%; }
+    .compar tbody tr { margin-bottom: var(--s3); border-radius: 4px 40px 4px 40px; }
+    .compar tbody tr > :first-child, .compar tbody tr > :last-child { border-radius: 0; }
+    .compar td { padding-top: 0; }
+    .compar td::before { content: attr(data-l); display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; color: var(--mauve-profond); }
 }
-
-
-/* ==========================================================================
-   7 bis. LIENS VERS LUNA
-   L'encart bleu nuit avec la carte en miniature (accueil, Mes expériences)
-   et la pastille de la frise du parcours. Données : luna-donnees.js.
-   ========================================================================== */
-
-.luna-encart {
-    --f-code: var(--bleu-clair);
-    --f-conversation: #6FA0CF;
-    --f-competence: var(--mauve-light);
-    --f-ecran: var(--vert);
-    --f-agent: #D9B26B;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    gap: 28px;
-    align-items: center;
-    margin-top: 24px;
-    background: var(--bleu-nuit);
-    color: var(--blanc);
-    border-radius: 18px;
-    padding: 28px 30px;
-    transition: all 0.4s var(--ease-out-expo);
-}
-
-.luna-encart:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 18px 40px rgba(27, 51, 68, 0.25);
-}
-
-.luna-encart.large {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-    margin-top: 40px;
-    padding: 34px 36px;
-}
-
-.luna-encart .etiq {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--mauve-light);
-}
-
-.luna-encart .titre {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    color: var(--blanc);
-    margin: 8px 0;
-}
-
-/* « a.luna-encart » : plus précis que les styles de texte des pages (.role-block p de
-   Mes expériences rendait ce texte gris foncé sur bleu nuit). */
-a.luna-encart p {
-    color: rgba(255, 255, 255, 0.75);
-    font-size: 14px;
-    line-height: 1.6;
-    margin: 0;
-    opacity: 1;
-}
-
-.luna-encart .aller {
-    display: inline-block;
-    margin-top: 14px;
-    color: var(--mauve-light);
-    font-weight: 700;
-    font-size: 14px;
-}
-
-.luna-mini {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 6px;
-    align-items: end;
-}
-
-.luna-mini div {
-    display: flex;
-    flex-direction: column-reverse;
-    gap: 4px;
-    align-items: center;
-}
-
-.luna-mini i {
-    width: 14px;
-    height: 14px;
-    border-radius: 4px;
-    background: var(--c);
-    border: 2px solid var(--c);
-}
-
-.luna-mini i.etude { background: transparent; }
-
-.luna-mini small {
-    font-size: 9px;
-    color: rgba(255, 255, 255, 0.55);
-    text-align: center;
-    line-height: 1.2;
-    margin-top: 4px;
-}
-
-.luna-puce {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 10px;
-    margin-top: 14px;
-    color: var(--mauve);
-    font-weight: 700;
-    font-size: 14px;
-    transition: color 0.3s ease, gap 0.3s var(--ease-out-expo);
-}
-
-.luna-puce:hover {
-    color: var(--mauve-deep);
-    gap: 14px;
-}
-
-.luna-puce .neuf {
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--mauve-light);
-}
-
-@media (max-width: 760px) {
-    .luna-encart, .luna-encart.large { grid-template-columns: minmax(0, 1fr); }
-}
-
-
-/* ==========================================================================
-   8. FOOTER
-   ========================================================================== */
-
-footer {
-    background: var(--bleu-nuit);
-    color: rgba(255, 255, 255, 0.7);
-    padding: 64px 0 28px;
-}
-
-.footer-grid {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 60px;
-    margin-bottom: 48px;
-}
-
-.footer-logo {
-    height: 40px;
-    margin-bottom: 18px;
-    opacity: 0.9;
-}
-
-footer p {
-    font-size: 15px;
-    line-height: 1.7;
-}
-
-footer h4 {
-    font-family: var(--font-display);
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--blanc);
-    margin-bottom: 20px;
-}
-
-footer li {
-    margin-bottom: 12px;
-}
-
-footer a {
-    color: rgba(255, 255, 255, 0.6);
-    transition: color 0.3s ease;
-}
-
-footer a:hover {
-    color: var(--mauve-light);
-}
-
-.footer-bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    padding-top: 24px;
-    text-align: center;
-    font-size: 13px;
-    opacity: 0.5;
-}
-
-.footer-bottom a {
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-
-
-/* ==========================================================================
-   9. ANIMATIONS
-   ========================================================================== */
-
-/* Entry animation used by hero elements */
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(28px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Scroll-triggered reveal (activated by IntersectionObserver in JS) */
-.reveal {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
-}
-
-.reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-
-/* ==========================================================================
-   10. RESPONSIVE — SHARED BREAKPOINTS
-   --------------------------------------------------------------------------
-   Page-specific responsive rules live in each HTML file's <style> block.
-   Only shared components (nav, footer, etc.) are handled here.
-   ========================================================================== */
-
-@media (max-width: 1024px) {
-    .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 36px;
-    }
-}
-
-@media (max-width: 768px) {
-    /* Mobile nav: hide links, show hamburger */
-    .nav-links {
-        display: none;
-    }
-
-    .nav-links.open {
-        display: flex;
-        flex-direction: column;
-        position: fixed;
-        inset: 0;
-        background: var(--creme);
-        justify-content: center;
-        align-items: center;
-        gap: 28px;
-        z-index: 105;
-    }
-
-    .hamburger {
-        display: flex;
-    }
+@media (max-width: 420px) {
+    .stats { grid-template-columns: 1fr; }
+    .wrap, .container { width: min(100% - 2rem, 72rem); }
+    .menu ul { gap: var(--s1) var(--s2); }
+    .menu li:last-child { flex-basis: 100%; }
+    .btn-menu { width: 100%; }
+    .offre { padding-inline: var(--s2); }
+    .offre h3 { max-width: 75%; }
+    h2 { font-size: var(--t2); }
+    .compar tbody th, .compar td { padding-inline: var(--s2); }
 }

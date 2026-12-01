@@ -5,969 +5,184 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mes expériences | Bon Impact</title>
-    <!-- Favicon -->
+    <meta name="description" content="Jérémie Seguin, freelance en développement commercial depuis 2022. Plus de 20 comptes clients adressés, et un accompagnement pour adapter l'IA à vos usages commerciaux.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <meta name="description"
-        content="Jérémie Seguin, freelance en développement commercial depuis 2022. Plus de 20 comptes clients adressés, et un accompagnement pour adapter l'IA à vos usages commerciaux.">
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="style.css?v=2026-11-13c">
-
-    <!-- Page-specific styles: À PROPOS -->
-    <style>
-        /* HERO */
-        .hero-about {
-            min-height: 85vh;
-            display: flex;
-            align-items: center;
-            background: var(--bleu-nuit);
-            position: relative;
-            overflow: hidden;
-            padding: 140px 0 100px;
-        }
-
-        .hero-about::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(ellipse 70% 60% at 10% 80%, rgba(169, 186, 133, 0.12) 0%, transparent 70%), radial-gradient(ellipse 50% 50% at 90% 20%, rgba(178, 116, 157, 0.1) 0%, transparent 70%);
-        }
-
-        .hero-about-grid {
-            display: grid;
-            grid-template-columns: 0.85fr 1.15fr;
-            gap: 80px;
-            align-items: center;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-photo-wrapper {
-            position: relative;
-        }
-
-        .hero-photo-wrapper::before {
-            content: '';
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            right: -20px;
-            bottom: -20px;
-            background: var(--mauve);
-            opacity: 0.12;
-            border-radius: 20px;
-            z-index: 0;
-        }
-
-        .hero-photo {
-            width: 100%;
-            border-radius: 20px;
-            box-shadow: 0 32px 72px rgba(0, 0, 0, 0.3);
-            position: relative;
-            z-index: 1;
-            opacity: 0;
-            animation: fadeUp 0.9s var(--ease-out-expo) 0.2s forwards;
-        }
-
-        /* Intro cards */
-        .intro-cards {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            margin-bottom: 24px;
-        }
-
-        .intro-card {
-            background: rgba(255, 255, 255, 0.07);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            padding: 24px 22px;
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.4s var(--ease-out-expo);
-            opacity: 0;
-            animation: fadeUp 0.8s var(--ease-out-expo) forwards;
-        }
-
-        .intro-card:nth-child(1) {
-            animation-delay: 0.3s;
-        }
-
-        .intro-card:nth-child(2) {
-            animation-delay: 0.4s;
-        }
-
-        .intro-card:nth-child(3) {
-            animation-delay: 0.5s;
-        }
-
-        .intro-card:nth-child(4) {
-            animation-delay: 0.6s;
-        }
-
-        .intro-card:hover {
-            transform: translateY(-4px);
-            background: rgba(255, 255, 255, 0.12);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
-
-        .intro-card h3 {
-            font-family: var(--font-body);
-            font-size: 14px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-bottom: 8px;
-        }
-
-        .intro-card p,
-        .intro-card li {
-            color: var(--blanc);
-            font-size: 14px;
-            opacity: 0.85;
-            line-height: 1.6;
-            margin: 0;
-        }
-
-        .intro-card ul {
-            padding: 0;
-        }
-
-        .intro-card li::before {
-            content: '\2192\0020';
-            color: var(--vert);
-            font-weight: 700;
-        }
-
-        .card-blue h3 {
-            color: var(--bleu-clair);
-        }
-
-        .card-pink h3 {
-            color: var(--mauve-light);
-        }
-
-        .card-green h3 {
-            color: var(--vert-light);
-        }
-
-        .card-blue {
-            border-left: 3px solid var(--bleu-clair);
-        }
-
-        .card-pink {
-            border-left: 3px solid var(--mauve);
-        }
-
-        .card-green {
-            border-left: 3px solid var(--vert);
-        }
-
-        .connection-phrase {
-            background: rgba(178, 116, 157, 0.15);
-            border-left: 4px solid var(--mauve);
-            padding: 24px 28px;
-            border-radius: 12px;
-            opacity: 0;
-            animation: fadeUp 0.8s var(--ease-out-expo) 0.7s forwards;
-        }
-
-        .connection-phrase p {
-            color: var(--blanc);
-            font-size: 18px;
-            font-style: italic;
-            font-weight: 500;
-            margin: 0;
-            line-height: 1.6;
-        }
-
-        /* PARCOURS */
-        .parcours {
-            padding: 120px 0;
-            background: var(--gris-clair);
-        }
-
-        .timeline {
-            margin-top: 72px;
-            position: relative;
-            padding-left: 52px;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 9px;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: linear-gradient(180deg, var(--mauve) 0%, var(--vert) 50%, var(--bleu-clair) 100%);
-        }
-
-        .tl-item {
-            position: relative;
-            margin-bottom: 48px;
-            background: var(--blanc);
-            padding: 40px 44px;
-            border-radius: 18px;
-            border: 1px solid var(--gris-moyen);
-            transition: all 0.4s var(--ease-out-expo);
-        }
-
-        .tl-item:hover {
-            transform: translateX(6px);
-            box-shadow: 0 12px 36px rgba(46, 83, 104, 0.08);
-            border-color: var(--mauve);
-        }
-
-        .tl-item::before {
-            content: '';
-            position: absolute;
-            left: -52px;
-            top: 44px;
-            width: 18px;
-            height: 18px;
-            background: var(--creme);
-            border: 3px solid var(--mauve);
-            border-radius: 50%;
-            z-index: 1;
-        }
-
-        .tl-dates {
-            display: inline-block;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            background: var(--mauve);
-            color: var(--blanc);
-            padding: 6px 16px;
-            border-radius: 20px;
-            margin-bottom: 16px;
-        }
-
-        .tl-item>h2 {
-            font-family: var(--font-display);
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--bleu-fonce);
-            line-height: 1.3;
-            margin-bottom: 4px;
-        }
-
-        .tl-company {
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--vert);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-bottom: 16px;
-        }
-
-        .tl-item>p {
-            font-size: 15px;
-            line-height: 1.8;
-            color: var(--texte);
-            margin-bottom: 12px;
-        }
-
-        .tl-link {
-            color: var(--mauve);
-            font-weight: 600;
-            font-size: 14px;
-            border-bottom: 1px solid rgba(178, 116, 157, 0.3);
-            transition: color 0.3s ease;
-        }
-
-        .tl-link:hover {
-            color: var(--vert);
-            border-color: var(--vert);
-        }
-
-        /* Detail blocks */
-        .tl-detail-block {
-            margin-top: 28px;
-            padding-top: 24px;
-            border-top: 1px dashed var(--gris-moyen);
-        }
-
-        .tl-detail-block h3 {
-            font-family: var(--font-display);
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--bleu-fonce);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-bottom: 16px;
-        }
-
-        .tl-detail-block h4 {
-            font-family: var(--font-body);
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--vert);
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            margin-top: 20px;
-            margin-bottom: 10px;
-        }
-
-        .tl-detail-block p {
-            font-size: 15px;
-            line-height: 1.75;
-            color: var(--texte);
-            margin-bottom: 10px;
-        }
-
-        .tl-detail-block ul {
-            padding-left: 0;
-            margin: 12px 0;
-        }
-
-        .tl-detail-block li {
-            font-size: 14px;
-            line-height: 1.7;
-            color: var(--texte);
-            margin-bottom: 8px;
-            padding-left: 20px;
-            position: relative;
-        }
-
-        .tl-detail-block li::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 10px;
-            width: 6px;
-            height: 6px;
-            background: var(--bleu-clair);
-            border-radius: 50%;
-        }
-
-        .tl-detail-block li ul {
-            margin-left: 16px;
-            margin-top: 6px;
-        }
-
-        .tl-detail-block li li::before {
-            background: var(--bleu-clair);
-            width: 5px;
-            height: 5px;
-        }
-
-        /* Impact metrics */
-        .impact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 16px;
-            margin: 20px 0;
-        }
-
-        .impact-metric {
-            background: var(--gris-clair);
-            padding: 20px;
-            border-radius: 12px;
-            text-align: center;
-            border: 1px solid var(--gris-moyen);
-            transition: all 0.3s var(--ease-out-expo);
-        }
-
-        .impact-metric:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 18px rgba(46, 83, 104, 0.08);
-        }
-
-        .metric-number {
-            font-family: var(--font-display);
-            font-size: 28px;
-            font-weight: 800;
-            color: var(--mauve);
-            line-height: 1;
-            margin-bottom: 6px;
-        }
-
-        .metric-label {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--texte);
-            opacity: 0.7;
-            line-height: 1.4;
-        }
-
-        /* Frise : de la start-up d'État à la reprise */
-        .frise {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin: 24px 0 16px;
-            position: relative;
-        }
-
-        .frise::before {
-            content: '';
-            position: absolute;
-            top: 7px;
-            left: 8px;
-            right: 8px;
-            height: 2px;
-            background: linear-gradient(90deg, var(--gris-moyen), var(--bleu-clair), var(--vert));
-        }
-
-        .frise-etape {
-            position: relative;
-            padding-top: 28px;
-        }
-
-        .frise-etape::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: var(--blanc);
-            border: 3px solid var(--gris-moyen);
-            box-sizing: border-box;
-        }
-
-        .frise-etape.ma-mission::before {
-            border-color: var(--bleu-clair);
-        }
-
-        .frise-etape.reprise::before {
-            background: var(--vert);
-            border-color: var(--vert);
-            box-shadow: 0 0 0 5px rgba(169, 186, 133, 0.25);
-        }
-
-        .frise-date {
-            font-family: var(--font-display);
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--bleu-fonce);
-            letter-spacing: 0.04em;
-            margin-bottom: 4px;
-        }
-
-        .tl-detail-block .frise-etape p {
-            font-size: 14px;
-            line-height: 1.55;
-            margin-bottom: 8px;
-        }
-
-        .frise-badge {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            background: var(--vert);
-            color: var(--blanc);
-            padding: 4px 12px;
-            border-radius: 12px;
-        }
-
-        /* Role sub-blocks */
-        .role-block {
-            margin-top: 32px;
-            padding-top: 24px;
-            border-top: 2px dashed rgba(46, 83, 104, 0.1);
-        }
-
-        .role-dates-badge {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            background: var(--bleu-clair);
-            color: var(--blanc);
-            padding: 5px 14px;
-            border-radius: 12px;
-            margin-bottom: 12px;
-        }
-
-        .role-block h3 {
-            font-family: var(--font-display);
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--bleu-fonce);
-            margin-bottom: 12px;
-        }
-
-        .role-block h4 {
-            font-family: var(--font-body);
-            font-size: 14px;
-            font-weight: 700;
-            color: var(--vert);
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            margin-top: 16px;
-            margin-bottom: 8px;
-        }
-
-        .role-block p {
-            font-size: 15px;
-            line-height: 1.75;
-            color: var(--texte);
-            margin-bottom: 8px;
-        }
-
-        .role-block p strong {
-            color: var(--bleu-fonce);
-            font-weight: 700;
-        }
-
-        .role-block ul {
-            padding-left: 0;
-            margin: 10px 0;
-        }
-
-        .role-block li {
-            font-size: 14px;
-            line-height: 1.7;
-            color: var(--texte);
-            margin-bottom: 6px;
-            padding-left: 20px;
-            position: relative;
-        }
-
-        .role-block li::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 10px;
-            width: 6px;
-            height: 6px;
-            background: var(--bleu-clair);
-            border-radius: 50%;
-        }
-
-        .tl-highlight {
-            display: inline-block;
-            background: rgba(169, 186, 133, 0.15);
-            color: var(--vert-deep);
-            font-weight: 700;
-            padding: 6px 14px;
-            border-radius: 8px;
-            font-size: 14px;
-            margin-top: 10px;
-        }
-
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .hero-about-grid {
-                grid-template-columns: 1fr;
-                gap: 48px;
-            }
-
-            .hero-photo-wrapper {
-                max-width: 380px;
-                margin: 0 auto;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .frise {
-                grid-template-columns: 1fr;
-                gap: 20px;
-            }
-
-            .frise::before {
-                top: 8px;
-                bottom: 8px;
-                left: 7px;
-                right: auto;
-                width: 2px;
-                height: auto;
-                background: linear-gradient(180deg, var(--gris-moyen), var(--bleu-clair), var(--vert));
-            }
-
-            .frise-etape {
-                padding-top: 0;
-                padding-left: 32px;
-            }
-
-            .intro-cards {
-                grid-template-columns: 1fr;
-            }
-
-            .timeline {
-                padding-left: 36px;
-            }
-
-            .tl-item {
-                padding: 28px 24px;
-            }
-
-            .tl-item::before {
-                left: -36px;
-            }
-
-            .impact-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css?v=2026-12-01a">
 </head>
 
 <body>
-    <!-- NAV -->
-    <nav class="nav" id="nav">
-        <div class="container">
-            <div class="nav-inner">
-                <a href="index.html"><img src="Logo_Bon_impact.svg" alt="Bon Impact" class="nav-logo"></a>
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="index.html" class="nav-link">Accueil</a></li>
-                    <li><a href="a-propos.html" class="nav-link active">Mes expériences</a></li>
-                    <li><a href="offres.html" class="nav-link">Offres</a></li>
-                    <li><a href="https://cal.com/bonimpact/appel-decouverte" data-rdv class="nav-cta">Prendre rendez-vous</a></li>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+
+    <!-- 1. MENU -->
+    <header class="menu">
+        <div class="wrap menu-in">
+            <a class="logo" href="index.html"><img src="Logo_Bon_impact.svg" alt="Bon Impact, accueil" width="144" height="44"></a>
+            <nav aria-label="Principal">
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="a-propos.html" aria-current="page">Mes expériences</a></li>
+                    <li><a href="offres.html">Offres</a></li>
+                    <li><a class="btn btn-menu" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Prendre rendez-vous</a></li>
                 </ul>
-                <div class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
-                    <span></span><span></span><span></span>
-                </div>
-            </div>
+            </nav>
         </div>
-    </nav>
+    </header>
 
-    <!-- HERO -->
-    <section class="hero-about">
-        <div class="container">
-            <div class="hero-about-grid">
-                <div class="hero-photo-wrapper"><img src="Jeremie_a_propos.png" alt="Jérémie Seguin" class="hero-photo">
+    <main id="contenu">
+        <!-- EN-TÊTE -->
+        <section class="exp-tete sec" aria-labelledby="h1">
+            <span class="blob b1" aria-hidden="true"></span>
+            <div class="wrap">
+                <h1 id="h1">Mes expériences</h1>
+                <p class="intro">Ce que j'ai fait, classé par ce qu'on peut en vérifier.</p>
+                <div class="actions"><a class="btn btn-main" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit de 30 min</a></div>
+            </div>
+        </section>
+        <div class="vague" aria-hidden="true" style="background:var(--papier);color:var(--t-vert)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 40C300 80 520 0 800 30S1240 70 1440 20V80H0Z" fill="currentColor"/></svg></div>
+
+        <!-- A. MON DIAG ARTIF, CAS CONCRET -->
+        <section class="cas sec exp-bloc" id="mon-diag-artif" aria-labelledby="mda-t">
+            <div class="wrap">
+                <div class="cas-tete">
+                    <p class="kick">Une histoire vraie</p>
+                    <h2 id="mda-t">Mon Diag Artif · Ministère de la Transition écologique</h2>
+                    <p class="cas-periode">Déc. 2022 – mars 2026 · Chargé de déploiement, mission freelance</p>
+                    <p class="cas-sous">Service public numérique destiné en priorité aux collectivités et aux services de l'État. Lancé en 2021 en start-up d'État.</p>
+                    <ol class="frise-mda" id="frise-mon-diag-artif" aria-label="Frise du service">
+                        <li><b>2021</b>Lancement en start-up d'État</li>
+                        <li class="ma-mission"><b>Déc. 2022 – mars 2026</b>Ma mission : déploiement, indicateurs d'impact, adoption</li>
+                        <li><b>2026</b>Repris par le Cerema et l'IGN. Service pérennisé.</li>
+                    </ol>
                 </div>
+                <div class="cas-corps">
+                    <div class="cas-item cas-probleme">
+                        <h3>Problème</h3>
+                        <p>Les collectivités devaient établir une trajectoire de sobriété foncière (loi « Zéro artificialisation nette ») sans savoir mesurer leur consommation d'espaces naturels, agricoles et forestiers (NAF). Le service public conçu pour les y aider devait encore trouver ses utilisateurs et prouver son utilité.</p>
+                    </div>
+                    <div class="cas-item cas-fait">
+                        <h3>Ce que j'ai fait</h3>
+                        <p>Le cadre AARRI (Acquisition, Activation, Rétention, Référence, Impact), appliqué métier par métier :</p>
+                        <ul class="detail-liste">
+                            <li>Définition de l'objectif d'impact, indicateurs, CRM</li>
+                            <li>Prospection de collectivités et services de l'État</li>
+                            <li>Partenariats (ADEME, FNCAUE, CNFPT, AMRF, Idéalco)</li>
+                            <li>Webinaires, newsletters, LinkedIn, assistance utilisateurs</li>
+                            <li>Mise en place et suivi d'indicateurs d'impact</li>
+                        </ul>
+                    </div>
+                    <div class="cas-item cas-resultat sombre">
+                        <h3>Résultats, sur 3 niveaux</h3>
+                        <ul class="niveaux">
+                        <li><b>Usages :</b> 50 000 visites par an · 160 000+ diagnostics · 26 000 téléchargés · 100 % des DDT(M) utilisatrices. Chiffres à la fin de ma mission, mars 2026 ; le service continue.</li>
+                        <li><b>Mesurable (depuis juin 2025) :</b> plus de 1 500 collectivités ont activé au moins un levier de sobriété foncière.</li>
+                        <li><b>Déclaré :</b> +2 000 hectares préservés, selon les réponses des collectivités (mars 2026). Chiffre déclaratif, non mesuré.</li>
+                    </ul>
+                    </div>
+                    <figure class="cas-cit">
+                        <blockquote>
+                            <p>« Jérémie a mené le déploiement du produit de la phase de construction à l'outil qui fait référence. De centaines de collectivités à plus de 75 % des territoires français couverts, il a identifié les relais de déploiement et activé une diversité de canaux pour créer les conditions de prise en main de l'outil. Je recommande Jérémie pour son écoute des utilisateurs, son engagement à porter leurs besoins auprès de l'équipe et sa pédagogie pour transformer des sujets complexes en informations actionnables. »</p>
+                        </blockquote>
+                        <figcaption>Inès, équipe Mon Diag Artif (beta.gouv)</figcaption>
+                    </figure>
+                </div>
+                <p class="actions"><a class="lien" href="https://mondiagartif.beta.gouv.fr/" target="_blank" rel="noopener">Découvrir la plateforme →</a></p>
+            </div>
+        </section>
+        <div class="vague" aria-hidden="true" style="background:var(--t-vert);color:var(--papier)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 30C240 0 480 70 760 40S1220 10 1440 50V80H0Z" fill="currentColor"/></svg></div>
+
+        <!-- B, C, D -->
+        <section class="sec" aria-label="Autres expériences">
+            <div class="wrap exp-liste">
+                <article class="exp-carte exp-bloc" id="breizhicoop" aria-labelledby="bzh-t">
+                    <p class="par-dates">Depuis nov. 2020 · plus de 1 100 coopérateurs · plus de 550 000 € de chiffre d'affaires en 2024</p>
+                    <h2 id="bzh-t">Breizhicoop <span class="etiquette">engagement</span></h2>
+                    <p class="exp-sous">Épicerie coopérative et participative rennaise.</p>
+                    <ul class="roles">
+                        <li><b>Trésorier (2022-2023).</b> Budget prévisionnel sur 3 ans, recherche de subventions, réponse à un AMI de Rennes Métropole, assemblée générale.</li>
+                        <li><b>Comité de suivi salarié (2021-2022).</b> Rôle d'employeur partagé pour les 2 salariées.</li>
+                        <li><b>Bénévole épicier.</b> 3 h par mois depuis 2020.</li>
+                    </ul>
+                    <p class="actions"><a class="lien" href="https://breizhicoop.fr" target="_blank" rel="noopener">Découvrir Breizhicoop →</a></p>
+                </article>
+
+                <article class="exp-carte bleu exp-bloc" id="alten" aria-labelledby="alten-t">
+                    <p class="par-dates">Sept. 2015 – nov. 2020</p>
+                    <h2 id="alten-t">ALTEN</h2>
+                    <p class="exp-sous">Développeur, product owner, ingénieur d'affaires, puis responsable d'une agence de 25 consultant·es en technologies de l'information, 20+ clients.</p>
+                    <ul class="roles">
+                        <li><b>Responsable d'agence (juin 2019 – nov. 2020).</b> Équipe de 15 à 25 consultant·es, 20+ clients, division Système d'Information, Réseaux et Télécom : portefeuille client et CRM, prospection, closing, recrutement, management, suivi financier de l'agence.</li>
+                        <li><b>Ingénieur d'affaires (déc. 2017 – juin 2019).</b> Équipe de 4 à 15 consultant·es, environ 10 clients.</li>
+                        <li><b>Consultant développeur, puis product owner (sept. 2015 – déc. 2017).</b> Orange Business Services, Arkéa Banque, Orange : ateliers utilisateurs, user stories, recette, développement et support.</li>
+                    </ul>
+                    <p class="actions"><a class="lien" href="https://www.alten.fr" target="_blank" rel="noopener">Découvrir ALTEN →</a></p>
+                </article>
+
+                <article class="exp-carte vert exp-bloc" id="ia-appliquee" aria-labelledby="ia-t">
+                    <p class="par-dates">Depuis avril 2026</p>
+                    <h2 id="ia-t">IA appliquée au développement commercial</h2>
+                    <p>Je m'y forme chaque jour sur des cas réels, et je construis Luna, l'assistante IA de Bon Impact.</p>
+                    <p><a class="lien" href="luna.html">Luna, au fil de la vente →</a></p>
+                </article>
+            </div>
+        </section>
+        <div class="vague" aria-hidden="true" style="background:var(--papier);color:var(--bg-final)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 45C220 5 500 75 780 35S1220 10 1440 50V80H0Z" fill="currentColor"/></svg></div>
+        <!-- APPEL FINAL -->
+        <section class="final sec" aria-labelledby="fin-t">
+            <div class="wrap final-in">
                 <div>
-                    <div class="intro-cards">
-                        <div class="intro-card card-blue">
-                            <h3>Mon Rôle</h3>
-                            <p>Aider les structures à clarifier leur stratégie, à se développer commercialement et à s'outiller d'une IA utile.</p>
-                        </div>
-                        <div class="intro-card card-pink">
-                            <h3>Mes Valeurs</h3>
-                            <p>Transition écologique, inclusion et optimisme.</p>
-                        </div>
-                        <div class="intro-card card-green">
-                            <h3>Mon Approche</h3>
-                            <ul>
-                                <li>Orientée résultats</li>
-                                <li>Adaptée à chaque projet</li>
-                            </ul>
-                        </div>
-                        <div class="intro-card card-blue">
-                            <h3>+ de 20</h3>
-                            <p>comptes clients adressés.</p>
-                        </div>
-                    </div>
-                    <div class="connection-phrase">
-                        <p>"Construisons ensemble un avenir commercial durable et impactant."</p>
-                    </div>
+                    <h2 id="fin-t">Prêt à donner de l'impact à votre activité ?</h2>
+                    <p>Discutons de votre projet lors d'un appel gratuit de 30 minutes. Sans engagement.</p>
+                    <a class="btn btn-main" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver mon appel gratuit</a>
+                </div>
+                <div class="final-ecrire">
+                    <h3>Vous préférez écrire ?</h3>
+                    <p><a class="lien" href="mailto:jeremie.seguin@bonimpact.bzh">jeremie.seguin@bonimpact.bzh</a></p>
+                    <p class="donnees"><b>Vos données.</b> Ce site ne dépose aucun cookie et ne charge rien d'un autre site. <a href="mentions-legales.html#rendez-vous">Détails dans les mentions légales</a>.</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
+    <div class="vague" aria-hidden="true" style="background:var(--bg-final);color:var(--bg-pied)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 25C260 75 540 5 820 45S1240 65 1440 20V80H0Z" fill="currentColor"/></svg></div>
 
-    <!-- PARCOURS -->
-    <section class="parcours">
-        <div class="container">
-            <div class="section-label">Mon parcours</div>
-            <div class="section-title"><span data-years-since="2015-09">11</span> ans d'expérience terrain</div>
-            <div class="section-subtitle">Du développement logiciel au business development, un parcours forgé par
-                l'action et orienté impact.</div>
-
-            <div class="timeline">
-                <!-- IA ET LUNA -->
-                <div class="tl-item reveal">
-                    <span class="tl-dates">Avr 2026 — aujourd'hui</span>
-                    <h2>IA appliquée au développement commercial</h2>
-                    <div class="tl-company">Bon Impact</div>
-                    <p>À la fin de ma mission Mon Diag Artif, je me suis formé à l'IA en autoformation, chaque jour,
-                        sur des cas réels.</p>
-                    <div class="role-block"><span class="role-dates-badge">Depuis la fin de l'été 2026</span>
-                        <h3>Conception de Luna</h3>
-                        <h4>Contexte</h4>
-                        <p>Luna est l'assistante IA de Bon Impact, dont je suis le responsable produit. L'IA prépare, l'humain relit, corrige et décide.
-                            Elle tourne sur un puissant ordinateur de bureau de Bon Impact, avec un modèle local : aucune
-                            conversation ne part chez un fournisseur d'IA, et la seule copie qui sort de la machine
-                            est chiffrée.</p>
-                        <h4>Tâches réalisées</h4>
-                        <ul>
-                            <li>Rédaction des consignes et des casquettes métier (Cheffe commerciale, Négociatrice,
-                                SEO, Lettre d'information, Webinaire, Direction)</li>
-                            <li>Un corpus de méthodes commerciales, mis à jour chaque nuit depuis Notion</li>
-                            <li>Choix du modèle par duels à l'aveugle</li>
-                            <li>Des outils branchés sur les fiches et les tâches, avec validation par carte Valider /
-                                Refuser</li>
-                            <li>Des questions d'épreuve pour mesurer la qualité des réponses</li>
-                            <li>Une sauvegarde chiffrée hors site, avec une restauration testée chaque semaine</li>
-                            <li>Chaque décision documentée, avec les options écartées</li>
-                        </ul>
-                        <h4>Compétences</h4>
-                        <p>Rédaction de consignes (prompt engineering), connecteurs et protocole MCP, agents,
-                            recherche documentaire (RAG), évaluation.</p>
-                        <a href="luna.html" class="luna-encart">
-                            <div><span class="etiq">Le labo Bon Impact</span><span class="titre">Luna, au fil de la vente</span>
-                                <p>Chaque étape de la vente, et qui s'en charge : le code, l'IA, une compétence, un écran.</p>
-                                <span class="aller">Explorer la carte →</span></div>
-                            <div class="luna-mini" data-luna-mini aria-hidden="true"></div>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- MON DIAG ARTIF -->
-                <div class="tl-item reveal">
-                    <span class="tl-dates">Déc 2022 — Mars 2026</span>
-                    <h2>Chargé de déploiement, mission freelance</h2>
-                    <div class="tl-company">Mon Diag Artif</div>
-                    <div class="tl-detail-block">
-                        <h3>Contexte</h3>
-                        <p>Mon Diagnostic Artificialisation est un service public numérique du Ministère de la
-                            transition écologique destiné en priorité aux collectivités et aux services de l'État.</p><a
-                            href="https://mondiagartif.beta.gouv.fr/" target="_blank" rel="noopener"
-                            class="tl-link">Découvrir la plateforme →</a>
-                        <div class="frise">
-                            <div class="frise-etape">
-                                <div class="frise-date">2021</div>
-                                <p>Lancement en start-up d'État</p>
-                            </div>
-                            <div class="frise-etape ma-mission">
-                                <div class="frise-date">Déc 2022 — Mars 2026</div>
-                                <p>Ma mission : déploiement, indicateurs d'impact, adoption</p>
-                            </div>
-                            <div class="frise-etape reprise">
-                                <div class="frise-date">2026</div>
-                                <p>Repris par le Cerema et l'IGN</p>
-                                <span class="frise-badge">Service pérennisé</span>
-                            </div>
-                        </div>
-                        <p>Mon Diag Artif a prouvé son impact à l'échelle nationale, ce qui a conduit à sa reprise par
-                            deux opérateurs de l'État. J'ai contribué à cette preuve d'impact.</p>
-                    </div>
-                    <div class="tl-detail-block">
-                        <h3>Mesures d'impacts</h3>
-                        <h4>Impacts d'usages</h4>
-                        <div class="impact-grid">
-                            <div class="impact-metric">
-                                <div class="metric-number">50 000</div>
-                                <div class="metric-label">visites par an en moyenne (2024-2025)</div>
-                            </div>
-                            <div class="impact-metric">
-                                <div class="metric-number">160 000+</div>
-                                <div class="metric-label">diagnostics réalisés</div>
-                            </div>
-                            <div class="impact-metric">
-                                <div class="metric-number">26 000</div>
-                                <div class="metric-label">diagnostics téléchargés</div>
-                            </div>
-                            <div class="impact-metric">
-                                <div class="metric-number">100%</div>
-                                <div class="metric-label">des DDT(M) utilisatrices</div>
-                            </div>
-                        </div>
-                        <p><em>Chiffres à la fin de ma mission, mars 2026. Le service continue.</em></p>
-                        <ul>
-                            <li>77% des communes diagnostiquées</li>
-                            <li>100% des EPCI diagnostiqués</li>
-                        </ul>
-                        <h4>Impact mesurable (à partir de juin 2025)</h4>
-                        <p>Plus de 1 500 collectivités avec la compétence urbanisme ayant activé au moins un levier de
-                            sobriété foncière.</p>
-                        <h4>Impact déclaré par les utilisateurs</h4>
-                        <p><strong>+2 000 hectares</strong> préservés de l'urbanisation, selon les réponses des
-                            collectivités au questionnaire de satisfaction du service (à mars 2026). Chiffre
-                            déclaratif, non mesuré.</p>
-                    </div>
-                    <div class="tl-detail-block">
-                        <h3>Tâches réalisées</h3>
-                        <ul>
-                            <li>Accompagnement à la définition de l'objectif d'impact</li>
-                            <li>Mise en place et suivi des indicateurs d'impact</li>
-                            <li>Configuration du CRM</li>
-                            <li>Prospection auprès de collectivités et services de l'État</li>
-                            <li>Création de partenariats (ADEME, FNCAUE, CNFPT, AMRF, Idéalco)</li>
-                            <li>Animation de webinaires</li>
-                            <li>Rédaction de newsletters</li>
-                            <li>Community management LinkedIn</li>
-                            <li>Assistance utilisateurs</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- BREIZHICOOP -->
-                <div class="tl-item reveal">
-                    <span class="tl-dates">Nov 2020 — Aujourd'hui</span>
-                    <h2>Engagement coopératif</h2>
-                    <div class="tl-company">Breizhicoop</div>
-                    <p>Breizhicoop est une épicerie coopérative et participative. L'objectif est de mieux manger, mieux
-                        s'alimenter en respectant les producteurs et en limitant l'impact écologique.</p>
-                    <p>L'épicerie rassemble plus de 1 100 coopérateurs et a généré plus de 550 000 € en 2024.</p>
-                    <a href="https://breizhicoop.fr" target="_blank" rel="noopener" class="tl-link">Découvrir
-                        Breizhicoop →</a>
-                    <div class="role-block"><span class="role-dates-badge">Nov 2020 — Aujourd'hui</span>
-                        <h3>Bénévole épicier</h3>
-                        <h4>Contexte</h4>
-                        <p>Comme c'est une épicerie participative, les coopérateurices
-                            s'acquittent de 3h/mois de créneaux d'épicier.</p>
-                        <h4>Tâches réalisées</h4>
-                        <ul>
-                            <li>Contrôle des températures</li>
-                            <li>Réassorts de rayons</li>
-                            <li>Facing et merchandising</li>
-                        </ul>
-                    </div>
-                    <div class="role-block"><span class="role-dates-badge">Avril 2022 — Avril 2023</span>
-                        <h3>Trésorier</h3>
-                        <h4>Contexte</h4>
-                        <p>Sur cette période, la coopérative a cherché à déménager. Les dynamiques portaient donc sur la
-                            mise en place de budgets prévisionnels à partir d'hypothèses tangibles à présenter aux
-                            collectivités et aux banques.</p>
-                        <h4>Tâches réalisées</h4>
-                        <ul>
-                            <li>Paiements fournisseurs</li>
-                            <li>Budget prévisionnel sur 3 ans</li>
-                            <li>Recherche de subventions</li>
-                            <li>Rédaction de réponse à un AMI de Rennes Métropole</li>
-                            <li>Préparation et co-animation de l'assemblée générale</li>
-                            <li>Rendez-vous financiers</li>
-                        </ul>
-                    </div>
-                    <div class="role-block"><span class="role-dates-badge">Fév 2021 — Déc 2022</span>
-                        <h3>Membre du comité de suivi salarié</h3>
-                        <h4>Contexte</h4>
-                        <p>À Breizhicoop, les 2 salariées n'ont pas de n+1. C'est un groupe de quelques personnes qui,
-                            volontairement, endossent ce rôle. Cela permet de centraliser et fluidifier le partage
-                            d'informations entre l'ensemble des coopérateurs et les salariées.</p>
-                        <h4>Tâches réalisées</h4>
-                        <ul>
-                            <li>Administration du personnel</li>
-                            <li>Suivi de carrière</li>
-                            <li>Entretiens professionnels et bilans annuels</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- ALTEN -->
-                <div class="tl-item reveal">
-                    <span class="tl-dates">Sep 2015 — Nov 2020</span>
-                    <h2>Développeur, product owner, ingénieur d'affaires, puis responsable d'agence</h2>
-                    <div class="tl-company">ALTEN</div>
-                    <p>ALTEN est un des leaders mondiaux du conseil et de l'ingénierie en technologie.</p>
-                    <a href="https://www.alten.fr" target="_blank" rel="noopener" class="tl-link">Découvrir ALTEN →</a>
-                    <div class="role-block"><span class="role-dates-badge">Juin 2019 — Nov 2020</span>
-                        <h3>Responsable d'agence</h3>
-                        <h4>Contexte</h4>
-                        <p>Chez ALTEN, les objectifs sont établis sur la croissance financière de l'agence portée par le
-                            recrutement de consultant·es et leur positionnement sur des projets clients.</p>
-                        <p>Division Système d'Information, Réseaux et Télécom. Consultant·es expérimenté·es de 0 à 15 ans.
-                        </p>
-                        <h4>Résultat</h4><span class="tl-highlight">Équipe de 15 à 25 consultant·es · 20+ clients</span>
-                        <h4>Tâches réalisées</h4>
-                        <ul>
-                            <li>Développement de portefeuille client et tenue d'un CRM</li>
-                            <li>Cold emailing, cold phoning</li>
-                            <li>Rendez-vous de prospection</li>
-                            <li>Closing</li>
-                            <li>Recrutements de consultant·es</li>
-                            <li>Management et suivi carrière</li>
-                            <li>Suivi financier de l'agence et pilotage</li>
-                        </ul>
-                    </div>
-                    <div class="role-block"><span class="role-dates-badge">Déc 2017 — Juin 2019</span>
-                        <h3>Ingénieur d'affaires</h3>
-                        <h4>Résultat</h4><span class="tl-highlight">Équipe de 4 à 15 consultant·es · ~10 clients</span>
-                    </div>
-                    <div class="role-block"><span class="role-dates-badge">Fév 2017 — Déc 2017</span>
-                        <h3>Consultant / Product Owner</h3>
-                        <h4>Mission 2 — Groupe Orange</h4>
-                        <p>Refonte de l'authentification unique SSO</p>
-                        <ul>
-                            <li>Animation d'ateliers avec les utilisateurs finaux</li>
-                            <li>Rédaction d'User Story</li>
-                            <li>Recette fonctionnelle</li>
-                        </ul>
-                        <h4>Mission 1 — Arkéa Banque</h4>
-                        <p>Relooking d'une application "Banque en ligne" pour les professionnels</p>
-                        <ul>
-                            <li>Animation d'ateliers</li>
-                            <li>Maquettage</li>
-                            <li>Rédaction d'User Story</li>
-                            <li>Recette fonctionnelle</li>
-                        </ul>
-                    </div>
-                    <div class="role-block"><span class="role-dates-badge">Sep 2015 — Fév 2017</span>
-                        <h3>Consultant / Développeur Logiciel</h3>
-                        <h4>Mission — Orange Business Services</h4>
-                        <ul>
-                            <li>Développement de nouvelles fonctionnalités</li>
-                            <li>Support client N1, N2 et N3</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta-section">
-        <div class="container">
-            <div class="cta-inner reveal">
-                <h2>Prêt à donner de l'impact à votre activité ?</h2>
-                <p>Discutons de votre projet lors d'un appel gratuit de 30 minutes. Sans engagement.</p><a
-                    href="https://cal.com/bonimpact/appel-decouverte" data-rdv class="btn-cta">Réserver mon appel gratuit</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div><img
-                        src="Logo_Bon_impact.svg"
-                        alt="Bon Impact" class="footer-logo">
-                    <p>Ensemble, donnons de l'impact à vos actions commerciales.</p>
-                </div>
-                <div>
-                    <h4>Navigation</h4>
+    <!-- 10. PIED DE PAGE -->
+    <footer class="pied sombre">
+        <div class="wrap">
+            <div class="foot-grid">
+                <nav aria-label="Navigation du pied de page">
+                    <h2>Navigation</h2>
                     <ul>
                         <li><a href="index.html">Accueil</a></li>
                         <li><a href="a-propos.html">Mes expériences</a></li>
                         <li><a href="offres.html">Offres</a></li>
-                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                        <li><a href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Prendre rendez-vous</a></li>
+                    </ul>
+                </nav>
+                <div>
+                    <h2>Le labo</h2>
+                    <ul>
+                        <li><a href="luna.html">Luna</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4>Contact</h4>
+                    <h2>Contact</h2>
                     <ul>
-                        <li>Jérémie SEGUIN</li>
+                        <li>Jérémie Seguin</li>
                         <li><a href="mailto:jeremie.seguin@bonimpact.bzh">jeremie.seguin@bonimpact.bzh</a></li>
-                        <li><a href="https://www.linkedin.com/in/jeremieseguin/" target="_blank"
-                                rel="noopener">LinkedIn</a></li>
+                        <li><a href="https://www.linkedin.com/in/jeremieseguin/" target="_blank" rel="noopener">LinkedIn</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>© <span data-current-year>2026</span> Bon Impact. Tous droits réservés. · <a href="mentions-legales.html">Mentions légales</a></p>
-            </div>
+            <p class="sig">Donnez de l'impact à vos actions commerciales</p>
+            <p class="copy">© <span data-current-year>2026</span> Bon Impact · <a href="mentions-legales.html">Mentions légales</a></p>
         </div>
     </footer>
 
-    <script>
-        (function () {
-            'use strict';
-            var nav = document.getElementById('nav');
-            window.addEventListener('scroll', function () { nav.classList.toggle('scrolled', window.scrollY > 60); });
-            var observer = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry, i) {
-                    if (entry.isIntersecting) { setTimeout(function () { entry.target.classList.add('visible'); }, i * 100); observer.unobserve(entry.target); }
-                });
-            }, { threshold: 0.1 });
-            document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
-        })();
-    </script>
-    <script src="luna-donnees.js?v=2026-11-13"></script>
-    <script src="annees.js"></script>
-    <script src="rdv.js"></script>
+
+    <script src="annees.js?v=2026-12-01a"></script>
+    <script src="rdv.js?v=2026-12-01a"></script>
 </body>
 
 </html>
