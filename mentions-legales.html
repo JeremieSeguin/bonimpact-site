@@ -11,86 +11,8 @@
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="style.css?v=2026-12-01b">
+    <link rel="stylesheet" href="style.css?v=2026-12-02a">
 
-    <!-- Page-specific styles: MENTIONS LÉGALES -->
-    <style>
-        .hero-legal {
-            background: var(--bleu-fonce);
-            padding: 64px 0 64px;
-            text-align: center;
-        }
-
-        .hero-legal h1 {
-            font-family: var(--font-display);
-            font-size: clamp(32px, 5vw, 48px);
-            font-weight: 400;
-            color: var(--blanc);
-            letter-spacing: -0.02em;
-            margin-bottom: 12px;
-        }
-
-        .hero-legal p {
-            color: #fff;
-        }
-
-        .legal {
-            background: var(--creme);
-            padding: 72px 0 96px;
-        }
-
-        .legal-body {
-            max-width: 760px;
-            margin: 0 auto;
-            color: var(--texte);
-            font-size: 16px;
-            line-height: 1.7;
-        }
-
-        .legal-body h2 {
-            font-family: var(--font-display);
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--bleu-fonce);
-            margin: 48px 0 14px;
-        }
-
-        .legal-body h2:first-child {
-            margin-top: 0;
-        }
-
-        .legal-body h3 {
-            font-family: var(--font-display);
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--encre);
-            margin: 28px 0 8px;
-        }
-
-        .legal-body p,
-        .legal-body ul {
-            margin-bottom: 14px;
-        }
-
-        .legal-body ul {
-            padding-left: 22px;
-        }
-
-        .legal-body li {
-            margin-bottom: 6px;
-        }
-
-        .legal-body a {
-            color: var(--bleu-fonce);
-            text-decoration: underline;
-            text-underline-offset: 2px;
-            overflow-wrap: anywhere;
-        }
-
-        .legal-body a:hover {
-            color: var(--mauve-deep);
-        }
-    </style>
 </head>
 
 <body>
@@ -105,7 +27,7 @@
                     <li><a href="index.html">Accueil</a></li>
                     <li><a href="a-propos.html">Mes expériences</a></li>
                     <li><a href="offres.html">Offres</a></li>
-                    <li><a class="btn btn-menu" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Prendre rendez-vous</a></li>
+                    <li><a class="btn btn-principal btn-menu" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Prendre rendez-vous</a></li>
                 </ul>
             </nav>
         </div>
@@ -114,20 +36,21 @@
     <main id="contenu">
 
     <!-- HERO -->
-    <section class="hero-legal">
-        <div class="container">
+    <section class="tete-page sec">
+        <span class="blob b1" aria-hidden="true"></span>
+        <div class="wrap">
             <h1>Mentions légales</h1>
-            <p>Dernière mise à jour : 1er décembre 2026</p>
+            <p class="petit">Dernière mise à jour : 1er décembre 2026</p>
         </div>
     </section>
 
-    <section class="legal">
-        <div class="container">
+    <section class="legal sec fond-bleu">
+        <div class="wrap">
             <div class="legal-body">
                 <h2>Éditeur du site</h2>
                 <p>Le site bonimpact.bzh est édité par Jérémie Seguin, entrepreneur individuel (EI), qui exerce sous le nom Bon Impact.</p>
-                <ul>
-                    <li>Adresse : 1 square du Cormier, 35200 Rennes, France</li>
+                <ul class="liste">
+                    <li>Adresse : 1 square du Cormier, 35200 Rennes, France</li>
                     <li>SIREN : 918 362 930 · SIRET : 918 362 930 00011</li>
                     <li>Immatriculé au Registre national des entreprises (RNE)</li>
                     <li>Code APE : 70.22Z, conseil pour les affaires et autres conseils de gestion</li>
@@ -149,41 +72,41 @@
                 <p>Le site contient des liens vers des sites tiers. Bon Impact n'est pas responsable de leur contenu.</p>
 
                 <h2>Données personnelles</h2>
-                <h3>Qui traite vos données</h3>
+                <h4>Qui traite vos données</h4>
                 <p>Jérémie Seguin (Bon Impact), aux coordonnées ci-dessus, est responsable du traitement.</p>
 
-                <h3>Quand vous visitez le site</h3>
+                <h4>Quand vous visitez le site</h4>
                 <p>Le site ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience et ne charge aucune ressource d'un autre site pendant la navigation. Comme tout hébergeur, GitHub enregistre des données techniques de connexion (adresse IP, navigateur) pour assurer la sécurité du service.</p>
 
-                <h3 id="rendez-vous">Quand vous prenez rendez-vous</h3>
+                <h4 id="rendez-vous">Quand vous prenez rendez-vous</h4>
                 <p>Les boutons « Prendre rendez-vous » ouvrent, au clic seulement, le module de réservation de Cal.com.</p>
-                <ul>
+                <ul class="liste">
                     <li>Données : nom, adresse e-mail, informations que vous saisissez, créneau choisi.</li>
                     <li>Finalité : organiser l'échange que vous demandez et vous envoyer la confirmation et les rappels.</li>
                     <li>Base légale : mesures précontractuelles prises à votre demande (article 6.1.b du RGPD).</li>
                     <li>Destinataires : Jérémie Seguin uniquement. Prestataires techniques : Cal.com, Inc. (États-Unis), pour la réservation ; Whereby AS (Norvège), pour la visioconférence ; Apple (iCloud), pour l'agenda. Cal.com adhère au cadre de protection des données UE–États-Unis (Data Privacy Framework), qui encadre ce transfert.</li>
-                    <li>Durée de conservation : 3 ans après notre dernier échange, puis suppression. Si nous travaillons ensemble, les données nécessaires sont conservées pendant la durée de la mission et le temps imposé par les obligations comptables.</li>
+                    <li>Durée de conservation : 3 ans après notre dernier échange, puis suppression. Si nous travaillons ensemble, les données nécessaires sont conservées pendant la durée de la mission et le temps imposé par les obligations comptables.</li>
                     <li>Le module Cal.com peut utiliser des traceurs strictement nécessaires à la réservation. Il n'en dépose aucun tant que vous n'avez pas cliqué.</li>
                 </ul>
 
-                <h3>Quand vous écrivez par e-mail</h3>
-                <p>Votre message sert uniquement à vous répondre. Il n'est ni vendu ni transmis à des tiers. Il est conservé 3 ans après notre dernier échange.</p>
+                <h4>Quand vous écrivez par e-mail</h4>
+                <p>Votre message sert uniquement à vous répondre. Il n'est ni vendu ni transmis à des tiers. Il est conservé 3 ans après notre dernier échange.</p>
 
-                <h3>Vos droits</h3>
-                <p>Vous pouvez accéder à vos données, les faire corriger ou effacer, vous opposer à leur traitement, en limiter l'usage ou les récupérer (articles 15 à 21 du RGPD). Écrivez à <a href="mailto:jeremie.seguin@bonimpact.bzh">jeremie.seguin@bonimpact.bzh</a> : vous recevez une réponse sous un mois. Si cette réponse ne vous satisfait pas, vous pouvez saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
+                <h4>Vos droits</h4>
+                <p>Vous pouvez accéder à vos données, les faire corriger ou effacer, vous opposer à leur traitement, en limiter l'usage ou les récupérer (articles 15 à 21 du RGPD). Écrivez à <a href="mailto:jeremie.seguin@bonimpact.bzh">jeremie.seguin@bonimpact.bzh</a> : vous recevez une réponse sous un mois. Si cette réponse ne vous satisfait pas, vous pouvez saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
             </div>
         </div>
     </section>
 
     </main>
-    <div class="vague" aria-hidden="true" style="background:var(--papier);color:var(--bg-pied)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 25C260 75 540 5 820 45S1240 65 1440 20V80H0Z" fill="currentColor"/></svg></div>
+    <div class="vague" aria-hidden="true" style="background:var(--t-bleu);color:var(--bg-pied)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 25C260 75 540 5 820 45S1240 65 1440 20V80H0Z" fill="currentColor"/></svg></div>
 
     <!-- 10. PIED DE PAGE -->
     <footer class="pied sombre">
         <div class="wrap">
             <div class="foot-grid">
                 <nav aria-label="Navigation du pied de page">
-                    <h2>Navigation</h2>
+                    <h2 class="sous-titre">Navigation</h2>
                     <ul>
                         <li><a href="index.html">Accueil</a></li>
                         <li><a href="a-propos.html">Mes expériences</a></li>
@@ -192,13 +115,13 @@
                     </ul>
                 </nav>
                 <div>
-                    <h2>Le labo</h2>
+                    <h2 class="sous-titre">Le labo</h2>
                     <ul>
                         <li><a href="luna.html">Luna</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h2>Contact</h2>
+                    <h2 class="sous-titre">Contact</h2>
                     <ul>
                         <li>Jérémie Seguin</li>
                         <li><a href="mailto:jeremie.seguin@bonimpact.bzh">jeremie.seguin@bonimpact.bzh</a></li>
@@ -207,13 +130,13 @@
                 </div>
             </div>
             <p class="sig">Donnez de l'impact à vos actions commerciales</p>
-            <p class="copy">© <span data-current-year>2026</span> Bon Impact · <a href="mentions-legales.html">Mentions légales</a></p>
+            <p class="copy petit">© <span data-current-year>2026</span> Bon Impact · <a href="mentions-legales.html">Mentions légales</a></p>
         </div>
     </footer>
 
 
-    <script src="annees.js?v=2026-12-01b"></script>
-    <script src="rdv.js?v=2026-12-01b"></script>
+    <script src="annees.js?v=2026-12-02a"></script>
+    <script src="rdv.js?v=2026-12-02a"></script>
 </body>
 
 </html>
