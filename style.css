@@ -21,6 +21,7 @@
  *     la carte de Luna porte son état par aria-expanded="true" (le style suit cet attribut, pas d'aria-pressed),
  *     et le montre aussi en forme et en mot : chevron vers le bas et « N usages » au repos, chevron
  *     vers le haut et « Masquer » ouverte ; nom accessible court (« Qualifier, 6 usages »).
+ *     Dans le détail d'une étape, la façon est du texte (gras), l'état est une pastille.
  *  9. Ce qui est côte à côte est aligné : cartes voisines en sous-grille (titres,
  *     textes et liens à la même hauteur), jamais de cartes décalées en hauteur (ni chiffres de
  *     l'accueil, ni façons de Luna : même hauteur, étiquettes du pied alignées en bas) ;
@@ -507,7 +508,8 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .detail li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: var(--s2); align-items: center; padding: var(--s1) var(--s2); border-radius: var(--r-s); }
 .detail li:nth-child(odd) { background: var(--t-bleu); }
 .puce { font-size: var(--t-xs); font-weight: 600; padding: .15rem .7rem; border-radius: var(--r-pastille); white-space: nowrap; }
-.puce.facon-puce { background: var(--blanc); color: var(--bleu-fonce); }
+/* la façon est du texte (gras), l'état est une pastille */
+.puce.facon-puce { background: none; padding-inline: 0; color: var(--bleu-fonce); }
 .puce.service { background: var(--vert); color: var(--encre); }
 .puce.rodage { background: var(--bleu-clair); color: var(--encre); }
 .puce.essai { background: var(--mauve-profond); color: var(--blanc); }
