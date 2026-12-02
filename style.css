@@ -45,7 +45,7 @@
     --t1: 1.25rem;     /* chapeau, titre de rubrique */
     --t2: 1.625rem;    /* titre de carte (h3) */
     --t3: 2.25rem;     /* titre de section (h2) */
-    --t4: clamp(2.125rem, 4.4vw, 3.25rem); /* titre de page (h1) */
+    --t4: clamp(1.875rem, 3.2vw, 2.625rem);    /* titre de page (h1) : 42 px au plus, l'accueil y tient une phrase entière */
     --t5: clamp(2.5rem, 4.5vw, 3.75rem);   /* chiffre */
 
     /* espacements : 7 pas */
