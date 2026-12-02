@@ -367,8 +367,16 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .va .nom a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .va > li:focus-within { outline: 3px solid var(--bleu-fonce); outline-offset: 3px; }
 .va .nom a:focus-visible { outline: none; }
-.va-suite { align-self: end; margin: 0; padding: 0 var(--s3) var(--s3); font-weight: 600; color: var(--lien); text-decoration: underline; text-underline-offset: .25em; }
-.va > li:hover .va-suite { text-decoration-thickness: 3px; }
+/* la carte se lit comme un lien : flèche ronde dans l'en-tête, bouton « Voir le détail » en bas */
+.va .tete { position: relative; }
+.va-fleche {
+    position: absolute; top: var(--s3); right: var(--s3); width: 2.5rem; height: 2.5rem; display: grid; place-items: center;
+    border-radius: 50%; background: var(--papier); color: var(--bleu-fonce); font-weight: 600; font-size: var(--t1);
+    transition: transform var(--duree);
+}
+.va > li:hover .va-fleche { transform: translateY(3px); }
+.va-suite { align-self: end; margin: 0 var(--s3) var(--s3); justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: .4rem 1.1rem; white-space: nowrap; border-radius: var(--r-s); box-shadow: inset 0 0 0 2px var(--bleu-fonce); color: var(--bleu-fonce); font-weight: 600; transition: border-radius var(--duree), background-color var(--duree); }
+.va > li:hover .va-suite { border-radius: var(--r-s-i); background: var(--bleu-fonce); color: var(--blanc); }
 .va .tete { background: var(--c); color: var(--tx); padding: var(--s3); }
 .va .chiffre { color: inherit; margin-bottom: var(--s1); }
 .va .nom { font-size: var(--t1); line-height: 1.3; color: inherit; margin: 0; }
