@@ -266,8 +266,9 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 /* 8. ACCUEIL =============================================================== */
 
 .hero { position: relative; overflow: hidden; padding-bottom: var(--s6); }
-.hero-in { display: grid; grid-template-columns: 1.2fr .8fr; gap: var(--s4); align-items: end; position: relative; }
-.hero-txt { padding-bottom: var(--s3); }
+/* texte et visuel alignés par le haut : rendu à plat, sans effet d'emboîtement */
+.hero-in { display: grid; grid-template-columns: 1.2fr .8fr; gap: var(--s4); align-items: start; position: relative; }
+.hero-txt { padding-bottom: 0; }
 .hero h1 { margin-bottom: var(--s3); }
 .definition { max-width: 36rem; padding: var(--s2) var(--s3); border-radius: var(--r-m); background: var(--t-vert); margin: var(--s3) 0 0; }
 .hero-vis { position: relative; display: grid; place-items: end center; min-height: 460px; }
