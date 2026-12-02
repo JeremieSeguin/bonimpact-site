@@ -32,6 +32,7 @@
  *     sa section ; une citation a la largeur de son texte ; pas de souligné décoratif.
  *     Une carte-lien (offres, accueil) est cliquable en entier et le montre par un seul signe :
  *     le bouton en contour « Voir le détail », rempli au survol et au focus clavier (.suite).
+ *     Flèches d'un lien : → vers une autre page, ↓ plus bas dans la même page.
  *     Ce qui ne se clique pas n'en a pas l'air : la suite des étapes en haut de Luna est une frise
  *     de texte reliée par des traits (masqués à 640 px et moins), pas des pastilles.
  *
