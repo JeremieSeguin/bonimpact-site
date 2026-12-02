@@ -490,9 +490,10 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .famille:hover { border-radius: var(--r-m-i); background: var(--t-vert); }
 .famille:nth-child(even):hover { border-radius: var(--r-m); }
 .famille[aria-expanded="true"] { background: var(--bleu-fonce); color: var(--blanc); }
-.famille[aria-expanded="true"] h3, .famille[aria-expanded="true"] .numero { color: var(--blanc); }
+.famille[aria-expanded="true"] .nom, .famille[aria-expanded="true"] .numero { color: var(--blanc); }
 .famille[aria-expanded="true"] .point { border-color: var(--blanc); }
-.famille h3 { font-size: var(--t1); line-height: 1.25; }
+/* dans un bouton, pas de titre ni de bloc : le nom est un span au style du titre de rubrique */
+.famille .nom { font-family: var(--f-titre); font-weight: 400; font-size: var(--t1); line-height: 1.25; color: var(--titre); }
 .famille .numero { font-size: var(--t-xs); font-weight: 500; letter-spacing: .08em; color: var(--mauve-profond); }
 .famille .points { display: flex; flex-wrap: wrap; gap: .3rem; }
 /* bascule de l'étape : chevron et mot, pour que l'état ne tienne pas à la seule couleur (règle 8) */
