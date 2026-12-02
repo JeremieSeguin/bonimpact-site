@@ -514,6 +514,10 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
     .cas-corps > * { grid-column: 1 !important; margin-top: 0 !important; }
     .hero-vis { min-height: 380px; }
     .det-in { gap: var(--s3); }
+    /* sur téléphone, pas de sous-menu : les cartes mènent au détail, « Retour aux offres » ramène aux cartes */
+    .sousmenu { display: none; }
+    html:has(.sousmenu) { scroll-padding-top: var(--s2); }
+    .det { scroll-margin-top: var(--s2); }
     .carte, .cas-resultat, .pilote, .par { padding: var(--s3); }
     .citation { padding: var(--s3); }
     .tete-page .b1, .hero-luna::before { width: 130px; height: 120px; right: -12%; top: -6%; }
