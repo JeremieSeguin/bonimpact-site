@@ -18,7 +18,9 @@
  *     tout changement de fond entre deux sections passe par une vague, jamais par une coupure nette ;
  *     le sous-menu collant des offres est un aplat t-bleu, sans filet ni ombre (survol des liens en blanc).
  *  8. La couleur n'est jamais seule : un mot, un numéro ou une forme l'accompagne. L'étape ouverte de
- *     la carte de Luna porte son état par aria-expanded="true" (le style suit cet attribut, pas d'aria-pressed).
+ *     la carte de Luna porte son état par aria-expanded="true" (le style suit cet attribut, pas d'aria-pressed),
+ *     et le montre aussi en forme et en mot : chevron vers le bas et « N usages » au repos, chevron
+ *     vers le haut et « Masquer » ouverte ; nom accessible court (« Qualifier, 6 usages »).
  *  9. Ce qui est côte à côte est aligné : cartes voisines en sous-grille (titres,
  *     textes et liens à la même hauteur), jamais de cartes décalées en hauteur (ni chiffres de
  *     l'accueil, ni façons de Luna : même hauteur, étiquettes du pied alignées en bas) ;
@@ -474,7 +476,7 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .chaine { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .socle { grid-template-columns: 1fr 1fr; }
 .famille {
-    position: relative; display: grid; align-content: start; gap: var(--s1); text-align: left; font: inherit; color: var(--encre);
+    position: relative; display: flex; flex-direction: column; gap: var(--s1); text-align: left; font: inherit; color: var(--encre);
     background: var(--blanc); border: 0; border-radius: var(--r-m); padding: var(--s2); cursor: pointer; min-width: 0;
     transition: border-radius var(--duree), background-color var(--duree);
 }
@@ -487,6 +489,15 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .famille h3 { font-size: var(--t1); line-height: 1.25; }
 .famille .numero { font-size: var(--t-xs); font-weight: 500; letter-spacing: .08em; color: var(--mauve-profond); }
 .famille .points { display: flex; flex-wrap: wrap; gap: .3rem; }
+/* bascule de l'étape : chevron et mot, pour que l'état ne tienne pas à la seule couleur (règle 8) */
+.famille .bascule { display: flex; align-items: center; gap: var(--s1); margin-top: auto; padding-top: var(--s0); font-size: var(--t-xs); font-weight: 600; color: var(--bleu-fonce); }
+.chevron { width: .5rem; height: .5rem; flex: none; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform var(--duree); }
+.famille .masquer { display: none; }
+.famille[aria-expanded="true"] .bascule { color: var(--blanc); }
+.famille[aria-expanded="true"] .chevron { transform: translateY(2px) rotate(-135deg); }
+.famille[aria-expanded="true"] .compte { display: none; }
+.famille[aria-expanded="true"] .masquer { display: inline; }
+.aide-etapes { margin: 0 0 var(--s1); font-size: var(--t-sm); font-weight: 600; color: var(--bleu-fonce); }
 .detail { margin-top: var(--s2); background: var(--blanc); border-radius: var(--r-l); padding: var(--s4); animation: ouvrir .4s ease-out; }
 .detail h3 { margin-bottom: var(--s3); }
 .detail ul { display: grid; gap: var(--s1); }

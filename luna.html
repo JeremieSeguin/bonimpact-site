@@ -120,6 +120,7 @@
             <h2>Chaque étape de la vente, et qui s'en charge</h2>
             <p>Chaque forme est un usage. Sa forme et sa couleur disent qui y répond aujourd'hui, ou qui y répondra ; un contour en pointillé, un usage encore à l'étude. Choisissez une étape pour voir le détail.</p>
             <div class="carte-aide" id="aide"></div>
+            <p class="aide-etapes">Touchez une étape pour voir ce que Luna y fait.</p>
 
             <p class="bande sous-titre">En continu</p>
             <div id="haut"></div>
@@ -240,8 +241,12 @@
                 var n = 0;
                 document.getElementById(zone).innerHTML = FAMILLES.filter(function (f) { return f[1] === zone; }).map(function (f) {
                     var numero = zone === 'chaine' ? '<span class="numero">ÉTAPE ' + (++n) + '</span>' : '';
-                    return '<button type="button" class="famille" data-famille="' + echap(f[0]) + '" aria-expanded="false" aria-controls="detail">' +
-                        numero + '<h3>' + echap(f[0]) + '</h3><div class="points">' + de(f[0]).map(point).join('') + '</div></button>';
+                    var nb = de(f[0]).length, usages = nb + (nb > 1 ? ' usages' : ' usage');
+                    // Nom accessible court (« Qualifier, 6 usages ») ; l'état ouvert est dit par aria-expanded,
+                    // et se voit par le chevron et le mot du pied, pas par la seule couleur (règle 8).
+                    return '<button type="button" class="famille" data-famille="' + echap(f[0]) + '" aria-expanded="false" aria-controls="detail" aria-label="' + echap(f[0] + ', ' + usages) + '">' +
+                        numero + '<h3>' + echap(f[0]) + '</h3><div class="points">' + de(f[0]).map(point).join('') + '</div>' +
+                        '<span class="bascule" aria-hidden="true"><span class="chevron"></span><span class="compte">' + usages + '</span><span class="masquer">Masquer</span></span></button>';
                 }).join('');
             });
             var boutons = Array.prototype.slice.call(document.querySelectorAll('#carte .famille'));
