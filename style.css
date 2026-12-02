@@ -205,6 +205,7 @@ a { color: inherit; }
 
 /* encadré : toujours un mot d'ouverture */
 .encadre { padding: var(--s3); border-radius: var(--r-m); background: var(--t-bleu); margin-bottom: var(--s3); }
+.encadre h3 { margin-bottom: var(--s1); }
 .encadre p:last-child { margin-bottom: 0; }
 .encadre--vert { background: var(--t-vert); }
 .encadre--blanc { background: var(--blanc); border-radius: var(--r-m-i); }
@@ -239,13 +240,14 @@ a { color: inherit; }
 
 /* sous-menu collant de la page Offres (placé après les cartes : il ne double pas la vue d'ensemble) */
 html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
-.sousmenu { position: sticky; top: 0; z-index: 20; background: var(--papier); box-shadow: 0 1px 0 var(--trait); }
+/* un aplat teinté, sans filet (règle 7) */
+.sousmenu { position: sticky; top: 0; z-index: 20; background: var(--t-bleu); box-shadow: none; }
 .sousmenu ul { display: flex; gap: var(--s1); overflow-x: auto; padding-block: var(--s1); padding-inline: .5rem; scrollbar-width: thin; }
 .sousmenu a {
     display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .35rem 1rem; white-space: nowrap;
     text-decoration: none; color: var(--bleu-fonce); font-weight: 500; border-radius: var(--r-pastille);
 }
-.sousmenu a:hover { background: var(--t-bleu); }
+.sousmenu a:hover { background: var(--blanc); }
 .sousmenu a[aria-current] { background: var(--bleu-fonce); color: var(--blanc); font-weight: 600; }
 .sousmenu a[aria-current]::before { content: ""; width: .6rem; height: .6rem; border-radius: 0 100% 0 100%; background: var(--vert); }
 /* sur grand écran, chaque lien tombe sous sa carte : même grille de 4 colonnes que la vue d'ensemble */
@@ -365,10 +367,12 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .va > li:nth-child(even):hover { border-radius: var(--r-l); }
 .va .nom a { text-decoration: none; }
 .va .nom a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.va > li:focus-within { outline: 3px solid var(--bleu-fonce); outline-offset: 3px; }
+/* anneau au focus clavier seulement (pas au clic souris) */
+.va > li:has(a:focus-visible) { outline: 3px solid var(--bleu-fonce); outline-offset: 3px; }
 .va .nom a:focus-visible { outline: none; }
-/* la carte se lit comme un lien : flèche ronde dans l'en-tête, bouton « Voir le détail » en bas */
-.va .tete { position: relative; }
+/* la carte se lit comme un lien : flèche ronde dans l'en-tête, bouton « Voir le détail » en bas.
+   L'en-tête n'est pas positionné : le ::after du lien s'étire sur toute la carte (li), et la flèche
+   se place par rapport à la carte, au même endroit (l'en-tête en est la première rangée). */
 .va-fleche {
     position: absolute; top: var(--s3); right: var(--s3); width: 2.5rem; height: 2.5rem; display: grid; place-items: center;
     border-radius: 50%; background: var(--papier); color: var(--bleu-fonce); font-weight: 600; font-size: var(--t1);
@@ -376,7 +380,7 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 }
 .va > li:hover .va-fleche { transform: translateY(3px); }
 .va-suite { align-self: end; margin: 0 var(--s3) var(--s3); justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: .4rem 1.1rem; white-space: nowrap; border-radius: var(--r-s); box-shadow: inset 0 0 0 2px var(--bleu-fonce); color: var(--bleu-fonce); font-weight: 600; transition: border-radius var(--duree), background-color var(--duree); }
-.va > li:hover .va-suite { border-radius: var(--r-s-i); background: var(--bleu-fonce); color: var(--blanc); }
+.va > li:hover .va-suite, .va > li:has(a:focus-visible) .va-suite { border-radius: var(--r-s-i); background: var(--bleu-fonce); color: var(--blanc); }
 .va .tete { background: var(--c); color: var(--tx); padding: var(--s3); }
 .va .chiffre { color: inherit; margin-bottom: var(--s1); }
 .va .nom { font-size: var(--t1); line-height: 1.3; color: inherit; margin: 0; }
@@ -387,8 +391,7 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .va dt { font-size: var(--t-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--sous-titre); }
 .va dd { margin: 0 0 var(--s1); font-size: var(--t-sm); line-height: 1.5; }
 
-/* détail d'une offre */
-.det { scroll-margin-top: 4.5rem; }
+/* détail d'une offre (le décalage d'ancre est porté par html:has(.sousmenu), une seule fois) */
 .det-in { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--s5); }
 .det-tete .long { font-size: var(--t1); font-weight: 600; color: var(--mauve-profond); margin: var(--s1) 0 0; }
 .det-tete .chapeau { margin-top: var(--s2); }
@@ -525,7 +528,6 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
     /* sur téléphone, pas de sous-menu : les cartes mènent au détail, « Retour aux offres » ramène aux cartes */
     .sousmenu { display: none; }
     html:has(.sousmenu) { scroll-padding-top: var(--s2); }
-    .det { scroll-margin-top: var(--s2); }
     .carte, .cas-resultat, .pilote, .par { padding: var(--s3); }
     .citation { padding: var(--s3); }
     .tete-page .b1, .hero-luna::before { width: 130px; height: 120px; right: -12%; top: -6%; }
