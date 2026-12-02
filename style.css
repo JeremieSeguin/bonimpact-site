@@ -31,7 +31,8 @@
  * 10. Une feuille seulement quand elle sépare : un bloc seul se pose sur le fond de
  *     sa section ; une citation a la largeur de son texte ; pas de souligné décoratif.
  *     Une carte-lien (offres, accueil) est cliquable en entier et le montre par un seul signe :
- *     le bouton en contour « Voir le détail », rempli au survol et au focus clavier (.suite).
+ *     le bouton en contour « Voir le détail », rempli au survol et au focus clavier (.suite) ;
+ *     ce bouton porte le lien étiré (nom de l'offre en .sr), le titre reste du texte.
  *     Flèches d'un lien : → vers une autre page, ↓ plus bas dans la même page.
  *     Ce qui ne se clique pas n'en a pas l'air : la suite des étapes en haut de Luna est une frise
  *     de texte reliée par des traits (masqués à 640 px et moins), pas des pastilles.
@@ -395,18 +396,16 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .va > li:nth-child(even) { border-radius: var(--r-l-i); }
 .va > li:hover { border-radius: var(--r-l-i); }
 .va > li:nth-child(even):hover { border-radius: var(--r-l); }
-.va .nom a { text-decoration: none; }
-.va .nom a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.va .suite::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 /* anneau au focus clavier seulement (pas au clic souris) */
 .va > li:has(a:focus-visible) { outline: 3px solid var(--bleu-fonce); outline-offset: 3px; }
-.va .nom a:focus-visible { outline: none; }
+.va .suite:focus-visible { outline: none; }
 /* la carte se lit comme un lien par son bouton « Voir le détail » (.suite, section 6).
    Aucun parent du lien n'est positionné : son ::after s'étire sur toute la carte (li). */
 .va-suite { align-self: end; margin: 0 var(--s3) var(--s3); justify-self: start; }
 .va .tete { background: var(--c); color: var(--tx); padding: var(--s3); }
 .va .chiffre { color: inherit; margin-bottom: var(--s1); }
 .va .nom { font-size: var(--t1); line-height: 1.3; color: inherit; margin: 0; }
-.va .nom a { color: inherit; }
 .va .long { display: block; font-family: var(--f-texte); font-size: var(--t-sm); font-weight: 600; margin-top: var(--s0); }
 .va .pb { padding: var(--s3) var(--s3) var(--s2); margin: 0; max-width: none; line-height: 1.45; }
 .va dl { padding: 0 var(--s3) var(--s2); }

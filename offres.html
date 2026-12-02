@@ -57,44 +57,44 @@
                 <h2 class="sr" id="vue-t">Les quatre offres, côte à côte</h2>
                 <ol class="va" role="list">
                     <li id="carte-1" style="--c:var(--bleu-clair);--tx:var(--encre);--b:var(--blanc)">
-                        <div class="tete"><span class="chiffre" aria-hidden="true">1</span><h3 class="nom"><a href="#offre-1">Cadrage stratégique et passage à l'échelle</a></h3></div>
+                        <div class="tete"><span class="chiffre" aria-hidden="true">1</span><h3 class="nom">Cadrage stratégique et passage à l'échelle</h3></div>
                         <p class="pb"><span class="sr">Le problème : </span>« Je lance un projet ou je change d'échelle, et je ne sais pas si mon modèle tient. »</p>
                         <dl>
                             <div><dt>Pour qui</dt><dd>Projets en lancement, structures qui changent d'échelle.</dd></div>
                             <div><dt>Format</dt><dd>Diagnostic, ateliers de travail, enquête terrain si nécessaire, restitution.</dd></div>
                             <div><dt>Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
                         </dl>
-                        <p class="va-suite suite" aria-hidden="true">Voir le détail ↓</p>
+                        <a class="va-suite suite" href="#offre-1">Voir le détail<span class="sr"> Cadrage stratégique et passage à l'échelle</span> <span aria-hidden="true">↓</span></a>
                     </li>
                     <li id="carte-2" style="--c:var(--vert);--tx:var(--encre);--b:var(--t-vert)">
-                        <div class="tete"><span class="chiffre" aria-hidden="true">2</span><h3 class="nom"><a href="#offre-2">Pilotage et métriques</a></h3></div>
+                        <div class="tete"><span class="chiffre" aria-hidden="true">2</span><h3 class="nom">Pilotage et métriques</h3></div>
                         <p class="pb"><span class="sr">Le problème : </span>« Je pilote à l'intuition : mes chiffres ne me disent pas si ça marche. »</p>
                         <dl>
                             <div><dt>Pour qui</dt><dd>Structures qui veulent piloter sérieusement.</dd></div>
                             <div><dt>Format</dt><dd>Ateliers sur les indicateurs, tableaux de bord, formation à leur lecture.</dd></div>
                             <div><dt>Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
                         </dl>
-                        <p class="va-suite suite" aria-hidden="true">Voir le détail ↓</p>
+                        <a class="va-suite suite" href="#offre-2">Voir le détail<span class="sr"> Pilotage et métriques</span> <span aria-hidden="true">↓</span></a>
                     </li>
                     <li id="carte-3" style="--c:var(--mauve-profond);--tx:var(--blanc);--b:var(--t-mauve)">
-                        <div class="tete"><span class="chiffre" aria-hidden="true">3</span><h3 class="nom"><a href="#offre-3">Développement commercial et Growth marketing</a></h3></div>
+                        <div class="tete"><span class="chiffre" aria-hidden="true">3</span><h3 class="nom">Développement commercial et Growth marketing</h3></div>
                         <p class="pb"><span class="sr">Le problème : </span>« Ma stratégie est claire, mais les rendez-vous et les ventes ne suivent pas. »</p>
                         <dl>
                             <div><dt>Pour qui</dt><dd>Structures qui veulent accélérer.</dd></div>
                             <div><dt>Format</dt><dd>Plan d'actions priorisé, mise en œuvre directe ou co-pilotage, suivi des résultats.</dd></div>
                             <div><dt>Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
                         </dl>
-                        <p class="va-suite suite" aria-hidden="true">Voir le détail ↓</p>
+                        <a class="va-suite suite" href="#offre-3">Voir le détail<span class="sr"> Développement commercial et Growth marketing</span> <span aria-hidden="true">↓</span></a>
                     </li>
                     <li id="carte-4" style="--c:var(--bleu-fonce);--tx:var(--blanc);--b:var(--blanc)">
-                        <div class="tete"><span class="chiffre" aria-hidden="true">4</span><h3 class="nom"><a href="#offre-4">IA sur mesure</a><span class="long">Adaptons l'IA à votre développement commercial</span></h3></div>
+                        <div class="tete"><span class="chiffre" aria-hidden="true">4</span><h3 class="nom">IA sur mesure<span class="long">Adaptons l'IA à votre développement commercial</span></h3></div>
                         <p class="pb"><span class="sr">Le problème : </span>« Je perds du temps commercial, et je ne sais ni où l'IA m'aiderait ni ce qu'elle ferait de mes données. »</p>
                         <dl>
                             <div><dt>Pour qui</dt><dd>Structures à impact qui veulent s'outiller d'IA en sachant ce qui sort de chez elles, sans trahir leurs valeurs.</dd></div>
                             <div><dt>Format</dt><dd>Diagnostic court, puis mise en œuvre lot par lot avec votre équipe.</dd></div>
                             <div><dt>Durée</dt><dd>Diagnostic de 2 à 3 jours</dd></div>
                         </dl>
-                        <p class="va-suite suite" aria-hidden="true">Voir le détail ↓</p>
+                        <a class="va-suite suite" href="#offre-4">Voir le détail<span class="sr"> IA sur mesure</span> <span aria-hidden="true">↓</span></a>
                     </li>
                 </ol>
             </div>
@@ -458,7 +458,7 @@
            passe sur le lien de cette carte, pour que le clavier reparte de là. */
         document.querySelectorAll('.retour-lien').forEach(function (r) {
             r.addEventListener('click', function () {
-                var carte = document.querySelector(r.getAttribute('href')), lien = carte && carte.querySelector('.nom a');
+                var carte = document.querySelector(r.getAttribute('href')), lien = carte && carte.querySelector('.suite');
                 if (lien) { setTimeout(function () { lien.focus({ preventScroll: true }); }, 0); }
             });
         });
