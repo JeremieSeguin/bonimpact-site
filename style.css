@@ -9,15 +9,19 @@
  *  1. Montserrat pour les titres et les chiffres, Albert Sans pour tout le reste
  *     (citation, nom de ligne, signature comprise).
  *  2. Un seul sous-titre : Albert Sans 500, capitales, +0,08 em, 1 rem, mauve profond.
- *  3. Aucune taille hors de l'échelle (--t-xs à --t5).
+ *  3. Aucune taille hors de l'échelle (--t-xs à --t5). La signature du pied prend le rôle
+ *     titre de carte, jamais sous 24 px : max(var(--t2), 1.5rem) (vert sur bleu foncé = grand texte).
  *  4. Graisses : 400 titres, 500 sous-titre, 600 gras, boutons, liens ; jamais 700.
  *  5. Jamais de texte justifié : aligné à gauche, 42 rem au plus.
  *  6. Trois rayons feuille (--r-s, --r-m, --r-l) et leur miroir.
  *  7. Pas de filet pour séparer : un aplat teinté ou un espace (seul trait : le fil des frises) ;
- *     tout changement de fond entre deux sections passe par une vague, jamais par une coupure nette.
- *  8. La couleur n'est jamais seule : un mot, un numéro ou une forme l'accompagne.
+ *     tout changement de fond entre deux sections passe par une vague, jamais par une coupure nette ;
+ *     le sous-menu collant des offres est un aplat t-bleu, sans filet ni ombre (survol des liens en blanc).
+ *  8. La couleur n'est jamais seule : un mot, un numéro ou une forme l'accompagne. L'étape ouverte de
+ *     la carte de Luna porte son état par aria-expanded="true" (le style suit cet attribut, pas d'aria-pressed).
  *  9. Ce qui est côte à côte est aligné : cartes voisines en sous-grille (titres,
- *     textes et liens à la même hauteur), jamais de cartes décalées en hauteur ;
+ *     textes et liens à la même hauteur), jamais de cartes décalées en hauteur (ni chiffres de
+ *     l'accueil, ni façons de Luna : même hauteur, étiquettes du pied alignées en bas) ;
  *     texte et visuel d'un en-tête alignés par le haut ; liens du sous-menu sous leur carte.
  * 10. Une feuille seulement quand elle sépare : un bloc seul se pose sur le fond de
  *     sa section ; une citation a la largeur de son texte ; pas de souligné décoratif.
