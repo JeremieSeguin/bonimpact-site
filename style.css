@@ -29,6 +29,8 @@
  *     sa section ; une citation a la largeur de son texte ; pas de souligné décoratif.
  *     Une carte-lien (offres, accueil) est cliquable en entier et le montre par un seul signe :
  *     le bouton en contour « Voir le détail », rempli au survol et au focus clavier (.suite).
+ *     Ce qui ne se clique pas n'en a pas l'air : la suite des étapes en haut de Luna est une frise
+ *     de texte reliée par des traits (masqués à 640 px et moins), pas des pastilles.
  *
  * Contrastes : tableau de systeme.html (calcul WCAG 2.2). Vert et bleu clair
  * sur bleu foncé : grand texte seulement (chiffres, signature). Mauve #B2749D
@@ -435,10 +437,10 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .hero-luna::after { content: ""; position: absolute; width: 90px; height: 90px; right: 14%; bottom: 8%; background: var(--bleu-clair); opacity: .7; border-radius: 58% 42% 50% 50% / 45% 55% 45% 55%; }
 .hero-luna .wrap { position: relative; z-index: 1; }
 .hero-luna h1 { margin-bottom: var(--s2); }
+/* frise simple : du texte relié par un trait, sans allure de bouton (rien ne s'y clique, règle 10) */
 .etapes { display: flex; flex-wrap: wrap; gap: var(--s1) 0; margin-top: var(--s4); align-items: center; }
-.etapes span { font-size: var(--t-sm); font-weight: 600; padding: .3rem .9rem; border-radius: var(--r-pastille); background: var(--t-bleu); color: var(--bleu-fonce); }
-.etapes span:nth-of-type(even) { background: var(--t-vert); }
-.etapes i { width: 1.1rem; height: 4px; border-radius: 4px; background: var(--mauve); }
+.etapes li { display: flex; align-items: center; font-size: var(--t-sm); font-weight: 600; color: var(--bleu-fonce); }
+.etapes li + li::before { content: ""; width: 1.1rem; height: 4px; margin-inline: var(--s1); border-radius: 4px; background: var(--mauve); }
 
 .recit-grille { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--s4); align-items: center; }
 .recit-texte p + p { margin-top: var(--s2); }
@@ -568,6 +570,9 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
     .detail li .puce { grid-column: 2; justify-self: start; }
     .demande { grid-template-columns: minmax(0, 1fr); }
     .demande span { justify-self: start; }
+    /* frise du haut de Luna : sans traits, les étapes passent à la ligne */
+    .etapes { gap: var(--s1) var(--s3); }
+    .etapes li + li::before { display: none; }
 }
 @media (max-width: 420px) {
     .stats { grid-template-columns: 1fr; }
