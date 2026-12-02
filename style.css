@@ -17,7 +17,7 @@
  *  8. La couleur n'est jamais seule : un mot, un numéro ou une forme l'accompagne.
  *  9. Ce qui est côte à côte est aligné : cartes voisines en sous-grille (titres,
  *     textes et liens à la même hauteur), jamais de cartes décalées en hauteur ;
- *     texte et visuel d'un en-tête alignés par le haut.
+ *     texte et visuel d'un en-tête alignés par le haut ; liens du sous-menu sous leur carte.
  * 10. Une feuille seulement quand elle sépare : un bloc seul se pose sur le fond de
  *     sa section ; une citation a la largeur de son texte ; pas de souligné décoratif.
  *
@@ -247,6 +247,11 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .sousmenu a:hover { background: var(--t-bleu); }
 .sousmenu a[aria-current] { background: var(--bleu-fonce); color: var(--blanc); font-weight: 600; }
 .sousmenu a[aria-current]::before { content: ""; width: .6rem; height: .6rem; border-radius: 0 100% 0 100%; background: var(--vert); }
+/* sur grand écran, chaque lien tombe sous sa carte : même grille de 4 colonnes que la vue d'ensemble */
+@media (min-width: 1081px) {
+    .sousmenu ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); padding-inline: 0; overflow: visible; }
+    .sousmenu a { width: 100%; justify-content: center; }
+}
 
 .final { background: var(--bg-final); }
 .final-in { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--s5); align-items: start; }
