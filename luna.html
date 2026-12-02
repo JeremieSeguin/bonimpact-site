@@ -18,7 +18,7 @@
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="style.css?v=2026-12-02r">
+    <link rel="stylesheet" href="style.css?v=2026-12-02s">
 
 </head>
 
@@ -200,7 +200,7 @@
     </footer>
 
 
-    <script src="luna-donnees.js?v=2026-12-02r"></script>
+    <script src="luna-donnees.js?v=2026-12-02s"></script>
     <script>
         (function () {
             'use strict';
@@ -302,11 +302,14 @@
             });
             (etroit.addEventListener ? etroit.addEventListener('change', redessiner) : etroit.addListener(redessiner));
             // Seulement au passage du seuil : le défilement sur téléphone redimensionne sans cesse la fenêtre.
-            function lister(id, lignes) {
-                document.getElementById(id).innerHTML = lignes.map(function (g) { return '<li>' + echap(g) + '</li>'; }).join('');
+            // « Jamais : » est du texte (lu par les lecteurs d'écran), plus un contenu généré en CSS
+            function lister(id, lignes, ouverture) {
+                document.getElementById(id).innerHTML = lignes.map(function (g) {
+                    return '<li>' + (ouverture ? '<b class="ouverture">' + ouverture + '</b> ' : '') + echap(g) + '</li>';
+                }).join('');
             }
-            lister('garde', DONNEES.garde);
-            lister('garde-relecture', DONNEES.garde_relecture);
+            lister('garde', DONNEES.garde, 'Jamais\u00a0:');
+            lister('garde-relecture', DONNEES.garde_relecture, 'Jamais\u00a0:');
             redessiner();
 
             var observer = new IntersectionObserver(function (entries) {
@@ -320,8 +323,8 @@
             document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
         })();
     </script>
-    <script src="annees.js?v=2026-12-02r"></script>
-    <script src="rdv.js?v=2026-12-02r"></script>
+    <script src="annees.js?v=2026-12-02s"></script>
+    <script src="rdv.js?v=2026-12-02s"></script>
 </body>
 
 </html>

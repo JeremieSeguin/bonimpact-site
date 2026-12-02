@@ -522,7 +522,7 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .garde ul { margin-top: var(--s3); display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--s2); }
 .garde li { padding: var(--s3); background: var(--t-mauve); border-radius: var(--r-m); }
 .garde li:nth-child(even) { border-radius: var(--r-m-i); }
-.garde li::before { content: 'Jamais\00a0: '; font-weight: 600; color: var(--mauve-profond); }
+.garde .ouverture { font-weight: 600; color: var(--mauve-profond); }
 .garde-titre { margin-top: var(--s4); }
 .ou-en-est { margin-top: var(--s4); }
 
