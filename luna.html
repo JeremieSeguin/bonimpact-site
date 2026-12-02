@@ -288,7 +288,7 @@
                 var dy = 0;
                 if (haut < marge || bas - haut > window.innerHeight - 2 * marge) dy = haut - marge;
                 else if (bas > window.innerHeight - marge) dy = bas - window.innerHeight + marge;
-                if (dy) window.scrollBy({ top: dy, behavior: calme.matches ? 'instant' : 'smooth' });
+                if (dy) window.scrollBy({ top: dy, behavior: calme.matches ? 'auto' : 'smooth' });
             }
 
             document.getElementById('carte').addEventListener('click', function (e) {
