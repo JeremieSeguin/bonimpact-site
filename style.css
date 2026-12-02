@@ -1,11 +1,11 @@
 /*
  * ============================================================================
- * BON IMPACT : design system du site, direction B « Feuille » (v2)
- * D'après systeme.html et inventaire.html (proposition v2 validée par
- * Jérémie le 2 déc. 2026). Un rôle par usage, jamais une taille au cas par cas.
+ * BON IMPACT : design system du site, direction B « Feuille » (v3)
+ * D'après systeme.html (référence tenue à jour, v3 du 2 déc. 2026, après la
+ * 2e relecture de Jérémie). Un rôle par usage, jamais une taille au cas par cas.
  * ============================================================================
  *
- * Huit règles :
+ * Dix règles :
  *  1. Montserrat pour les titres et les chiffres, Albert Sans pour tout le reste
  *     (citation, nom de ligne, signature comprise).
  *  2. Un seul sous-titre : Albert Sans 500, capitales, +0,08 em, 1 rem, mauve profond.
@@ -15,6 +15,10 @@
  *  6. Trois rayons feuille (--r-s, --r-m, --r-l) et leur miroir.
  *  7. Pas de filet pour séparer : un aplat teinté ou un espace (seul trait : le fil des frises).
  *  8. La couleur n'est jamais seule : un mot, un numéro ou une forme l'accompagne.
+ *  9. Ce qui est côte à côte est aligné : cartes voisines en sous-grille (titres,
+ *     textes et liens à la même hauteur), jamais de cartes décalées en hauteur.
+ * 10. Une feuille seulement quand elle sépare : un bloc seul se pose sur le fond de
+ *     sa section ; une citation a la largeur de son texte ; pas de souligné décoratif.
  *
  * Contrastes : tableau de systeme.html (calcul WCAG 2.2). Vert et bleu clair
  * sur bleu foncé : grand texte seulement (chiffres, signature). Mauve #B2749D
@@ -376,7 +380,6 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 @media (min-width: 821px) { .det-tete { position: sticky; top: 6rem; align-self: start; } }
 .rubrique { margin-bottom: var(--s3); }
 .rubrique > h3 { margin-bottom: var(--s1); }
-.rubrique h4 { margin: var(--s2) 0 var(--s1); }
 .badge.c1 { --c: var(--bleu-clair); } .badge.c2 { --c: var(--vert); }
 .badge.c3 { --c: var(--mauve-profond); color: var(--blanc); } .badge.c4 { --c: var(--bleu-fonce); color: var(--blanc); }
 .retour-lien { display: inline-block; margin-top: var(--s2); padding: .4rem 0; }
