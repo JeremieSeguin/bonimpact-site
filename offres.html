@@ -421,7 +421,8 @@
 
 
     <script>
-        /* Sous-menu : marque l'offre en cours de lecture, en texte (aria-current et mention masquée),
+        /* Sous-menu : marque l'offre en cours de lecture par aria-current="location" seul (annoncé par les
+           lecteurs d'écran, sans changer le nom du lien ; le style suit le même attribut),
            et fait défiler son lien dans la vue sur téléphone. Rien n'est marqué au chargement :
            seulement quand une offre entre réellement dans la zone de lecture. Quand la vue d'ensemble
            (les cartes) y revient, plus aucun lien n'est marqué. */
@@ -430,11 +431,9 @@
             var liens = document.querySelectorAll('.sousmenu a'), dets = document.querySelectorAll('.det');
             function marquer(id, defiler) {
                 liens.forEach(function (a) {
-                    var cur = a.getAttribute('href') === '#' + id, m = a.querySelector('.sr');
-                    if (m) { m.remove(); }
+                    var cur = a.getAttribute('href') === '#' + id;
                     if (cur) {
                         a.setAttribute('aria-current', 'location');
-                        var sp = document.createElement('span'); sp.className = 'sr'; sp.textContent = ' (offre en cours de lecture)'; a.appendChild(sp);
                         if (defiler) {
                             /* défilement horizontal du seul sous-menu : un scrollIntoView ferait aussi bouger la page
                                et couperait le défilement en cours vers l'offre choisie */
