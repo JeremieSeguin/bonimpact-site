@@ -105,8 +105,9 @@ b, strong, .fort { font-weight: 600; }
 .note { font-style: italic; }
 
 /* citation : Albert Sans, à la taille du texte ; les guillemets sont ceux du texte */
-.citation { position: relative; padding: var(--s4); border-radius: var(--r-m); background: var(--t-mauve); }
-.citation p { margin: 0; max-width: 46rem; }
+/* la feuille épouse le texte : sa largeur est celle d'une ligne lisible, le texte la remplit */
+.citation { position: relative; padding: var(--s4); border-radius: var(--r-m); background: var(--t-mauve); max-width: 52rem; justify-self: start; }
+.citation p { margin: 0; max-width: none; }
 .citation figcaption { margin-top: var(--s2); font-size: var(--t-sm); font-weight: 600; }
 
 .etiquette {
