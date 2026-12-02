@@ -291,7 +291,6 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 
 .chiffres { padding-block: var(--s4); }
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
-.stats li:nth-child(even) { margin-top: var(--s2); }
 .stats li:nth-child(even) .chiffre { color: var(--bleu-clair); }
 .stats span { display: block; margin-top: var(--s1); }
 
@@ -520,7 +519,6 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
     .sec { padding-block: var(--s4); }
     .hero-in, .final-in, .det-in, .garantie-bas, .par-liste, .engs, .offres-liste, .cas-chiffres { grid-template-columns: 1fr; }
     .stats { grid-template-columns: 1fr 1fr; }
-    .stats li:nth-child(even) { margin-top: 0; }
     .foot-grid { grid-template-columns: 1fr; }
     .cas-corps { grid-template-columns: 1fr; }
     .cas-corps > * { grid-column: 1 !important; margin-top: 0 !important; }
