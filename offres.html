@@ -10,7 +10,7 @@
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="style.css?v=2026-12-02b">
+    <link rel="stylesheet" href="style.css?v=2026-12-02c">
 </head>
 
 <body>
@@ -36,14 +36,62 @@
         <section class="tete-page sec" aria-labelledby="h1">
             <span class="blob b1" aria-hidden="true"></span>
             <div class="wrap">
-                <p class="sous-titre">Mes offres</p>
                 <h1 id="h1">Mes offres</h1>
                 <p class="chapeau">Quatre façons de vous aider. Regardez-les côte à côte, puis prenez le temps de lire celle qui vous parle.</p>
                 <div class="actions"><a class="btn btn-principal" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit de 30 min</a></div>
             </div>
         </section>
 
-        <!-- SOUS-MENU COLLANT -->
+        <!-- VUE D'ENSEMBLE : colonnes-feuilles (variante A) -->
+        <section class="sec fond-bleu" id="vue-ensemble" aria-labelledby="vue-t">
+            <div class="wrap">
+                <h2 class="sr" id="vue-t">Les quatre offres, côte à côte</h2>
+                <ol class="va" role="list">
+                    <li style="--c:var(--bleu-clair);--tx:var(--encre);--b:var(--blanc)">
+                        <div class="tete"><span class="chiffre" aria-hidden="true">1</span><h3 class="nom"><a href="#offre-1">Cadrage stratégique et passage à l'échelle</a></h3></div>
+                        <p class="pb"><span class="sr">Le problème : </span>« Je lance un projet ou je change d'échelle, et je ne sais pas si mon modèle tient. »</p>
+                        <dl>
+                            <div><dt>Pour qui</dt><dd>Projets en lancement, structures qui changent d'échelle.</dd></div>
+                            <div><dt>Format</dt><dd>Diagnostic, ateliers de travail, enquête terrain si nécessaire, restitution.</dd></div>
+                            <div><dt>Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
+                        </dl>
+                        <p class="va-suite" aria-hidden="true">Voir le détail ↓</p>
+                    </li>
+                    <li style="--c:var(--vert);--tx:var(--encre);--b:var(--t-vert)">
+                        <div class="tete"><span class="chiffre" aria-hidden="true">2</span><h3 class="nom"><a href="#offre-2">Pilotage et métriques</a></h3></div>
+                        <p class="pb"><span class="sr">Le problème : </span>« Je pilote à l'intuition : mes chiffres ne me disent pas si ça marche. »</p>
+                        <dl>
+                            <div><dt>Pour qui</dt><dd>Structures qui veulent piloter sérieusement.</dd></div>
+                            <div><dt>Format</dt><dd>Ateliers sur les indicateurs, tableaux de bord, formation à leur lecture.</dd></div>
+                            <div><dt>Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
+                        </dl>
+                        <p class="va-suite" aria-hidden="true">Voir le détail ↓</p>
+                    </li>
+                    <li style="--c:var(--mauve-profond);--tx:var(--blanc);--b:var(--t-mauve)">
+                        <div class="tete"><span class="chiffre" aria-hidden="true">3</span><h3 class="nom"><a href="#offre-3">Développement commercial et Growth marketing</a></h3></div>
+                        <p class="pb"><span class="sr">Le problème : </span>« Ma stratégie est claire, mais les rendez-vous et les ventes ne suivent pas. »</p>
+                        <dl>
+                            <div><dt>Pour qui</dt><dd>Structures qui veulent accélérer.</dd></div>
+                            <div><dt>Format</dt><dd>Plan d'actions priorisé, mise en œuvre directe ou co-pilotage, suivi des résultats.</dd></div>
+                            <div><dt>Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
+                        </dl>
+                        <p class="va-suite" aria-hidden="true">Voir le détail ↓</p>
+                    </li>
+                    <li style="--c:var(--bleu-fonce);--tx:var(--blanc);--b:var(--blanc)">
+                        <div class="tete"><span class="chiffre" aria-hidden="true">4</span><h3 class="nom"><a href="#offre-4">IA sur mesure</a><span class="long">Adaptons l'IA à votre développement commercial</span></h3></div>
+                        <p class="pb"><span class="sr">Le problème : </span>« Je perds du temps commercial, et je ne sais ni où l'IA m'aiderait ni ce qu'elle ferait de mes données. »</p>
+                        <dl>
+                            <div><dt>Pour qui</dt><dd>Structures à impact qui veulent s'outiller d'IA en sachant ce qui sort de chez elles, sans trahir leurs valeurs.</dd></div>
+                            <div><dt>Format</dt><dd>Diagnostic court, puis mise en œuvre lot par lot avec votre équipe.</dd></div>
+                            <div><dt>Durée</dt><dd>Diagnostic de 2 à 3 jours</dd></div>
+                        </dl>
+                        <p class="va-suite" aria-hidden="true">Voir le détail ↓</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- SOUS-MENU COLLANT : placé après les cartes, il n'apparaît qu'une fois les cartes passées -->
         <nav class="sousmenu" aria-label="Les offres">
             <div class="wrap">
                 <ul>
@@ -54,51 +102,6 @@
                 </ul>
             </div>
         </nav>
-
-        <!-- VUE D'ENSEMBLE : colonnes-feuilles (variante A) -->
-        <section class="sec fond-bleu" id="vue-ensemble" aria-labelledby="vue-t">
-            <div class="wrap">
-                <h2 class="sr" id="vue-t">Les quatre offres, côte à côte</h2>
-                <ol class="va" role="list">
-                    <li style="--c:var(--bleu-clair);--tx:var(--encre);--b:var(--t-bleu)">
-                        <div class="tete"><span class="chiffre" aria-hidden="true">1</span><h3 class="nom"><a href="#offre-1">Cadrage stratégique et passage à l'échelle</a></h3></div>
-                        <p class="pb"><span class="sr">Le problème : </span>« Je lance un projet ou je change d'échelle, et je ne sais pas si mon modèle tient. »</p>
-                        <dl>
-                            <div><dt>Pour qui</dt><dd>Projets en lancement, structures qui changent d'échelle.</dd></div>
-                            <div><dt>Format</dt><dd>Diagnostic, ateliers de travail, enquête terrain si nécessaire, restitution.</dd></div>
-                            <div><dt>Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
-                        </dl>
-                    </li>
-                    <li style="--c:var(--vert);--tx:var(--encre);--b:var(--t-vert)">
-                        <div class="tete"><span class="chiffre" aria-hidden="true">2</span><h3 class="nom"><a href="#offre-2">Pilotage et métriques</a></h3></div>
-                        <p class="pb"><span class="sr">Le problème : </span>« Je pilote à l'intuition : mes chiffres ne me disent pas si ça marche. »</p>
-                        <dl>
-                            <div><dt>Pour qui</dt><dd>Structures qui veulent piloter sérieusement.</dd></div>
-                            <div><dt>Format</dt><dd>Ateliers sur les indicateurs, tableaux de bord, formation à leur lecture.</dd></div>
-                            <div><dt>Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
-                        </dl>
-                    </li>
-                    <li style="--c:var(--mauve-profond);--tx:var(--blanc);--b:var(--t-mauve)">
-                        <div class="tete"><span class="chiffre" aria-hidden="true">3</span><h3 class="nom"><a href="#offre-3">Développement commercial et Growth marketing</a></h3></div>
-                        <p class="pb"><span class="sr">Le problème : </span>« Ma stratégie est claire, mais les rendez-vous et les ventes ne suivent pas. »</p>
-                        <dl>
-                            <div><dt>Pour qui</dt><dd>Structures qui veulent accélérer.</dd></div>
-                            <div><dt>Format</dt><dd>Plan d'actions priorisé, mise en œuvre directe ou co-pilotage, suivi des résultats.</dd></div>
-                            <div><dt>Durée</dt><dd>Sur mesure, selon votre besoin</dd></div>
-                        </dl>
-                    </li>
-                    <li style="--c:var(--bleu-fonce);--tx:var(--blanc);--b:var(--blanc)">
-                        <div class="tete"><span class="chiffre" aria-hidden="true">4</span><h3 class="nom"><a href="#offre-4">IA sur mesure</a><span class="long">Adaptons l'IA à votre développement commercial</span></h3></div>
-                        <p class="pb"><span class="sr">Le problème : </span>« Je perds du temps commercial, et je ne sais ni où l'IA m'aiderait ni ce qu'elle ferait de mes données. »</p>
-                        <dl>
-                            <div><dt>Pour qui</dt><dd>Structures à impact qui veulent s'outiller d'IA en sachant ce qui sort de chez elles, sans trahir leurs valeurs.</dd></div>
-                            <div><dt>Format</dt><dd>Diagnostic court, puis mise en œuvre lot par lot avec votre équipe.</dd></div>
-                            <div><dt>Durée</dt><dd>Diagnostic de 2 à 3 jours</dd></div>
-                        </dl>
-                    </li>
-                </ol>
-            </div>
-        </section>
 
         <!-- OFFRE 1 (anciennes ancres d'onglet gardées : #strategie, #pilotage, #commerce, #ia) -->
         <section class="det sec" id="offre-1" aria-labelledby="o1">
@@ -130,7 +133,9 @@
                             <li>Objectifs stratégiques clairs, priorisés et actionnables</li>
                             <li>Recommandations concrètes pour le lancement ou le changement d'échelle</li>
                         </ul>
-                        <h4>Bénéfices clés</h4>
+                    </div>
+                    <div class="rubrique">
+                        <h3 class="ts-rubrique">Bénéfices clés</h3>
                         <ul class="liste">
                             <li>Clarifier votre impact, votre proposition de valeur et votre positionnement</li>
                             <li>Vérifier que vous répondez à un problème réel et prioritaire</li>
@@ -187,7 +192,9 @@
                             <li>Modèles de rapports de suivi (pilotage, financeurs, partenaires)</li>
                             <li>Recommandations concrètes basées sur l'analyse des données</li>
                         </ul>
-                        <h4>Bénéfices clés</h4>
+                    </div>
+                    <div class="rubrique">
+                        <h3 class="ts-rubrique">Bénéfices clés</h3>
                         <ul class="liste">
                             <li>Disposer d'indicateurs utiles, alignés avec vos objectifs stratégiques</li>
                             <li>Mieux comprendre l'activité, les usages et l'impact réel</li>
@@ -245,7 +252,9 @@
                             <li>Organisation et animation de webinaires ou démonstrations</li>
                             <li>Appui au closing et à la négociation</li>
                         </ul>
-                        <h4>Bénéfices clés</h4>
+                    </div>
+                    <div class="rubrique">
+                        <h3 class="ts-rubrique">Bénéfices clés</h3>
                         <ul class="liste">
                             <li>Générer des opportunités commerciales qualifiées</li>
                             <li>Structurer et sécuriser le développement des ventes</li>
@@ -314,7 +323,9 @@
                             <li>De premiers agents simples, sous validation humaine</li>
                             <li>Une transmission à l'équipe, pour pérenniser</li>
                         </ul>
-                        <h4>Bénéfices clés</h4>
+                    </div>
+                    <div class="rubrique">
+                        <h3 class="ts-rubrique">Bénéfices clés</h3>
                         <ul class="liste">
                             <li>Savoir où l'IA vous fait gagner du temps, et où elle ne sert à rien</li>
                             <li>Rendre du temps à l'écoute de vos clients, à la qualification, à la négociation</li>
@@ -398,7 +409,6 @@
         (function () {
             'use strict';
             var liens = document.querySelectorAll('.sousmenu a'), dets = document.querySelectorAll('.det');
-            var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             function marquer(id, defiler) {
                 liens.forEach(function (a) {
                     var cur = a.getAttribute('href') === '#' + id, m = a.querySelector('.sr');
@@ -406,7 +416,12 @@
                     if (cur) {
                         a.setAttribute('aria-current', 'location');
                         var sp = document.createElement('span'); sp.className = 'sr'; sp.textContent = ' (offre en cours de lecture)'; a.appendChild(sp);
-                        if (defiler) { a.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: calme ? 'auto' : 'smooth' }); }
+                        if (defiler) {
+                            /* défilement horizontal du seul sous-menu : un scrollIntoView ferait aussi bouger la page
+                               et couperait le défilement en cours vers l'offre choisie */
+                            var ul = a.closest('ul'), g = a.offsetLeft - ul.offsetLeft, d = g + a.offsetWidth - ul.clientWidth;
+                            if (ul.scrollLeft > g) { ul.scrollLeft = g; } else if (ul.scrollLeft < d) { ul.scrollLeft = d; }
+                        }
                     } else { a.removeAttribute('aria-current'); }
                 });
             }
@@ -419,8 +434,8 @@
             dets.forEach(function (d) { io.observe(d); });
         })();
     </script>
-    <script src="annees.js?v=2026-12-02b"></script>
-    <script src="rdv.js?v=2026-12-02b"></script>
+    <script src="annees.js?v=2026-12-02c"></script>
+    <script src="rdv.js?v=2026-12-02c"></script>
 </body>
 
 </html>

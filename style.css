@@ -104,13 +104,9 @@ p { margin: 0 0 var(--s2); max-width: 42rem; }
 b, strong, .fort { font-weight: 600; }
 .note { font-style: italic; }
 
-/* citation : Albert Sans comme le texte ; le guillemet est du décor */
-.citation { position: relative; padding: var(--s5) var(--s4) var(--s3); border-radius: var(--r-m); background: var(--t-mauve); }
-.citation::before {
-    content: "\00ab"; position: absolute; left: var(--s4); top: var(--s1);
-    font-family: var(--f-titre); font-size: 4.5rem; line-height: 1; color: var(--mauve);
-}
-.citation p { font-size: var(--t1); line-height: 1.6; margin: 0; max-width: none; }
+/* citation : Albert Sans, à la taille du texte ; les guillemets sont ceux du texte */
+.citation { position: relative; padding: var(--s4); border-radius: var(--r-m); background: var(--t-mauve); }
+.citation p { margin: 0; max-width: 46rem; }
 .citation figcaption { margin-top: var(--s2); font-size: var(--t-sm); font-weight: 600; }
 
 .etiquette {
@@ -208,6 +204,7 @@ a { color: inherit; }
 /* encadré : toujours un mot d'ouverture */
 .encadre { padding: var(--s3); border-radius: var(--r-m); background: var(--t-bleu); margin-bottom: var(--s3); }
 .encadre p:last-child { margin-bottom: 0; }
+.encadre--vert { background: var(--t-vert); }
 .encadre--blanc { background: var(--blanc); border-radius: var(--r-m-i); }
 .encadre--pilote { background: var(--vert); color: var(--encre); }
 .encadre--pilote .sous-titre, .encadre--pilote h3, .encadre--pilote .lien { color: var(--encre); }
@@ -238,7 +235,7 @@ a { color: inherit; }
 .menu a:not(.btn):hover { text-decoration: underline; text-underline-offset: .35em; }
 .menu a[aria-current] { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px; text-decoration-color: var(--mauve); }
 
-/* sous-menu collant de la page Offres */
+/* sous-menu collant de la page Offres (placé après les cartes : il ne double pas la vue d'ensemble) */
 html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .sousmenu { position: sticky; top: 0; z-index: 20; background: var(--papier); box-shadow: 0 1px 0 var(--trait); }
 .sousmenu ul { display: flex; gap: var(--s1); overflow-x: auto; padding-block: var(--s1); padding-inline: .5rem; scrollbar-width: thin; }
@@ -272,6 +269,7 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .hero-in { display: grid; grid-template-columns: 1.2fr .8fr; gap: var(--s4); align-items: end; position: relative; }
 .hero-txt { padding-bottom: var(--s3); }
 .hero h1 { margin-bottom: var(--s3); }
+.definition { max-width: 36rem; padding: var(--s2) var(--s3); border-radius: var(--r-m); background: var(--t-vert); margin: var(--s3) 0 0; }
 .hero-vis { position: relative; display: grid; place-items: end center; min-height: 460px; }
 .portrait { position: relative; z-index: 2; width: min(290px, 72%); height: auto; }
 .hero .b1 { inset: 2% 0 0 16%; background: var(--vert); border-radius: 62% 38% 46% 54% / 55% 42% 58% 45%; }
@@ -294,9 +292,9 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .cas-item { background: var(--blanc); padding: var(--s3); border-radius: var(--r-l); }
 .cas-item h3 { margin-bottom: var(--s1); }
 .cas-probleme { grid-column: 1 / 4; }
-.cas-fait { grid-column: 4 / 7; margin-top: var(--s4); border-radius: var(--r-l-i); }
+.cas-fait { grid-column: 4 / 7; border-radius: var(--r-l-i); }
 .cas-item.sombre { background: var(--bleu-fonce); color: var(--blanc); }
-.cas-resultat { grid-column: 2 / 7; border-radius: var(--r-l-i); padding: var(--s4); }
+.cas-resultat { grid-column: 1 / 7; border-radius: var(--r-l-i); padding: var(--s4); }
 .cas-chiffres { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); margin-top: var(--s2); }
 .cas-chiffres .chiffre { font-size: var(--t3); margin-bottom: var(--s1); }
 .cas-corps .citation { grid-column: 1 / 7; margin-top: var(--s3); }
@@ -309,23 +307,25 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .appel .sec-tete { margin-bottom: var(--s3); }
 
 /* les quatre offres (accueil) */
-.offres-liste { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+/* sous-grille : titre, problème, détails et liens alignés d'une carte à sa voisine */
+.offres-liste { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s4); }
+.offres-liste .offre { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; margin-bottom: var(--s4); }
+.offre-tete { padding-right: 3.5rem; }
 .offre { background: var(--t-bleu); padding: var(--s4) var(--s3) var(--s3); border-radius: var(--r-l); position: relative; }
-.offre:nth-child(even) { margin-top: var(--s5); border-radius: var(--r-l-i); background: var(--t-vert); }
+.offre:nth-child(even) { border-radius: var(--r-l-i); background: var(--t-vert); }
 .offre:nth-child(3) { background: var(--t-mauve); }
 .offre > .chiffre { position: absolute; right: var(--s3); top: var(--s2); color: var(--mauve-profond); }
-.offre h3 { max-width: 80%; }
+
 .offre .long { font-weight: 600; margin: var(--s0) 0 0; color: var(--mauve-profond); }
 .pb { margin: var(--s2) 0; font-size: var(--t1); line-height: 1.55; }
 .offre dl { display: grid; gap: var(--s1); }
 .offre dt { margin: 0; }
-.offre .liens { margin-top: var(--s2); }
+.offre .liens { margin-top: var(--s2); align-self: end; }
 
 /* l'IA comme garantie */
 .engs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); margin-bottom: var(--s5); }
 .eng { padding: var(--s3); background: var(--blanc); border-radius: var(--r-l-i); }
-.eng-2 { margin-top: var(--s3); border-radius: var(--r-l); }
-.eng-3 { margin-top: var(--s5); }
+.eng-2 { border-radius: var(--r-l); }
 .eng::before { content: ""; display: block; width: 54px; height: 54px; margin-bottom: var(--s2); background: var(--vert); border-radius: 0 100% 0 100%; }
 .eng-2::before { background: var(--mauve); }
 .eng-3::before { background: var(--bleu-clair); }
@@ -339,23 +339,35 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 /* parcours */
 .par-liste { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); margin-bottom: var(--s3); }
 .par { padding: var(--s4) var(--s3); border-radius: var(--r-l); background: var(--t-mauve); }
-.par-2 { border-radius: var(--r-l-i); background: var(--t-vert); margin-top: var(--s4); }
+.par-2 { border-radius: var(--r-l-i); background: var(--t-vert); }
 .par h3 { margin-bottom: var(--s1); }
 .dates { font-size: var(--t-sm); font-weight: 600; color: var(--mauve-profond); margin-bottom: var(--s0); }
 
 /* 9. OFFRES ================================================================ */
 
 /* vue d'ensemble, variante A : colonnes-feuilles */
-.va { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); align-items: stretch; }
-.va > li { display: flex; flex-direction: column; background: var(--b); border-radius: var(--r-l); overflow: hidden; }
+/* sous-grille : en-tête, problème, détails et lien commencent à la même hauteur dans les quatre cartes */
+.va { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 var(--s3); }
+.va > li {
+    position: relative; display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; margin-bottom: var(--s3);
+    background: var(--b); border-radius: var(--r-l); overflow: hidden; transition: border-radius var(--duree);
+}
 .va > li:nth-child(even) { border-radius: var(--r-l-i); }
+.va > li:hover { border-radius: var(--r-l-i); }
+.va > li:nth-child(even):hover { border-radius: var(--r-l); }
+.va .nom a { text-decoration: none; }
+.va .nom a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.va > li:focus-within { outline: 3px solid var(--bleu-fonce); outline-offset: 3px; }
+.va .nom a:focus-visible { outline: none; }
+.va-suite { align-self: end; margin: 0; padding: 0 var(--s3) var(--s3); font-weight: 600; color: var(--lien); text-decoration: underline; text-underline-offset: .25em; }
+.va > li:hover .va-suite { text-decoration-thickness: 3px; }
 .va .tete { background: var(--c); color: var(--tx); padding: var(--s3); }
 .va .chiffre { color: inherit; margin-bottom: var(--s1); }
 .va .nom { font-size: var(--t1); line-height: 1.3; color: inherit; margin: 0; }
 .va .nom a { color: inherit; }
 .va .long { display: block; font-family: var(--f-texte); font-size: var(--t-sm); font-weight: 600; margin-top: var(--s0); }
 .va .pb { padding: var(--s3) var(--s3) var(--s2); margin: 0; max-width: none; line-height: 1.45; }
-.va dl { padding: 0 var(--s3) var(--s3); margin-top: auto; }
+.va dl { padding: 0 var(--s3) var(--s2); }
 .va dt { font-size: var(--t-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--sous-titre); }
 .va dd { margin: 0 0 var(--s1); font-size: var(--t-sm); line-height: 1.5; }
 
@@ -364,6 +376,8 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .det-in { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--s5); }
 .det-tete .long { font-size: var(--t1); font-weight: 600; color: var(--mauve-profond); margin: var(--s1) 0 0; }
 .det-tete .chapeau { margin-top: var(--s2); }
+/* sur grand écran, le titre de l'offre reste visible pendant la lecture du détail */
+@media (min-width: 821px) { .det-tete { position: sticky; top: 6rem; align-self: start; } }
 .rubrique { margin-bottom: var(--s3); }
 .rubrique > h3 { margin-bottom: var(--s1); }
 .rubrique h4 { margin: var(--s2) 0 var(--s1); }
@@ -375,6 +389,9 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 /* 10. MES EXPÉRIENCES ====================================================== */
 
 .exp-liste { display: grid; gap: var(--s4); }
+/* expérience posée sur le fond de sa section, sans carte (IA appliquée, Breizhicoop) */
+.exp-plat { max-width: 52rem; }
+.exp-plat h2 { margin-bottom: var(--s2); }
 .roles { display: grid; gap: var(--s2); margin-top: var(--s3); }
 
 /* 11. LUNA (luna.html) ===================================================== */
@@ -488,12 +505,10 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
     .foot-grid { grid-template-columns: 1fr; }
     .cas-corps { grid-template-columns: 1fr; }
     .cas-corps > * { grid-column: 1 !important; margin-top: 0 !important; }
-    .offre:nth-child(even), .eng-2, .eng-3, .par-2 { margin-top: 0; }
     .hero-vis { min-height: 380px; }
     .det-in { gap: var(--s3); }
     .carte, .cas-resultat, .pilote, .par { padding: var(--s3); }
-    .citation { padding: var(--s5) var(--s3) var(--s3); }
-    .citation::before { left: var(--s3); }
+    .citation { padding: var(--s3); }
     .tete-page .b1, .hero-luna::before { width: 130px; height: 120px; right: -12%; top: -6%; }
     .hero-luna::after { display: none; }
     .frise, .frise--4 { grid-template-columns: 1fr; padding-top: 0; padding-left: var(--s4); }
@@ -516,5 +531,4 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
     .menu li:last-child { flex-basis: 100%; }
     .btn-menu { width: 100%; }
     .offre { padding-inline: var(--s2); }
-    .offre h3 { max-width: 75%; }
 }
