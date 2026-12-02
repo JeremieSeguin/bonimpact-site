@@ -55,7 +55,7 @@ window.LUNA = {
    "etat": "En rodage"
   },
   {
-   "usage": "Compléter une fiche (coordonnées, fonction, site)",
+   "usage": "Compléter un contact ou une organisation (coordonnées, fonction, site)",
    "etape": "Prospecter",
    "mieux": "Conversation",
    "etat": "En service"
@@ -79,7 +79,7 @@ window.LUNA = {
    "etat": "En essai"
   },
   {
-   "usage": "Noter un fait rapide sur une fiche",
+   "usage": "Noter un fait rapide sur un contact, une organisation ou un projet",
    "etape": "Qualifier",
    "mieux": "Conversation",
    "etat": "En service"
@@ -97,7 +97,7 @@ window.LUNA = {
    "etat": "En service"
   },
   {
-   "usage": "Poser une question sur ses fiches",
+   "usage": "Retrouver ce qu'on sait d'un contact, d'une organisation ou d'un projet",
    "etape": "Qualifier",
    "mieux": "Conversation",
    "etat": "En service"
@@ -247,7 +247,7 @@ window.LUNA = {
    "etat": "En service"
   },
   {
-   "usage": "Ajouter un champ ou un type de fiche",
+   "usage": "Ajouter un champ ou un nouveau type à suivre",
    "etape": "Faire vivre Luna",
    "mieux": "Conversation",
    "etat": "En service"
