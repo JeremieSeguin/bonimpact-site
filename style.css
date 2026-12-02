@@ -23,6 +23,7 @@
  *     vers le haut et « Masquer » ouverte ; le nom accessible vient de ce texte visible
  *     (« ÉTAPE 3 Qualifier 6 usages », ouverte « ÉTAPE 3 Qualifier Masquer »).
  *     Dans le détail d'une étape, la façon est du texte (gras), l'état est une pastille.
+ *     Sur l'étape ouverte, les formes sombres passent en blanc ; la forme porte la façon.
  *  9. Ce qui est côte à côte est aligné : cartes voisines en sous-grille (titres,
  *     textes et liens à la même hauteur), jamais de cartes décalées en hauteur (ni chiffres de
  *     l'accueil, ni façons de Luna : même hauteur, étiquettes du pied alignées en bas) ;
@@ -489,6 +490,9 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .famille:hover { border-radius: var(--r-m-i); background: var(--t-vert); }
 .famille:nth-child(even):hover { border-radius: var(--r-m); }
 .famille[aria-expanded="true"] { background: var(--bleu-fonce); color: var(--blanc); }
+/* étape ouverte : les façons sombres (code, agent) passeraient inaperçues sur le bleu foncé ;
+   elles passent en blanc, la forme porte la façon (règle 8). Les points en héritent par --c. */
+.famille[aria-expanded="true"] { --f-code: var(--blanc); --f-agent: var(--blanc); }
 .famille[aria-expanded="true"] .nom, .famille[aria-expanded="true"] .numero { color: var(--blanc); }
 .famille[aria-expanded="true"] .point { border-color: var(--blanc); }
 /* dans un bouton, pas de titre ni de bloc : le nom est un span au style du titre de rubrique */
