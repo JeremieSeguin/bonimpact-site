@@ -27,6 +27,7 @@
  *  9. Ce qui est côte à côte est aligné : cartes voisines en sous-grille (titres,
  *     textes et liens à la même hauteur), jamais de cartes décalées en hauteur (ni chiffres de
  *     l'accueil, ni façons de Luna : même hauteur, étiquettes du pied alignées en bas) ;
+ *     les trois cases du parcours (accueil) en sous-grille : date, titre, gras et paragraphe alignés ;
  *     texte et visuel d'un en-tête alignés par le haut ; liens du sous-menu sous leur carte ;
  *     « Retour aux offres » ramène à la carte de l'offre quittée (#carte-N), focus sur son lien.
  * 10. Une feuille seulement quand elle sépare : un bloc seul se pose sur le fond de
@@ -379,8 +380,10 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .preuves a { display: inline-block; padding: .2rem 0; }
 
 /* parcours */
-.par-liste { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); margin-bottom: var(--s3); }
-.par { padding: var(--s4) var(--s3); border-radius: var(--r-l); background: var(--t-mauve); }
+/* trois cases en sous-grille : date, titre, gras et paragraphe alignés d'une case à l'autre (règle 9) */
+.par-liste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); margin-bottom: var(--s3); }
+.par { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; padding: var(--s4) var(--s3); border-radius: var(--r-l); background: var(--t-mauve); }
+.par-0 { border-radius: var(--r-l-i); background: var(--t-bleu); }
 .par-2 { border-radius: var(--r-l-i); background: var(--t-vert); }
 .par h3 { margin-bottom: var(--s1); }
 .dates { font-size: var(--t-sm); font-weight: 600; color: var(--mauve-profond); margin-bottom: var(--s0); }
@@ -564,6 +567,7 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
     .sousmenu { display: none; }
     html:has(.sousmenu) { scroll-padding-top: var(--s2); }
     .carte, .cas-resultat, .pilote, .par { padding: var(--s3); }
+    .par { display: block; grid-row: auto; }
     .citation { padding: var(--s3); }
     .tete-page .b1, .hero-luna::before { width: 130px; height: 120px; right: -12%; top: -6%; }
     .hero-luna::after { display: none; }
