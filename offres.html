@@ -56,7 +56,7 @@
             <div class="wrap">
                 <h2 class="sr" id="vue-t">Les quatre offres, côte à côte</h2>
                 <ol class="va" role="list">
-                    <li style="--c:var(--bleu-clair);--tx:var(--encre);--b:var(--blanc)">
+                    <li id="carte-1" style="--c:var(--bleu-clair);--tx:var(--encre);--b:var(--blanc)">
                         <div class="tete"><span class="chiffre" aria-hidden="true">1</span><h3 class="nom"><a href="#offre-1">Cadrage stratégique et passage à l'échelle</a></h3></div>
                         <p class="pb"><span class="sr">Le problème : </span>« Je lance un projet ou je change d'échelle, et je ne sais pas si mon modèle tient. »</p>
                         <dl>
@@ -66,7 +66,7 @@
                         </dl>
                         <p class="va-suite suite" aria-hidden="true">Voir le détail ↓</p>
                     </li>
-                    <li style="--c:var(--vert);--tx:var(--encre);--b:var(--t-vert)">
+                    <li id="carte-2" style="--c:var(--vert);--tx:var(--encre);--b:var(--t-vert)">
                         <div class="tete"><span class="chiffre" aria-hidden="true">2</span><h3 class="nom"><a href="#offre-2">Pilotage et métriques</a></h3></div>
                         <p class="pb"><span class="sr">Le problème : </span>« Je pilote à l'intuition : mes chiffres ne me disent pas si ça marche. »</p>
                         <dl>
@@ -76,7 +76,7 @@
                         </dl>
                         <p class="va-suite suite" aria-hidden="true">Voir le détail ↓</p>
                     </li>
-                    <li style="--c:var(--mauve-profond);--tx:var(--blanc);--b:var(--t-mauve)">
+                    <li id="carte-3" style="--c:var(--mauve-profond);--tx:var(--blanc);--b:var(--t-mauve)">
                         <div class="tete"><span class="chiffre" aria-hidden="true">3</span><h3 class="nom"><a href="#offre-3">Développement commercial et Growth marketing</a></h3></div>
                         <p class="pb"><span class="sr">Le problème : </span>« Ma stratégie est claire, mais les rendez-vous et les ventes ne suivent pas. »</p>
                         <dl>
@@ -86,7 +86,7 @@
                         </dl>
                         <p class="va-suite suite" aria-hidden="true">Voir le détail ↓</p>
                     </li>
-                    <li style="--c:var(--bleu-fonce);--tx:var(--blanc);--b:var(--blanc)">
+                    <li id="carte-4" style="--c:var(--bleu-fonce);--tx:var(--blanc);--b:var(--blanc)">
                         <div class="tete"><span class="chiffre" aria-hidden="true">4</span><h3 class="nom"><a href="#offre-4">IA sur mesure</a><span class="long">Adaptons l'IA à votre développement commercial</span></h3></div>
                         <p class="pb"><span class="sr">Le problème : </span>« Je perds du temps commercial, et je ne sais ni où l'IA m'aiderait ni ce qu'elle ferait de mes données. »</p>
                         <dl>
@@ -168,7 +168,7 @@
                         <p class="note">L'accompagnement est sur mesure, adapté au niveau de maturité du projet et aux enjeux spécifiques de la structure.</p>
                     </div>
                     <p><a class="btn btn-principal" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit de 30 min<span class="sr"> pour l'offre Cadrage stratégique et passage à l'échelle</span></a></p>
-                    <p><a class="lien retour-lien" href="#vue-ensemble">↑ Retour aux offres</a></p>
+                    <p><a class="lien retour-lien" href="#carte-1">↑ Retour aux offres</a></p>
                 </div>
             </div>
         </section>
@@ -229,7 +229,7 @@
                         <p class="note">Accompagnement sur mesure, adapté au niveau de maturité de la structure et à ses enjeux d'impact.</p>
                     </div>
                     <p><a class="btn btn-principal" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit de 30 min<span class="sr"> pour l'offre Pilotage et métriques</span></a></p>
-                    <p><a class="lien retour-lien" href="#vue-ensemble">↑ Retour aux offres</a></p>
+                    <p><a class="lien retour-lien" href="#carte-2">↑ Retour aux offres</a></p>
                 </div>
             </div>
         </section>
@@ -291,7 +291,7 @@
                         <p class="note">Accompagnement pragmatique, orienté résultats, adapté aux ressources et à la maturité de la structure.</p>
                     </div>
                     <p><a class="btn btn-principal" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit de 30 min<span class="sr"> pour l'offre Développement commercial et Growth marketing</span></a></p>
-                    <p><a class="lien retour-lien" href="#vue-ensemble">↑ Retour aux offres</a></p>
+                    <p><a class="lien retour-lien" href="#carte-3">↑ Retour aux offres</a></p>
                 </div>
             </div>
         </section>
@@ -363,7 +363,7 @@
                         <p class="note">Accompagnement sur mesure, sur devis, adapté à la maturité numérique de la structure.</p>
                     </div>
                     <p><a class="btn btn-principal" href="https://cal.com/bonimpact/appel-decouverte" data-rdv>Réserver un appel gratuit de 30 min<span class="sr"> pour l'offre IA sur mesure</span></a></p>
-                    <p><a class="lien retour-lien" href="#vue-ensemble">↑ Retour aux offres</a></p>
+                    <p><a class="lien retour-lien" href="#carte-4">↑ Retour aux offres</a></p>
                 </div>
             </div>
         </section>
@@ -449,6 +449,14 @@
             }, { rootMargin: '-30% 0px -60% 0px' });
             dets.forEach(function (d) { io.observe(d); });
         })();
+        /* « Retour aux offres » : la page défile jusqu'à la carte de l'offre quittée, puis le focus
+           passe sur le lien de cette carte, pour que le clavier reparte de là. */
+        document.querySelectorAll('.retour-lien').forEach(function (r) {
+            r.addEventListener('click', function () {
+                var carte = document.querySelector(r.getAttribute('href')), lien = carte && carte.querySelector('.nom a');
+                if (lien) { setTimeout(function () { lien.focus({ preventScroll: true }); }, 0); }
+            });
+        });
     </script>
     <script src="annees.js?v=2026-12-02p"></script>
     <script src="rdv.js?v=2026-12-02p"></script>
