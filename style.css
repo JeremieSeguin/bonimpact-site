@@ -16,7 +16,8 @@
  *  7. Pas de filet pour séparer : un aplat teinté ou un espace (seul trait : le fil des frises).
  *  8. La couleur n'est jamais seule : un mot, un numéro ou une forme l'accompagne.
  *  9. Ce qui est côte à côte est aligné : cartes voisines en sous-grille (titres,
- *     textes et liens à la même hauteur), jamais de cartes décalées en hauteur.
+ *     textes et liens à la même hauteur), jamais de cartes décalées en hauteur ;
+ *     texte et visuel d'un en-tête alignés par le haut.
  * 10. Une feuille seulement quand elle sépare : un bloc seul se pose sur le fond de
  *     sa section ; une citation a la largeur de son texte ; pas de souligné décoratif.
  *
