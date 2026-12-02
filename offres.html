@@ -423,7 +423,8 @@
     <script>
         /* Sous-menu : marque l'offre en cours de lecture, en texte (aria-current et mention masquée),
            et fait défiler son lien dans la vue sur téléphone. Rien n'est marqué au chargement :
-           seulement quand une offre entre réellement dans la zone de lecture. */
+           seulement quand une offre entre réellement dans la zone de lecture. Quand la vue d'ensemble
+           (les cartes) y revient, plus aucun lien n'est marqué. */
         (function () {
             'use strict';
             var liens = document.querySelectorAll('.sousmenu a'), dets = document.querySelectorAll('.det');
@@ -445,9 +446,13 @@
             }
             if (!('IntersectionObserver' in window)) { return; }
             var io = new IntersectionObserver(function (es) {
-                es.forEach(function (e) { if (e.isIntersecting) { marquer(e.target.id, true); } });
+                es.forEach(function (e) {
+                    if (e.isIntersecting) { marquer(e.target.id === 'vue-ensemble' ? '' : e.target.id, true); }
+                });
             }, { rootMargin: '-30% 0px -60% 0px' });
             dets.forEach(function (d) { io.observe(d); });
+            var vue = document.getElementById('vue-ensemble');
+            if (vue) { io.observe(vue); }
         })();
         /* « Retour aux offres » : la page défile jusqu'à la carte de l'offre quittée, puis le focus
            passe sur le lien de cette carte, pour que le clavier reparte de là. */
