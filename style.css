@@ -269,8 +269,9 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .foot-grid h2 { margin-bottom: var(--s2); }
 .foot-grid li { margin-bottom: var(--s1); }
 .foot-grid a { display: inline-block; padding: .15rem 0; overflow-wrap: anywhere; }
-/* signature : Albert Sans, vert sur bleu foncé admis en grand texte seulement (3,94:1) */
-.sig { font-family: var(--f-texte); margin-top: var(--s4); font-size: 1.625rem; line-height: 1.3; color: var(--vert); }
+/* signature : Albert Sans, vert sur bleu foncé admis en grand texte seulement (3,94:1) :
+   le rôle titre de carte, jamais sous 24 px (--t2 descend à 23 px sous 820 px) */
+.sig { font-family: var(--f-texte); margin-top: var(--s4); font-size: max(var(--t2), 1.5rem); line-height: 1.3; color: var(--vert); }
 
 /* 8. ACCUEIL =============================================================== */
 
@@ -433,18 +434,19 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .demande q { font-weight: 600; color: var(--bleu-fonce); quotes: "«\00a0" "\00a0»"; }
 .demande span { font-size: var(--t-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; padding: .2rem .75rem; border-radius: var(--r-pastille); background: var(--blanc); color: var(--bleu-fonce); white-space: nowrap; }
 
-.facons { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s3); margin-top: var(--s4); align-items: start; }
+.facons { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s3); margin-top: var(--s4); align-items: stretch; }
 .facon { display: flex; flex-direction: column; background: var(--t-bleu); border-radius: var(--r-l); padding: var(--s3); }
-.facon:nth-child(even) { background: var(--t-vert); border-radius: var(--r-l-i); margin-top: var(--s3); }
-.facon:nth-child(3) { background: var(--t-mauve); border-radius: var(--r-l); margin-top: 0; }
+.facon:nth-child(even) { background: var(--t-vert); border-radius: var(--r-l-i); }
+.facon:nth-child(3) { background: var(--t-mauve); border-radius: var(--r-l); }
 .facon::before { content: ""; width: 2rem; height: 2rem; margin-bottom: var(--s2); background: var(--c); box-shadow: inset 0 0 0 2px var(--bleu-fonce); border-radius: 3px; }
 .facon.sh-rond::before { border-radius: 50%; }
 .facon.sh-feuille::before { border-radius: 0 100% 0 100%; }
 .facon.sh-losange::before { transform: rotate(45deg) scale(.8); }
 .facon.sh-anneau::before { background: transparent; border-radius: 50%; box-shadow: inset 0 0 0 5px var(--c); }
 .facon h3 { font-size: var(--t1); line-height: 1.3; margin-bottom: var(--s1); }
-.facon p { flex: 1; margin: 0; }
-.tech { align-self: flex-start; margin-top: var(--s2); font-size: var(--t-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--bleu-fonce); background: var(--blanc); border-radius: var(--r-pastille); padding: .2rem .75rem; }
+/* l'étiquette du pied descend au bas de la carte : les étiquettes voisines s'alignent */
+.facon p { margin: 0 0 var(--s2); } .facon p:last-child { margin-bottom: 0; }
+.tech { align-self: flex-start; margin-top: auto; font-size: var(--t-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--bleu-fonce); background: var(--blanc); border-radius: var(--r-pastille); padding: .2rem .75rem; }
 
 .carte-aide { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); margin: var(--s3) 0; font-size: var(--t-sm); }
 .carte-aide span { display: inline-flex; align-items: center; gap: var(--s1); }
@@ -466,9 +468,9 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .famille:nth-child(even) { border-radius: var(--r-m-i); }
 .famille:hover { border-radius: var(--r-m-i); background: var(--t-vert); }
 .famille:nth-child(even):hover { border-radius: var(--r-m); }
-.famille[aria-pressed="true"] { background: var(--bleu-fonce); color: var(--blanc); }
-.famille[aria-pressed="true"] h3, .famille[aria-pressed="true"] .numero { color: var(--blanc); }
-.famille[aria-pressed="true"] .point { border-color: var(--blanc); }
+.famille[aria-expanded="true"] { background: var(--bleu-fonce); color: var(--blanc); }
+.famille[aria-expanded="true"] h3, .famille[aria-expanded="true"] .numero { color: var(--blanc); }
+.famille[aria-expanded="true"] .point { border-color: var(--blanc); }
 .famille h3 { font-size: var(--t1); line-height: 1.25; }
 .famille .numero { font-size: var(--t-xs); font-weight: 500; letter-spacing: .08em; color: var(--mauve-profond); }
 .famille .points { display: flex; flex-wrap: wrap; gap: .3rem; }
@@ -510,7 +512,6 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 @media (max-width: 1080px) {
     .chaine { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .facons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .facon:nth-child(even) { margin-top: 0; }
     .recit-grille { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
     .va { grid-template-columns: 1fr 1fr; }
 }

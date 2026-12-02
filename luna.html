@@ -222,7 +222,7 @@
             var echap = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
             var de = function (nom) { return DONNEES.usages.filter(function (u) { return u.etape === nom; }); };
             var point = function (u) {
-                return '<i class="point ' + SH[u.mieux] + (u.etat === "À l'étude" ? ' etude' : '') + '" style="--c: var(' + FACONS[u.mieux][0] + ')" title="' + echap(u.usage) + '"></i>';
+                return '<i class="point ' + SH[u.mieux] + (u.etat === "À l'étude" ? ' etude' : '') + '" style="--c: var(' + FACONS[u.mieux][0] + ')"></i>';
             };
 
             document.getElementById('aide').innerHTML = Object.keys(FACONS).map(function (k) {
@@ -233,56 +233,76 @@
                 return FAMILLES.filter(function (f) { return f[0] === nom; })[0][1];
             }
 
+            // Les boutons sont construits une seule fois : basculer une étape ne change que leur
+            // aria-expanded, et le focus reste sur le bouton choisi. Le détail est un seul élément,
+            // déplacé sous sa rangée (sur téléphone, juste sous l'étape) et masqué quand rien n'est choisi.
+            ['haut', 'chaine', 'socle'].forEach(function (zone) {
+                var n = 0;
+                document.getElementById(zone).innerHTML = FAMILLES.filter(function (f) { return f[1] === zone; }).map(function (f) {
+                    var numero = zone === 'chaine' ? '<span class="numero">ÉTAPE ' + (++n) + '</span>' : '';
+                    return '<button type="button" class="famille" data-famille="' + echap(f[0]) + '" aria-expanded="false" aria-controls="detail">' +
+                        numero + '<h3>' + echap(f[0]) + '</h3><div class="points">' + de(f[0]).map(point).join('') + '</div></button>';
+                }).join('');
+            });
+            var boutons = Array.prototype.slice.call(document.querySelectorAll('#carte .famille'));
+            var detail = document.createElement('div');
+            detail.className = 'detail';
+            detail.id = 'detail';
+            detail.hidden = true;
+            var etroit = window.matchMedia('(max-width: 640px)');
+            var calme = window.matchMedia('(prefers-reduced-motion: reduce)');
+
             function dessiner() {
-                ['haut', 'chaine', 'socle'].forEach(function (zone) {
-                    var n = 0;
-                    document.getElementById(zone).innerHTML = FAMILLES.filter(function (f) { return f[1] === zone; }).map(function (f) {
-                        var u = de(f[0]);
-                        var numero = zone === 'chaine' ? '<span class="numero">ÉTAPE ' + (++n) + '</span>' : '';
-                        return '<button type="button" class="famille" data-famille="' + echap(f[0]) + '" aria-expanded="' + (choisie === f[0]) + '" aria-pressed="' + (choisie === f[0]) + '">' +
-                            numero + '<h3>' + echap(f[0]) + '</h3><div class="points">' + u.map(point).join('') + '</div></button>';
-                    }).join('');
+                var bouton = null;
+                boutons.forEach(function (b) {
+                    var ouvert = b.getAttribute('data-famille') === choisie;
+                    b.setAttribute('aria-expanded', String(ouvert));
+                    if (ouvert) bouton = b;
                 });
-                var ancien = document.getElementById('detail');
-                if (ancien) ancien.remove();
-                if (!choisie) return;
-                var detail = document.createElement('div');
-                detail.className = 'detail';
-                detail.id = 'detail';
-                detail.setAttribute('aria-live', 'polite');
+                if (!bouton) { detail.hidden = true; return; }
                 detail.innerHTML = '<h3>' + echap(choisie) + '</h3><ul>' + de(choisie).map(function (x) {
                     return '<li>' + point(x) + '<span>' + echap(x.usage) + '</span>' +
                         '<span class="puce facon-puce">' + FACONS[x.mieux][1] + '</span>' +
                         '<span class="puce ' + ETATS[x.etat] + '">' + x.etat + '</span></li>';
                 }).join('') + '</ul>';
                 // Sous sa rangée ; sur téléphone, juste sous l'étape touchée.
-                var zone = document.getElementById(zoneDe(choisie));
-                if (window.matchMedia('(max-width: 640px)').matches) {
-                    var carte = Array.prototype.filter.call(zone.querySelectorAll('.famille'), function (b) { return b.getAttribute('data-famille') === choisie; })[0];
-                    carte.insertAdjacentElement('afterend', detail);
-                } else {
-                    zone.insertAdjacentElement('afterend', detail);
-                }
+                (etroit.matches ? bouton : document.getElementById(zoneDe(choisie))).insertAdjacentElement('afterend', detail);
+                // apparition suspendue le temps de mesurer la place du détail (voir montrer)
+                detail.style.animation = 'none';
+                detail.hidden = false;
             }
+            // relance l'apparition du détail à chaque choix
+            function rejouer() { void detail.offsetWidth; detail.style.animation = ''; }
+            function redessiner() { dessiner(); rejouer(); }
+
+            // Garde à l'écran le bouton touché et son détail : quand une étape ouverte plus haut se
+            // referme, la page raccourcit et le détail partirait par le haut.
+            function montrer(b) {
+                var marge = 16, rb = b.getBoundingClientRect(), haut = rb.top;
+                var bas = detail.hidden ? rb.bottom : Math.max(rb.bottom, detail.getBoundingClientRect().bottom);
+                var dy = 0;
+                if (haut < marge || bas - haut > window.innerHeight - 2 * marge) dy = haut - marge;
+                else if (bas > window.innerHeight - marge) dy = bas - window.innerHeight + marge;
+                if (dy) window.scrollBy({ top: dy, behavior: calme.matches ? 'instant' : 'smooth' });
+            }
+
             document.getElementById('carte').addEventListener('click', function (e) {
                 var b = e.target.closest('.famille');
                 if (!b) return;
                 var nom = b.getAttribute('data-famille');
                 choisie = choisie === nom ? null : nom;
                 dessiner();
-                var d = document.getElementById('detail');
-                if (d && d.getBoundingClientRect().bottom > window.innerHeight)
-                    d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                montrer(b);
+                rejouer();
             });
-            var etroit = window.matchMedia('(max-width: 640px)');
-            (etroit.addEventListener ? etroit.addEventListener('change', dessiner) : etroit.addListener(dessiner));
+            (etroit.addEventListener ? etroit.addEventListener('change', redessiner) : etroit.addListener(redessiner));
             // Seulement au passage du seuil : le défilement sur téléphone redimensionne sans cesse la fenêtre.
             function lister(id, lignes) {
                 document.getElementById(id).innerHTML = lignes.map(function (g) { return '<li>' + echap(g) + '</li>'; }).join('');
             }
             lister('garde', DONNEES.garde);
             lister('garde-relecture', DONNEES.garde_relecture);
-            dessiner();
+            redessiner();
 
             var observer = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry, i) {
