@@ -28,6 +28,7 @@
  *     textes et liens à la même hauteur), jamais de cartes décalées en hauteur (ni chiffres de
  *     l'accueil, ni façons de Luna : même hauteur, étiquettes du pied alignées en bas) ;
  *     les trois cases du parcours (accueil) en sous-grille : date, titre, gras et paragraphe alignés ;
+ *     sous 1080 px : Bon Impact en bandeau, deux cases dessous (une colonne à 820 px et moins) ;
  *     texte et visuel d'un en-tête alignés par le haut ; liens du sous-menu sous leur carte ;
  *     « Retour aux offres » ramène à la carte de l'offre quittée (#carte-N), focus sur son lien.
  * 10. Une feuille seulement quand elle sépare : un bloc seul se pose sur le fond de
@@ -293,6 +294,8 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 
 .pied { background: var(--bg-pied); color: var(--blanc); padding-block: var(--s5) var(--s3); }
 .pied a { color: var(--blanc); }
+/* « Mentions légales » ne se coupe pas entre ses deux mots */
+.pied .copy a { white-space: nowrap; }
 .foot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
 .foot-grid h2 { margin-bottom: var(--s2); }
 .foot-grid li { margin-bottom: var(--s1); }
@@ -552,6 +555,12 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
     .facons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .recit-grille { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
     .va { grid-template-columns: 1fr 1fr; }
+}
+/* entre 821 et 1080 px : Bon Impact en bandeau, Breizhicoop et ALTEN côte à côte dessous */
+@media (max-width: 1080px) and (min-width: 821px) {
+    .par-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .par-0 { grid-column: 1 / -1; }
+    .par-0 p:not(.dates) { max-width: 60ch; }
 }
 @media (max-width: 820px) {
     :root { --r-l: 4px 48px 4px 48px; --r-l-i: 48px 4px 48px 4px; --t3: 1.75rem; --t2: 1.4375rem; }
