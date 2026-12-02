@@ -169,15 +169,15 @@ window.LUNA = {
    "etat": "En service"
   },
   {
-   "usage": "Voir ce qu'il y a à faire aujourd'hui",
+   "usage": "Voir ses tâches en cours",
    "etape": "Piloter l'activité",
-   "mieux": "Écran",
+   "mieux": "Code",
    "etat": "En service"
   },
   {
    "usage": "Voir ce qu'il y a à valider",
    "etape": "Piloter l'activité",
-   "mieux": "Écran",
+   "mieux": "Code",
    "etat": "En service"
   },
   {
