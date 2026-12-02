@@ -20,7 +20,8 @@
  *  8. La couleur n'est jamais seule : un mot, un numéro ou une forme l'accompagne. L'étape ouverte de
  *     la carte de Luna porte son état par aria-expanded="true" (le style suit cet attribut, pas d'aria-pressed),
  *     et le montre aussi en forme et en mot : chevron vers le bas et « N usages » au repos, chevron
- *     vers le haut et « Masquer » ouverte ; nom accessible court (« Qualifier, 6 usages »).
+ *     vers le haut et « Masquer » ouverte ; le nom accessible vient de ce texte visible
+ *     (« ÉTAPE 3 Qualifier 6 usages », ouverte « ÉTAPE 3 Qualifier Masquer »).
  *     Dans le détail d'une étape, la façon est du texte (gras), l'état est une pastille.
  *  9. Ce qui est côte à côte est aligné : cartes voisines en sous-grille (titres,
  *     textes et liens à la même hauteur), jamais de cartes décalées en hauteur (ni chiffres de
