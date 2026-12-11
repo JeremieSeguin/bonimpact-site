@@ -3,7 +3,8 @@
     - [data-rdv] : bouton qui ouvre le calendrier par-dessus la page.
     - Le script de Cal.com n'est chargé qu'au premier clic.
     - Le href du bouton pointe vers la page de réservation : c'est le repli
-      si le JavaScript ne tourne pas.
+      si le JavaScript ne tourne pas. Il porte les paramètres utm_* qui disent
+      d'où vient le clic ; la fenêtre intégrée reçoit les mêmes.
 */
 (function () {
     'use strict';
@@ -67,11 +68,25 @@
         });
     }
 
+    // Origine du clic : les paramètres utm_* du href du bouton (page et
+    // emplacement, ex. utm_content=offres-offre-2) sont repris dans la
+    // configuration de la fenêtre, que Cal.com enregistre avec la réservation
+    // (https://cal.com/help/embedding/utm-tracking-embed). Rien d'autre n'est
+    // transmis : ni l'adresse de la page, ni ses propres paramètres.
+    function config(el) {
+        var c = { layout: 'month_view' };
+        var params = new URL(el.href, document.baseURI).searchParams;
+        params.forEach(function (valeur, cle) {
+            if (cle.indexOf('utm_') === 0) { c[cle] = valeur; }
+        });
+        return c;
+    }
+
     document.querySelectorAll('[data-rdv]').forEach(function (el) {
         el.addEventListener('click', function (e) {
             e.preventDefault();
             charger();
-            window.Cal.ns.rdv('modal', { calLink: CAL_LINK, config: { layout: 'month_view' } });
+            window.Cal.ns.rdv('modal', { calLink: CAL_LINK, config: config(el) });
         });
     });
 })();
