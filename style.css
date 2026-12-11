@@ -314,6 +314,7 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .definition { max-width: 36rem; padding: var(--s2) var(--s3); border-radius: var(--r-m); background: var(--t-vert); margin: var(--s3) 0 0; }
 .hero-vis { position: relative; display: grid; place-items: end center; min-height: 460px; }
 .portrait { position: relative; z-index: 2; width: min(290px, 72%); height: auto; }
+.hero-vis picture { display: contents; } /* l'image reste l'élément de grille : sa largeur en % garde la même référence */
 .hero .b1 { inset: 2% 0 0 16%; background: var(--vert); border-radius: 62% 38% 46% 54% / 55% 42% 58% 45%; }
 .hero .b2 { width: 110px; height: 110px; left: -6%; top: -2%; background: var(--bleu-clair); border-radius: 58% 42% 50% 50% / 45% 55% 45% 55%; }
 .hero .b3 { width: 60px; height: 60px; right: 0; top: 0; background: var(--mauve); border-radius: 50% 50% 40% 60%; }
