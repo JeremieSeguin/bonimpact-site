@@ -50,8 +50,8 @@
             <p class="chapeau">Ce que l'assistante IA de Bon Impact fait pour moi, étape par étape de la vente, et ce qui est
                 encore en chantier.</p>
             <ol class="etapes" role="list" aria-label="Les étapes de la vente">
-                <li>Connaître son marché</li><li>Prospecter</li><li>Qualifier</li>
-                <li>Proposer</li><li>Négocier</li><li>Conclure</li><li>Suivre et fidéliser</li>
+                <li><a href="#etape-connaitre-son-marche">Connaître son marché</a></li><li><a href="#etape-prospecter">Prospecter</a></li><li><a href="#etape-qualifier">Qualifier</a></li>
+                <li><a href="#etape-proposer">Proposer</a></li><li><a href="#etape-negocier">Négocier</a></li><li><a href="#etape-conclure">Conclure</a></li><li><a href="#etape-suivre-et-fideliser">Suivre et fidéliser</a></li>
             </ol>
         </div>
     </section>
@@ -218,7 +218,16 @@
                 ['Qualifier', 'chaine'], ['Proposer', 'chaine'], ['Négocier', 'chaine'], ['Conclure', 'chaine'],
                 ['Suivre et fidéliser', 'chaine'], ["Piloter l'activité", 'socle'], ['Faire vivre Luna', 'socle']
             ];
-            var choisie = 'Prospecter';
+            // Ancre d'une étape : « #etape- » suivi du nom sans accents (« Connaître son marché » donne
+            // #etape-connaitre-son-marche). Les liens de la frise du haut y mènent.
+            var ancre = function (nom) {
+                return 'etape-' + nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+            };
+            var nomDeLAncre = function (hash) {
+                var f = FAMILLES.filter(function (f) { return '#' + ancre(f[0]) === hash; })[0];
+                return f ? f[0] : null;
+            };
+            var choisie = nomDeLAncre(location.hash) || 'Prospecter';
             var echap = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
             var de = function (nom) { return DONNEES.usages.filter(function (u) { return u.etape === nom; }); };
             var point = function (u) {
@@ -244,12 +253,13 @@
                     // Le nom accessible vient du contenu visible (« ÉTAPE 3 Qualifier 6 usages », ouverte
                     // « ÉTAPE 3 Qualifier Masquer ») ; l'état ouvert est dit par aria-expanded, et se voit par
                     // le chevron et le mot de la bascule, pas par la seule couleur (règle 8).
-                    return '<button type="button" class="famille" data-famille="' + echap(f[0]) + '" aria-expanded="false" aria-controls="detail">' +
+                    return '<button type="button" class="famille" id="' + ancre(f[0]) + '" data-famille="' + echap(f[0]) + '" aria-expanded="false" aria-controls="detail">' +
                         numero + '<span class="nom">' + echap(f[0]) + '</span><span class="points" aria-hidden="true">' + de(f[0]).map(point).join('') + '</span>' +
                         '<span class="bascule"><span class="chevron" aria-hidden="true"></span><span class="compte">' + usages + '</span><span class="masquer">Masquer</span></span></button>';
                 }).join('');
             });
             var boutons = Array.prototype.slice.call(document.querySelectorAll('#carte .famille'));
+            var frise = Array.prototype.slice.call(document.querySelectorAll('.etapes a'));
             var detail = document.createElement('div');
             detail.className = 'detail';
             detail.id = 'detail';
@@ -263,6 +273,12 @@
                     var ouvert = b.getAttribute('data-famille') === choisie;
                     b.setAttribute('aria-expanded', String(ouvert));
                     if (ouvert) bouton = b;
+                });
+                // Dans la frise du haut, l'étape ouverte sur la carte est dite par aria-current="location"
+                // (même attribut que le sous-menu des offres ; le style suit l'attribut).
+                frise.forEach(function (a) {
+                    if (nomDeLAncre(a.hash) === choisie) a.setAttribute('aria-current', 'location');
+                    else a.removeAttribute('aria-current');
                 });
                 if (!bouton) { detail.hidden = true; return; }
                 detail.innerHTML = '<h3>' + echap(choisie) + '</h3><ul>' + de(choisie).map(function (x) {
@@ -299,6 +315,44 @@
                 dessiner();
                 montrer(b);
                 rejouer();
+            });
+            // Frise du haut : un lien ouvre son étape sur la carte par le même chemin qu'un clic sur
+            // l'étape (dessiner, montrer, rejouer), puis le focus passe sur le bouton de l'étape pour
+            // que le clavier reparte de là. L'adresse prend l'ancre de l'étape : le retour arrière
+            // remonte à la frise, le focus sur le lien de l'étape quittée.
+            var ouverteParLAncre = nomDeLAncre(location.hash);
+            function ouvrirDepuisLaFrise(nom) {
+                choisie = nom;
+                dessiner();
+                var b = document.getElementById(ancre(nom));
+                b.focus({ preventScroll: true });
+                montrer(b);
+                rejouer();
+            }
+            document.querySelector('.etapes').addEventListener('click', function (e) {
+                var a = e.target.closest('a');
+                if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                var nom = nomDeLAncre(a.hash);
+                if (!nom) return;
+                e.preventDefault();
+                if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+                ouverteParLAncre = nom;
+                ouvrirDepuisLaFrise(nom);
+            });
+            window.addEventListener('popstate', function () {
+                var nom = nomDeLAncre(location.hash);
+                // la position de la page est rendue par le navigateur : seul le focus est posé ici
+                if (nom) {
+                    choisie = nom;
+                    redessiner();
+                    document.getElementById(ancre(nom)).focus({ preventScroll: true });
+                } else if (ouverteParLAncre) {
+                    // l'étape quittée : celle qui est ouverte (elle a pu changer sur la carte), sinon celle de l'ancre
+                    var quittee = function (n) { return frise.filter(function (a) { return nomDeLAncre(a.hash) === n; })[0]; };
+                    var lien = quittee(choisie) || quittee(ouverteParLAncre);
+                    if (lien) lien.focus({ preventScroll: true });
+                }
+                ouverteParLAncre = nom;
             });
             (etroit.addEventListener ? etroit.addEventListener('change', redessiner) : etroit.addListener(redessiner));
             // Seulement au passage du seuil : le défilement sur téléphone redimensionne sans cesse la fenêtre.
