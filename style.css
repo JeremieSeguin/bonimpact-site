@@ -424,7 +424,7 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .va .long { display: block; font-family: var(--f-texte); font-size: var(--t-sm); font-weight: 600; margin-top: var(--s0); }
 .va .pb { padding: var(--s3) var(--s3) var(--s2); margin: 0; max-width: none; line-height: 1.45; }
 .va dl { padding: 0 var(--s3) var(--s2); }
-.va dt { font-size: var(--t-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--sous-titre); }
+.va dt { font-size: var(--t-sm); font-weight: 600; color: var(--sous-titre); }
 .va dd { margin: 0 0 var(--s1); font-size: var(--t-sm); line-height: 1.5; }
 
 /* détail d'une offre (le décalage d'ancre est porté par html:has(.sousmenu), une seule fois) */
@@ -559,6 +559,40 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 .legal-body h3 { margin-top: var(--s3); }
 .legal-body a { overflow-wrap: anywhere; }
 
+/* 12 bis. MESURE (mesure.html) =========================================== */
+
+/* grands chiffres : trois feuilles en sous-grille (« au moins », chiffre, libellé alignés) */
+.kpi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); margin: var(--s3) 0 var(--s4); }
+.kpi li { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: var(--s1); padding: var(--s3); border-radius: var(--r-m); background: var(--t-bleu); }
+.kpi li:nth-child(2) { border-radius: var(--r-m-i); background: var(--t-vert); }
+.kpi li:nth-child(3) { background: var(--t-mauve); }
+.kpi-pre { font-weight: 600; min-height: 1lh; }
+.kpi .chiffre { white-space: nowrap; }
+.kpi-txt { align-self: start; }
+.ast { font-weight: 600; color: var(--lien); text-decoration: none; padding-inline: .1em; }
+.ast:hover { text-decoration: underline; }
+sub, sup { font-size: .7em; line-height: 0; }
+sub { vertical-align: -.2em; }
+sup { vertical-align: .55em; }
+.mesure-texte { max-width: 42rem; }
+.mesure-texte h2 { margin-bottom: var(--s2); }
+.mesure-h2 { margin-top: var(--s5); }
+.mesure-methode h3 { margin: var(--s4) 0 var(--s1); }
+.mesure-methode h2 + h3 { margin-top: var(--s3); }
+
+/* tableau des mois clos : aplats alternés, pas de filet */
+.tableau { margin-top: var(--s3); overflow-x: auto; max-width: 52rem; }
+.tableau table { width: 100%; border-collapse: collapse; font-size: var(--t0); }
+.tableau th, .tableau td { text-align: left; vertical-align: top; padding: var(--s2); }
+.tableau thead th { background: var(--bleu-fonce); color: var(--blanc); font-weight: 600; }
+.tableau thead th:first-child { border-radius: 6px 0 0 0; }
+.tableau thead th:last-child { border-radius: 0 28px 0 0; }
+.tableau tbody th { font-weight: 600; }
+.tableau tbody tr:nth-child(odd) { background: var(--blanc); }
+.tableau tbody tr:nth-child(even) { background: var(--t-bleu); }
+.mesure-date { margin-top: var(--s3); }
+.definition-am { padding: var(--s2) var(--s3); border-radius: var(--r-m); background: var(--t-vert); }
+
 /* 13. TÉLÉPHONE ============================================================ */
 
 @media (max-width: 1080px) {
@@ -576,6 +610,9 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 @media (max-width: 820px) {
     :root { --r-l: 4px 48px 4px 48px; --r-l-i: 48px 4px 48px 4px; --t3: 1.75rem; --t2: 1.4375rem; }
     .sec { padding-block: var(--s4); }
+    .kpi { grid-template-columns: minmax(0, 1fr); }
+    .kpi li { grid-template-rows: auto; grid-row: auto; }
+    .kpi-pre:empty { display: none; }
     .hero-in, .final-in, .det-in, .garantie-bas, .par-liste, .engs, .offres-liste, .cas-chiffres { grid-template-columns: 1fr; }
     .stats { grid-template-columns: 1fr 1fr; }
     .foot-grid { grid-template-columns: 1fr; }
@@ -602,6 +639,15 @@ html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
     .detail li { grid-template-columns: auto minmax(0, 1fr); }
     .detail li .puce { grid-column: 2; justify-self: start; }
     .demande { grid-template-columns: minmax(0, 1fr); }
+    /* mois clos : une feuille par mois, chaque valeur sous son en-tête (rôles du tableau gardés dans le HTML) */
+    .tableau table, .tableau tbody, .tableau tr, .tableau th, .tableau td { display: block; }
+    .tableau thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .tableau tbody { display: grid; gap: var(--s2); }
+    .tableau tbody tr:nth-child(n) { padding: var(--s2) var(--s3); border-radius: var(--r-m); background: var(--t-bleu); }
+    .tableau tbody tr:nth-child(even) { border-radius: var(--r-m-i); }
+    .tableau tbody th, .tableau td { padding: var(--s0) 0; }
+    .tableau tbody th { font-family: var(--f-titre); font-weight: 400; font-size: var(--t1); color: var(--titre); }
+    .tableau td::before { content: attr(data-label); display: block; font-size: var(--t-sm); font-weight: 600; color: var(--sous-titre); }
     .demande span { justify-self: start; }
     /* frise du haut de Luna : sans traits, les étapes passent à la ligne */
     .etapes { gap: var(--s1) var(--s3); }
