@@ -16,8 +16,9 @@
             cadre.src = bloc.getAttribute('data-questionnaire');
             cadre.title = 'Questionnaire de retour sur la séance';
             cadre.setAttribute('loading', 'eager');
+            var rappel = bloc.querySelector('.rappel-cookies');
+            (rappel || bouton.parentNode).after(cadre);
             bouton.remove();
-            bloc.appendChild(cadre);
             cadre.focus();
         });
     });
