@@ -15,6 +15,8 @@
     <style>
         .questionnaire { max-width: 44rem; }
         .questionnaire > p + * { margin-top: var(--s3); }
+        .info-reponses { margin-top: var(--s3); padding-left: var(--s2); border-left: 3px solid var(--trait); }
+        .info-reponses p + p { margin-top: var(--s1); }
         .info-cookies { padding: var(--s3); border-radius: var(--r-s); background: var(--t-bleu); }
         .info-cookies p + p { margin-top: var(--s2); }
         .questionnaire .actions { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; margin-top: var(--s3); }
@@ -60,6 +62,12 @@
     <section class="sec">
         <div class="wrap questionnaire" data-questionnaire="https://bonimpact.notion.site/ebd/4378c719a650815c8a67f6b7decf8459">
             <p>Ce qui m'est le plus utile, c'est ce qui n'a pas marché pour vous : un passage trop long, une notion floue, un exercice sans intérêt pour votre métier.</p>
+            <div class="info-reponses petit">
+                <p>Répondre est facultatif. Vos réponses servent à améliorer cette formation et, si vous l'acceptez à la dernière question, à vous recontacter pour un témoignage.</p>
+                <p>Responsable : Jérémie Seguin (Bon Impact), au titre de son intérêt légitime. Vos réponses ne sont pas anonymes pour moi : n'écrivez rien de confidentiel, ni sur vos clients.</p>
+                <p>Elles sont conservées jusqu'au 31 décembre 2027 dans Notion, service qui les stocke aux États-Unis (clauses types de la Commission européenne).</p>
+                <p>Pour les consulter, les corriger, les faire effacer ou vous y opposer : <a href="mailto:jeremie.seguin@bonimpact.bzh">jeremie.seguin@bonimpact.bzh</a> ; vous pouvez aussi saisir la CNIL.</p>
+            </div>
             <div class="actions">
                 <button type="button" class="btn btn-principal" data-afficher>Afficher le questionnaire</button>
                 <a class="lien" href="https://bonimpact.notion.site/4378c719a650815c8a67f6b7decf8459" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet<span class="sr"> (nouvelle fenêtre)</span></a>
