@@ -613,7 +613,7 @@ sup { vertical-align: .55em; }
 .cumul-note { margin-top: calc(-1 * var(--s2)); }
 
 /* graphiques : barres verticales, axe à 0, valeur sur chaque barre ; mois partiels hachurés et nommés */
-.graphiques { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s1) var(--s4); margin-top: var(--s5); }
+.graphiques { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s1) var(--s4); margin-top: var(--s3); }
 /* titres, graphiques et notes alignés d'une colonne à l'autre (règle 9) */
 .graphique { margin: 0 0 var(--s4); display: grid; grid-template-rows: subgrid; grid-row: span 3; align-content: start; }
 .graphique > * { align-self: start; }
@@ -626,14 +626,21 @@ sup { vertical-align: .55em; }
 .graphique-svg .g-grad { font-size: 14px; }
 .graphique-svg .g-grille { stroke: var(--trait); stroke-width: 1; }
 .graphique-svg .g-axe { stroke: var(--encre); stroke-width: 1.5; }
-.graphique-svg .g-barre { fill: var(--bleu-fonce); stroke: var(--bleu-fonce); stroke-width: 2; }
+/* barres en mauve profond : 5,24:1 contre le fond bleu teinté (le mauve de la charte n'y fait que 3,01:1) */
+.graphique-svg .g-barre { fill: var(--mauve-profond); stroke: var(--mauve-profond); stroke-width: 2; }
 .graphique-svg .g-fond { fill: var(--blanc); }
-.graphique-svg .g-trait { fill: var(--bleu-fonce); }
+.graphique-svg .g-trait { fill: var(--mauve-profond); }
 .graphique .petit { margin-top: 0; }
 .tableau--graphiques { margin-top: var(--s3); }
 .tableau caption { text-align: left; caption-side: top; padding-bottom: var(--s1); font-weight: 600; }
 .mesure-eau { margin-top: var(--s3); }
-.mesure-date { margin-top: var(--s3); }
+.mesure-date { margin-top: 0; }
+/* section « Graphiques » : seul fond bleu de la page ; tableau des valeurs en aplats blanc et papier */
+.mesure-graphiques .tableau tbody tr:nth-child(odd) { background: var(--blanc); }
+.mesure-graphiques .tableau tbody tr:nth-child(even) { background: var(--papier); }
+.mesure-graphiques .graphique-svg .g-grille { stroke: var(--bleu-clair); }
+/* méthode et « En parler » : texte long sur le papier ; « En parler » suit la méthode sans double espace */
+.mesure-parler { padding-top: 0; }
 .definition-am { padding: var(--s2) var(--s3); border-radius: var(--r-m); background: var(--t-vert); }
 
 /* 13. TÉLÉPHONE ============================================================ */
@@ -695,6 +702,7 @@ sup { vertical-align: .55em; }
     .tableau tbody { display: grid; gap: var(--s2); }
     .tableau tbody tr:nth-child(n) { padding: var(--s2) var(--s3); border-radius: var(--r-m); background: var(--t-bleu); }
     .tableau tbody tr:nth-child(even) { border-radius: var(--r-m-i); }
+    .mesure-graphiques .tableau tbody tr:nth-child(n) { background: var(--blanc); }
     .tableau tbody th, .tableau td { padding: var(--s0) 0; }
     .tableau tbody th { font-family: var(--f-titre); font-weight: 400; font-size: var(--t1); color: var(--titre); }
     .tableau td::before { content: attr(data-label); display: block; font-size: var(--t-sm); font-weight: 600; color: var(--sous-titre); }

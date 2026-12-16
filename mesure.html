@@ -24,7 +24,7 @@
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="style.css?v=2026-12-16e">
+    <link rel="stylesheet" href="style.css?v=2026-12-16f">
 
 </head>
 
@@ -104,7 +104,15 @@
                     <tbody role="rowgroup" data-mesure-bloc="mois-clos"><tr role="row"><th scope="row" role="rowheader">Novembre 2026</th><td role="cell" data-label="CO₂e">au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a> 20,5 kg (au moins 144 km en voiture)</td><td role="cell" data-label="Eau">au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a> 164 L</td><td role="cell" data-label="Part d’abonnement">36,30 €</td></tr><tr role="row"><th scope="row" role="rowheader">Octobre 2026 (à partir du 17)</th><td role="cell" data-label="CO₂e">au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a> 2,7 kg (au moins 19 km en voiture)</td><td role="cell" data-label="Eau">au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a> 22 L</td><td role="cell" data-label="Part d’abonnement">8,71 €</td></tr></tbody>
                 </table>
             </div>
+        </div>
+    </section>
 
+    <div class="vague" aria-hidden="true" style="background:var(--papier);color:var(--t-bleu)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 30C240 0 480 70 760 40S1220 10 1440 50V80H0Z" fill="currentColor"/></svg></div>
+
+    <!-- GRAPHIQUES : seule section sur fond bleu -->
+    <section class="mesure-graphiques sec fond-bleu" id="graphiques" aria-labelledby="graphiques-t">
+        <div class="wrap">
+            <h2 id="graphiques-t">Graphiques</h2>
             <div class="graphiques">
                 <figure class="graphique">
                     <figcaption class="ts-rubrique">CO<sub>2</sub>e par mois, en kg (au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a>)</figcaption>
@@ -136,21 +144,22 @@
                     <tbody role="rowgroup" data-mesure-bloc="par-mois"><tr role="row"><th scope="row" role="rowheader">Octobre 2026 (15 jours)</th><td role="cell" data-label="Jours suivis">15</td><td role="cell" data-label="CO₂e par mois">2,7 kg</td><td role="cell" data-label="CO₂e par jour, en moyenne">0,18 kg</td><td role="cell" data-label="Eau par jour, en moyenne">1,4 L</td></tr><tr role="row"><th scope="row" role="rowheader">Novembre 2026</th><td role="cell" data-label="Jours suivis">30</td><td role="cell" data-label="CO₂e par mois">20,5 kg</td><td role="cell" data-label="CO₂e par jour, en moyenne">0,68 kg</td><td role="cell" data-label="Eau par jour, en moyenne">5,4 L</td></tr><tr role="row"><th scope="row" role="rowheader">Décembre 2026 (16 jours, mois en cours)</th><td role="cell" data-label="Jours suivis">16</td><td role="cell" data-label="CO₂e par mois">26,9 kg</td><td role="cell" data-label="CO₂e par jour, en moyenne">1,68 kg</td><td role="cell" data-label="Eau par jour, en moyenne">13,5 L</td></tr></tbody>
                 </table>
             </div>
-
             <div class="mesure-texte">
                 <p class="mesure-eau">Mes chiffres ne disent pas si l’eau pèse plus que le carbone : EcoLogits calcule l’eau à partir de la même électricité, avec un facteur fixe (environ 3,2 litres par kWh au bas de l’estimation, pour un calcul supposé aux États-Unis). Pour l’eau, ce qui compte est surtout où et quand elle est prise, et cette méthode ne le dit pas.</p>
-                <p class="petit mesure-date">Données au <span data-mesure="maj">16 décembre 2026</span> ; mises à jour automatiquement le 1<sup>er</sup> de chaque mois, puis relues par moi.</p>
-                <p class="petit definition-am" id="au-moins" tabindex="-1">* « Au moins » : le bas de l’estimation d’EcoLogits, sans ce que Claude relit. Le détail est plus bas, dans <a class="lien" href="#pourquoi-au-moins">« Pourquoi “au moins”, et pas plus précis »</a>.</p>
             </div>
         </div>
     </section>
 
-    <div class="vague" aria-hidden="true" style="background:var(--papier);color:var(--t-bleu)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 30C240 0 480 70 760 40S1220 10 1440 50V80H0Z" fill="currentColor"/></svg></div>
+    <div class="vague" aria-hidden="true" style="background:var(--t-bleu);color:var(--papier)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 45C220 5 500 75 780 35S1220 10 1440 50V80H0Z" fill="currentColor"/></svg></div>
+
 
     <!-- MÉTHODE -->
-    <section class="mesure-methode sec fond-bleu">
+    <section class="mesure-methode sec">
         <div class="wrap"><div class="mesure-texte">
-            <h2>La méthode</h2>
+            <p class="petit mesure-date">Données au <span data-mesure="maj">16 décembre 2026</span> ; mises à jour automatiquement le 1<sup>er</sup> de chaque mois, puis relues par moi.</p>
+            <p class="petit definition-am" id="au-moins" tabindex="-1">* « Au moins » : le bas de l’estimation d’EcoLogits, sans ce que Claude relit. Le détail est plus bas, dans <a class="lien" href="#pourquoi-au-moins">« Pourquoi “au moins”, et pas plus précis »</a>.</p>
+
+            <h2 class="mesure-h2">La méthode</h2>
 
             <h3 class="ts-rubrique">Ce que je compte</h3>
             <p>Mon travail avec Claude, l’IA d’Anthropic, dans Claude Code, y compris pour construire Luna. Les chiffres couvrent les modèles Claude que j’y utilise, surtout Opus, un peu Sonnet. Un petit modèle, qui sert à lire des pages web, n’a pas encore de coefficient chez EcoLogits : il n’est pas compté, ce qui ne peut que faire monter le chiffre.</p>
@@ -187,10 +196,8 @@
         </div></div>
     </section>
 
-    <div class="vague" aria-hidden="true" style="background:var(--t-bleu);color:var(--bg-final)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 45C220 5 500 75 780 35S1220 10 1440 50V80H0Z" fill="currentColor"/></svg></div>
-
     <!-- EN PARLER -->
-    <section class="final sec">
+    <section class="mesure-parler sec">
         <div class="wrap"><div class="mesure-texte">
             <h2>En parler</h2>
             <p>Et vous, comment pourriez-vous mesurer votre usage de l’IA ? La méthode ci-dessus est publique, vous pouvez la refaire. Vos chiffres ne se compareront pas aux miens (autre outil, autre modèle, autre lieu de calcul), mais votre manière de faire m’intéresse : <a class="lien" href="mailto:jeremie.seguin@bonimpact.bzh">écrivez-moi</a>.</p>
@@ -198,7 +205,7 @@
     </section>
 
     </main>
-    <div class="vague" aria-hidden="true" style="background:var(--t-vert);color:var(--bg-pied)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 25C260 75 540 5 820 45S1240 65 1440 20V80H0Z" fill="currentColor"/></svg></div>
+    <div class="vague" aria-hidden="true" style="background:var(--papier);color:var(--bg-pied)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 25C260 75 540 5 820 45S1240 65 1440 20V80H0Z" fill="currentColor"/></svg></div>
 
     <!-- 10. PIED DE PAGE -->
     <footer class="pied sombre">
@@ -234,11 +241,11 @@
         </div>
     </footer>
 
-    <script src="mesure-donnees.js?v=2026-12-16e"></script>
-    <script src="mesure.js?v=2026-12-16e"></script>
-    <script src="menu.js?v=2026-12-16e"></script>
-    <script src="annees.js?v=2026-12-16e"></script>
-    <script src="rdv.js?v=2026-12-16e"></script>
+    <script src="mesure-donnees.js?v=2026-12-16f"></script>
+    <script src="mesure.js?v=2026-12-16f"></script>
+    <script src="menu.js?v=2026-12-16f"></script>
+    <script src="annees.js?v=2026-12-16f"></script>
+    <script src="rdv.js?v=2026-12-16f"></script>
 </body>
 
 </html>
