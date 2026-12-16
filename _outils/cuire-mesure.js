@@ -11,10 +11,12 @@ const api = require(path.join(dir, 'mesure.js'));
 const f = path.join(dir, 'mesure.html');
 let h = fs.readFileSync(f, 'utf8');
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// Les blocs d'abord (un bloc peut contenir des valeurs marquées), puis les valeurs.
+// Un bloc ne contient jamais un élément de même nom que lui (fermeture non gourmande).
+const blocs = { 'agents-periode': api.periodeAgents, 'mois-clos': api.moisClos, 'corrections': api.corrections, 'tete-titre': api.teteTitre, 'tete-jours': api.teteJours, 'prorata': api.prorata, 'abonnement': api.abonnement, 'par-mois': api.parMois, 'g-mois': x => api.graphique(x, 'mois'), 'g-jour': x => api.graphique(x, 'jour'), 'g-eau': x => api.graphique(x, 'eau') };
+h = h.replace(/(<(tbody|div|span|p|h2)(?=[\s>])([^>]*) data-mesure-bloc="([^"]+)">)[\s\S]*?(<\/\2>)/g, (m, a, tag, attrs, nom, b) => {
+  if (!blocs[nom]) throw new Error('bloc inconnu ' + nom); return a + blocs[nom](d) + b; });
 h = h.replace(/(<span data-mesure="([^"]+)">)[^<]*(<\/span>)/g, (m, a, chemin, b) => {
   const v = api.valeur(d, chemin); if (v == null) throw new Error('chemin inconnu ' + chemin); return a + esc(v) + b; });
-const blocs = { 'agents-periode': api.periodeAgents, 'mois-clos': api.moisClos, 'corrections': api.corrections, 'par-mois': api.parMois, 'g-mois': x => api.graphique(x, 'mois'), 'g-jour': x => api.graphique(x, 'jour'), 'g-eau': x => api.graphique(x, 'eau') };
-h = h.replace(/(<(tbody|div|span)([^>]*) data-mesure-bloc="([^"]+)">)[\s\S]*?(<\/\2>)/g, (m, a, tag, attrs, nom, b) => {
-  if (!blocs[nom]) throw new Error('bloc inconnu ' + nom); return a + blocs[nom](d) + b; });
 fs.writeFileSync(f, h);
 console.log('cuit');

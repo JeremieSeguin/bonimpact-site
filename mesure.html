@@ -72,11 +72,11 @@
     <!-- CHIFFRES : valeurs écrites ici pour la lecture sans JavaScript, réécrites par mesure.js depuis mesure-donnees.js (marqueurs data-mesure et data-mesure-bloc) -->
     <section class="mesure-chiffres sec">
         <div class="wrap">
-            <h2>Le mois en cours (du 1<sup>er</sup> au <span data-mesure="en_cours.fin">16 décembre 2026</span>)</h2>
+            <h2 data-mesure-bloc="tete-titre">Le mois en cours (du 1<sup>er</sup> au 16 décembre 2026)</h2>
             <ul class="kpi">
-                <li><span class="kpi-pre">Au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a></span> <span class="chiffre"><span data-mesure="en_cours.co2e_kg">26,9</span> kg</span> <span class="kpi-txt">de CO<sub>2</sub>e, l’équivalent d’au moins <span data-mesure="en_cours.km">189</span> km en voiture</span></li>
-                <li><span class="kpi-pre">Au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a></span> <span class="chiffre"><span data-mesure="en_cours.eau_l">216</span> L</span> <span class="kpi-txt">d’eau</span></li>
-                <li><span class="kpi-pre" aria-hidden="true"></span><span class="chiffre"><span data-mesure="en_cours.eur">46,45</span> €</span><span class="sr">,</span> <span class="kpi-txt">ma part d’abonnement consacrée au travail (<span data-mesure="en_cours.jours">16</span> jours sur <span data-mesure="en_cours.jours_du_mois">31</span>)</span></li>
+                <li><span class="kpi-pre">Au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a></span> <span class="chiffre"><span data-mesure="tete.co2e_kg">26,9</span> kg</span> <span class="kpi-txt">de CO<sub>2</sub>e, l’équivalent d’au moins <span data-mesure="tete.km">189</span> km en voiture</span></li>
+                <li><span class="kpi-pre">Au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a></span> <span class="chiffre"><span data-mesure="tete.eau_l">216</span> L</span> <span class="kpi-txt">d’eau</span></li>
+                <li><span class="kpi-pre" aria-hidden="true"></span><span class="chiffre"><span data-mesure="tete.eur">46,45</span> €</span><span class="sr">,</span> <span class="kpi-txt">ma part d’abonnement consacrée au travail<span data-mesure-bloc="tete-jours"> (16 jours sur 31)</span></span></li>
             </ul>
             <div class="mesure-texte">
                 <p>Depuis le 23 novembre 2026, je fais travailler Claude en plusieurs agents spécialisés : chacun relit ou vérifie dans son domaine (les chiffres, la sécurité, le texte) avant que le travail m’arrive, et c’est moi qui décide. <span data-mesure-bloc="agents-periode">Du 1<sup>er</sup> au 16 décembre</span>, ces agents portent <span data-mesure="agents.part_pct">53</span> % du CO<sub>2</sub>e. Le temps qu’ils me font gagner, je ne l’ai pas encore mesuré.</p>
@@ -114,7 +114,7 @@
         <div class="wrap">
             <h2 id="graphiques-t">Graphiques</h2>
             <div class="mesure-texte mesure-notes">
-                <p class="petit mesure-date">Données au <span data-mesure="maj">16 décembre 2026</span> ; mises à jour automatiquement le 1<sup>er</sup> de chaque mois, puis relues par moi.</p>
+                <p class="petit mesure-date">Données au <span data-mesure="maj">16 décembre 2026</span> ; mises à jour automatiquement chaque jour, et relues par moi chaque mois.</p>
                 <p class="petit definition-am" id="au-moins" tabindex="-1">* « Au moins » : le bas de l’estimation d’EcoLogits, sans ce que Claude relit. Le détail est plus bas, dans <a class="lien" href="#pourquoi-au-moins">« Pourquoi “au moins”, et pas plus précis »</a>.</p>
             </div>
             <div class="graphiques">
@@ -165,7 +165,7 @@
             <h3 class="ts-rubrique">Ce que je compte</h3>
             <p>Mon travail avec Claude, l’IA d’Anthropic, dans Claude Code, y compris pour construire Luna. Les chiffres couvrent les modèles Claude que j’y utilise, surtout Opus, un peu Sonnet. Un petit modèle, qui sert à lire des pages web, n’a pas encore de coefficient chez EcoLogits : il n’est pas compté, ce qui ne peut que faire monter le chiffre.</p>
             <p>Mes sessions personnelles ne sont pas comptées.</p>
-            <p>Je publie mois par mois, avec le cumul, pas la semaine. Mon relevé additionne le travail par mois, sans pouvoir le répartir jour par jour, car mes plus longues sessions durent plusieurs jours. Le 1<sup>er</sup> de chaque mois, un script recalcule les chiffres et ne publie que si ses contrôles passent ; je relis la page ensuite.</p>
+            <p>Je publie mois par mois, avec le cumul, pas la semaine. Mon relevé additionne le travail par mois, sans pouvoir le répartir jour par jour, car mes plus longues sessions durent plusieurs jours. Chaque matin, un script recalcule les chiffres du mois en cours et ne publie que si ses contrôles passent ; je relis la page au début de chaque mois.</p>
 
             <h3 class="ts-rubrique">Et Luna ?</h3>
             <p>Luna est l’outil de suivi commercial que je construis (<a class="lien" href="luna.html">présentation de Luna</a>). Pourquoi sur ma machine ? Mes interlocuteurs sont souvent des collectivités et des services de l’État, attentifs à l’endroit où vont les données de leurs agents. Luna tourne sur ma propre machine, avec son modèle d’IA : ce que j’y range n’est envoyé à aucun service d’IA extérieur. Seule une sauvegarde en sort, chiffrée avant de partir.</p>
@@ -186,8 +186,8 @@
             <p>Aucune méthode publique ne compte encore ce que Claude relit, sous une licence qui permet de l’utiliser ici : rien que j’aie pu trouver, du moins. J’ai partagé mes chiffres d’usage dans un ticket public du dépôt d’EcoLogits consacré à cette question ; l’équipe n’y a pas répondu au 16 décembre 2026.</p>
 
             <h3 class="ts-rubrique">Coût</h3>
-            <p>Le coût est ma part d’abonnement consacrée au travail. L’abonnement (90 € par mois en décembre) est partagé entre travail et usage personnel au prorata de ce que chaque session aurait coûté au tarif public de l’API : ce tarif sert seulement à répartir, ce n’est pas ce que je paie.</p>
-            <p>Pour le mois en cours, je ne compte l’abonnement que pour les jours écoulés (<span data-mesure="en_cours.jours">16</span> sur <span data-mesure="en_cours.jours_du_mois">31</span>). Je compte les jours du calendrier, pas les jours travaillés : l’abonnement court aussi le week-end, même si je ne travaille pas. L’empreinte, elle, est celle de ces mêmes jours, sans prorata : c’est ce qui a été consommé.</p>
+            <p>Le coût est ma part d’abonnement consacrée au travail. L’abonnement (<span data-mesure-bloc="abonnement">90 € par mois en décembre</span>) est partagé entre travail et usage personnel au prorata de ce que chaque session aurait coûté au tarif public de l’API : ce tarif sert seulement à répartir, ce n’est pas ce que je paie.</p>
+            <p data-mesure-bloc="prorata">Pour le mois en cours, je ne compte l’abonnement que pour les jours écoulés (<span data-mesure="en_cours.jours">16</span> sur <span data-mesure="en_cours.jours_du_mois">31</span>). Je compte les jours du calendrier, pas les jours travaillés : l’abonnement court aussi le week-end, même si je ne travaille pas. L’empreinte, elle, est celle de ces mêmes jours, sans prorata : c’est ce qui a été consommé. Octobre 2026, premier mois suivi, est compté à partir du 17.</p>
 
             <h3 class="ts-rubrique">Équivalence</h3>
             <p>Voiture thermique, 0,142 kg CO<sub>2</sub>e par km, fabrication comprise (<a class="lien" href="https://impactco2.fr/outils/transport">ADEME, Impact CO2</a>, consulté le 27 novembre 2026). C’est un ordre de grandeur, pas une mesure.</p>
@@ -243,8 +243,8 @@
         </div>
     </footer>
 
-    <script src="mesure-donnees.js?v=2026-12-16h"></script>
-    <script src="mesure.js?v=2026-12-16h"></script>
+    <script src="mesure-donnees.js?v=2026-12-16i"></script>
+    <script src="mesure.js?v=2026-12-16i"></script>
     <script src="menu.js?v=2026-12-16g"></script>
     <script src="annees.js?v=2026-12-16g"></script>
     <script src="rdv.js?v=2026-12-16g"></script>

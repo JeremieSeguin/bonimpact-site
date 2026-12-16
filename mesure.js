@@ -3,12 +3,14 @@
     tirés de mesure-donnees.js (window.MESURE).
 
     Le HTML garde les chiffres écrits (moteurs de recherche, page sans JavaScript) ; ce script les
-    réécrit depuis les données au chargement. Marqueurs du HTML :
+    réécrit depuis les données au chargement : les blocs d'abord, puis les valeurs. Marqueurs du HTML :
     - [data-mesure="chemin"] : une valeur. Chemins : maj ; en_cours.<champ> (le mois marqué en_cours) ;
+      tete.<champ> (le mois en cours, ou le dernier mois clos s'il n'y en a pas : le 1er du mois) ;
       cumul.<champ> ; agents.part_pct ; champs calculés : jours_du_mois. Format d'après le nom : *_kg 1 décimale,
       eur 2 décimales, co2e_kg_par_jour 2 décimales, eau_l_par_jour 1 décimale, km, eau_l et jours entiers, debut, fin et maj en date.
     - [data-mesure-bloc="agents-periode"] (span), "mois-clos" (tbody), "par-mois" (tbody), "g-mois", "g-jour" et "g-eau" (graphiques SVG),
-      "corrections" (div, une entrée par date) :
+      "corrections" (div, une entrée par date), "tete-titre" (h2), "tete-jours" (span), "prorata" (p),
+      "abonnement" (span) :
       contenu remplacé en entier.
     Les mêmes fonctions tournent sous Node (module.exports) : _outils/cuire-mesure.js réécrit le HTML
     entre les marqueurs sans navigateur (dossier en « _ », non publié par GitHub Pages).
@@ -46,10 +48,12 @@
         return nombre(v, 0);
     }
     function enCours(d) { return d.mois.filter(function (m) { return m.en_cours; })[0]; }
+    // bloc de tête : le mois en cours ; le 1er du mois (aucun jour écoulé), le dernier mois clos
+    function tete(d) { return enCours(d) || d.mois[d.mois.length - 1]; }
     function valeur(d, chemin) {
         var p = chemin.split('.');
         if (p.length === 1) return formater(p[0], d[p[0]]);
-        var objet = p[0] === 'cumul' ? d.cumul : p[0] === 'agents' ? d.agents : enCours(d);
+        var objet = p[0] === 'cumul' ? d.cumul : p[0] === 'agents' ? d.agents : p[0] === 'tete' ? tete(d) : enCours(d);
         if (!objet) return null;
         if (p[1] === 'jours_du_mois') return String(joursDuMois(objet));
         return formater(p[1], objet[p[1]]);
@@ -67,10 +71,38 @@
         }).join('');
     }
 
+    function jours(n) { return n + NBSP + (n > 1 ? 'jours' : 'jour'); }
     function precision(m) {
-        if (m.en_cours) return m.jours + NBSP + 'jours, mois en cours';
-        if (m.partiel) return m.jours + NBSP + 'jours';
+        if (m.en_cours) return jours(m.jours) + ', mois en cours';
+        if (m.partiel) return jours(m.jours);
         return '';
+    }
+
+    function teteTitre(d) {
+        var m = enCours(d);
+        if (m) return 'Le mois en cours (du 1<sup>er</sup> au ' + date(m.fin) + ')';
+        return 'Le dernier mois clos (' + nomDuMois(tete(d)).toLowerCase() + ')';
+    }
+    // « (16 jours sur 31) » pour un mois suivi en partie ; rien pour un mois clos entier
+    function teteJours(d) {
+        var m = tete(d), n = joursDuMois(m);
+        return m.jours < n ? ' (' + m.jours + NBSP + 'jours sur' + NBSP + n + ')' : '';
+    }
+    function prorata(d) {
+        var m = enCours(d), premier = d.mois[0];
+        var s = 'Pour le mois en cours, je ne compte l’abonnement que pour les jours écoulés' +
+            (m ? ' (<span data-mesure="en_cours.jours">' + m.jours + '</span>' + NBSP + 'sur' + NBSP + '<span data-mesure="en_cours.jours_du_mois">' + joursDuMois(m) + '</span>)' : '') +
+            '. Je compte les jours du calendrier, pas les jours travaillés' + NBSP + ': l’abonnement court aussi le week-end, même si je ne travaille pas. ' +
+            'L’empreinte, elle, est celle de ces mêmes jours, sans prorata' + NBSP + ': c’est ce qui a été consommé.';
+        if (premier.partiel && premier.debut.slice(-2) !== '01')
+            s += ' ' + nomDuMois(premier) + ', premier mois suivi, est compté à partir du ' + parseInt(premier.debut.slice(-2), 10) + '.';
+        return s;
+    }
+    // mois en cours : l'abonnement en vigueur (« 90 € par mois en décembre ») ;
+    // dernier mois clos : sa facture réelle, toutes formules (« 37,20 € en novembre 2026 »)
+    function abonnement(d) {
+        var a = d.abonnement, p = a.mois.split('-'), montant = nombre(a.eur, a.eur % 1 ? 2 : 0) + ' €';
+        return enCours(d) ? montant + ' par mois en ' + MOIS[+p[1] - 1] : montant + ' en ' + MOIS[+p[1] - 1] + ' ' + p[0];
     }
 
     // valeurs des deux graphiques, dans l'ordre du temps
@@ -152,10 +184,10 @@
             s += '<text x="' + cx.toFixed(1) + '" y="' + (yv - 7).toFixed(1) + '" text-anchor="middle" class="g-val">' + nombre(v, dec) + '</text>';
             s += '<text x="' + cx.toFixed(1) + '" y="' + (h + ph + 20) + '" text-anchor="middle" class="g-mois">' + nom + '</text>';
             if (m.en_cours) {
-                s += '<text x="' + cx.toFixed(1) + '" y="' + (h + ph + 38) + '" text-anchor="middle" class="g-note">' + m.jours + NBSP + 'jours,</text>';
+                s += '<text x="' + cx.toFixed(1) + '" y="' + (h + ph + 38) + '" text-anchor="middle" class="g-note">' + jours(m.jours) + ',</text>';
                 s += '<text x="' + cx.toFixed(1) + '" y="' + (h + ph + 54) + '" text-anchor="middle" class="g-note">mois en cours</text>';
             } else if (m.partiel) {
-                s += '<text x="' + cx.toFixed(1) + '" y="' + (h + ph + 38) + '" text-anchor="middle" class="g-note">' + m.jours + NBSP + 'jours</text>';
+                s += '<text x="' + cx.toFixed(1) + '" y="' + (h + ph + 38) + '" text-anchor="middle" class="g-note">' + jours(m.jours) + '</text>';
             }
             var pr = precision(m);
             alt.push(MOIS[+p[1] - 1] + ' ' + p[0] + (pr ? ' (' + pr + ')' : '') + ' : au moins ' + nombre(v, dec) + ' ' + R.unite);
@@ -165,19 +197,20 @@
             '<title id="' + id + '-t">' + echap(titre) + '</title>' + s + '</svg>';
     }
 
-    var api = { valeur: valeur, moisClos: moisClos, parMois: parMois, graphique: graphique, periodeAgents: periodeAgents, corrections: corrections };
+    var api = { valeur: valeur, moisClos: moisClos, parMois: parMois, graphique: graphique, periodeAgents: periodeAgents, corrections: corrections,
+        teteTitre: teteTitre, teteJours: teteJours, prorata: prorata, abonnement: abonnement };
 
     if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
     var d = racine.MESURE;
     if (!d) return; // sans données, la page garde les chiffres écrits dans le HTML
-    document.querySelectorAll('[data-mesure]').forEach(function (el) {
-        var v = valeur(d, el.getAttribute('data-mesure'));
-        if (v !== null && v !== undefined) el.textContent = v;
-    });
-    var blocs = { 'agents-periode': periodeAgents, 'mois-clos': moisClos, 'corrections': corrections, 'par-mois': parMois, 'g-mois': function (x) { return graphique(x, 'mois'); }, 'g-jour': function (x) { return graphique(x, 'jour'); }, 'g-eau': function (x) { return graphique(x, 'eau'); } };
+    var blocs = { 'agents-periode': periodeAgents, 'mois-clos': moisClos, 'corrections': corrections, 'tete-titre': teteTitre, 'tete-jours': teteJours, 'prorata': prorata, 'abonnement': abonnement, 'par-mois': parMois, 'g-mois': function (x) { return graphique(x, 'mois'); }, 'g-jour': function (x) { return graphique(x, 'jour'); }, 'g-eau': function (x) { return graphique(x, 'eau'); } };
     document.querySelectorAll('[data-mesure-bloc]').forEach(function (el) {
         var f = blocs[el.getAttribute('data-mesure-bloc')];
         if (f) el.innerHTML = f(d);
+    });
+    document.querySelectorAll('[data-mesure]').forEach(function (el) {
+        var v = valeur(d, el.getAttribute('data-mesure'));
+        if (v !== null && v !== undefined) el.textContent = v;
     });
 })(typeof window !== 'undefined' ? window : this);
