@@ -3,7 +3,7 @@
 // Usage : node _outils/cuire-mesure.js <dossier du site>   (sans argument : le dossier parent de _outils)
 // Dossier « _outils » : exclu par Jekyll, donc jamais publié par GitHub Pages.
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const dir = process.argv[2] || path.join(__dirname, '..');
+const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const ctx = { window: {} }; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(dir, 'mesure-donnees.js'), 'utf8'), ctx);
 const d = ctx.window.MESURE;
@@ -13,7 +13,7 @@ let h = fs.readFileSync(f, 'utf8');
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 h = h.replace(/(<span data-mesure="([^"]+)">)[^<]*(<\/span>)/g, (m, a, chemin, b) => {
   const v = api.valeur(d, chemin); if (v == null) throw new Error('chemin inconnu ' + chemin); return a + esc(v) + b; });
-const blocs = { 'agents-periode': api.periodeAgents, 'mois-clos': api.moisClos, 'par-mois': api.parMois, 'g-mois': x => api.graphique(x, 'mois'), 'g-jour': x => api.graphique(x, 'jour'), 'g-eau': x => api.graphique(x, 'eau') };
+const blocs = { 'agents-periode': api.periodeAgents, 'mois-clos': api.moisClos, 'corrections': api.corrections, 'par-mois': api.parMois, 'g-mois': x => api.graphique(x, 'mois'), 'g-jour': x => api.graphique(x, 'jour'), 'g-eau': x => api.graphique(x, 'eau') };
 h = h.replace(/(<(tbody|div|span)([^>]*) data-mesure-bloc="([^"]+)">)[\s\S]*?(<\/\2>)/g, (m, a, tag, attrs, nom, b) => {
   if (!blocs[nom]) throw new Error('bloc inconnu ' + nom); return a + blocs[nom](d) + b; });
 fs.writeFileSync(f, h);

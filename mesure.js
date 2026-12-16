@@ -7,7 +7,8 @@
     - [data-mesure="chemin"] : une valeur. Chemins : maj ; en_cours.<champ> (le mois marqué en_cours) ;
       cumul.<champ> ; agents.part_pct ; champs calculés : jours_du_mois. Format d'après le nom : *_kg 1 décimale,
       eur 2 décimales, co2e_kg_par_jour 2 décimales, eau_l_par_jour 1 décimale, km, eau_l et jours entiers, debut, fin et maj en date.
-    - [data-mesure-bloc="agents-periode"] (span), "mois-clos" (tbody), "par-mois" (tbody), "g-mois", "g-jour" et "g-eau" (graphiques SVG) :
+    - [data-mesure-bloc="agents-periode"] (span), "mois-clos" (tbody), "par-mois" (tbody), "g-mois", "g-jour" et "g-eau" (graphiques SVG),
+      "corrections" (div, une entrée par date) :
       contenu remplacé en entier.
     Les mêmes fonctions tournent sous Node (module.exports) : _outils/cuire-mesure.js réécrit le HTML
     entre les marqueurs sans navigateur (dossier en « _ », non publié par GitHub Pages).
@@ -95,6 +96,23 @@
         return 'Du ' + debut + ' au ' + j(fj) + NBSP + MOIS[+q[1] - 1];
     }
 
+    // rubrique « Corrections » : une entrée par date, lue aussi par le script mensuel (mesure-donnees.js, « corrections »)
+    function unite(chemin) {
+        var c = chemin.split('.').pop();
+        return c === 'eur' ? '€' : /_kg$/.test(c) ? 'kg' : c === 'eau_l' ? 'L' : c === 'km' ? 'km' : '';
+    }
+    function corrections(d) {
+        var c = d.corrections || [];
+        if (!c.length) return '<p>Aucune correction à ce jour.</p>';
+        return c.map(function (e) {
+            var ch = e.changements.map(function (x) {
+                var champ = x.chemin.split('.').pop(), u = unite(x.chemin);
+                return echap(x.libelle) + ' ' + formater(champ, x.ancien) + (u ? NBSP + u : '') + ' devient ' + formater(champ, x.nouveau) + (u ? NBSP + u : '');
+            }).join(NBSP + '; ');
+            return '<p class="correction"><time datetime="' + echap(e.date) + '">' + date(e.date) + '</time>' + NBSP + ': ' + ch + '. Raison' + NBSP + ': ' + echap(e.raison) + '</p>';
+        }).join('');
+    }
+
     function pas(max) {
         var choix = [0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000];
         for (var i = 0; i < choix.length; i++) if (max / choix[i] <= 4) return choix[i];
@@ -147,7 +165,7 @@
             '<title id="' + id + '-t">' + echap(titre) + '</title>' + s + '</svg>';
     }
 
-    var api = { valeur: valeur, moisClos: moisClos, parMois: parMois, graphique: graphique, periodeAgents: periodeAgents };
+    var api = { valeur: valeur, moisClos: moisClos, parMois: parMois, graphique: graphique, periodeAgents: periodeAgents, corrections: corrections };
 
     if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
@@ -157,7 +175,7 @@
         var v = valeur(d, el.getAttribute('data-mesure'));
         if (v !== null && v !== undefined) el.textContent = v;
     });
-    var blocs = { 'agents-periode': periodeAgents, 'mois-clos': moisClos, 'par-mois': parMois, 'g-mois': function (x) { return graphique(x, 'mois'); }, 'g-jour': function (x) { return graphique(x, 'jour'); }, 'g-eau': function (x) { return graphique(x, 'eau'); } };
+    var blocs = { 'agents-periode': periodeAgents, 'mois-clos': moisClos, 'corrections': corrections, 'par-mois': parMois, 'g-mois': function (x) { return graphique(x, 'mois'); }, 'g-jour': function (x) { return graphique(x, 'jour'); }, 'g-eau': function (x) { return graphique(x, 'eau'); } };
     document.querySelectorAll('[data-mesure-bloc]').forEach(function (el) {
         var f = blocs[el.getAttribute('data-mesure-bloc')];
         if (f) el.innerHTML = f(d);
