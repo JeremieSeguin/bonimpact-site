@@ -613,20 +613,23 @@ sup { vertical-align: .55em; }
 .cumul-note { margin-top: calc(-1 * var(--s2)); }
 
 /* graphiques : barres verticales, axe à 0, valeur sur chaque barre ; mois partiels hachurés et nommés */
-.graphiques { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); margin-top: var(--s5); }
-.graphique { margin: 0; }
-.graphique figcaption { font-family: var(--f-titre); color: var(--titre); margin-bottom: var(--s2); }
+.graphiques { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s1) var(--s4); margin-top: var(--s5); }
+/* titres, graphiques et notes alignés d'une colonne à l'autre (règle 9) */
+.graphique { margin: 0 0 var(--s4); display: grid; grid-template-rows: subgrid; grid-row: span 3; align-content: start; }
+.graphique > * { align-self: start; }
+.graphique figcaption { align-self: end; }
+.graphique figcaption { font-family: var(--f-titre); color: var(--titre); margin-bottom: var(--s1); }
 .graphique-svg { width: 100%; max-width: 30rem; height: auto; overflow: visible; }
 .graphique-svg text { font-family: var(--f-texte); fill: var(--encre); font-size: 14px; }
 .graphique-svg .g-val { font-family: var(--f-titre); font-size: 16px; fill: var(--titre); }
 .graphique-svg .g-mois { font-weight: 600; }
-.graphique-svg .g-grad { font-size: 13px; }
+.graphique-svg .g-grad { font-size: 14px; }
 .graphique-svg .g-grille { stroke: var(--trait); stroke-width: 1; }
 .graphique-svg .g-axe { stroke: var(--encre); stroke-width: 1.5; }
 .graphique-svg .g-barre { fill: var(--bleu-fonce); stroke: var(--bleu-fonce); stroke-width: 2; }
 .graphique-svg .g-fond { fill: var(--blanc); }
 .graphique-svg .g-trait { fill: var(--bleu-fonce); }
-.graphique .petit { margin-top: var(--s1); }
+.graphique .petit { margin-top: 0; }
 .tableau--graphiques { margin-top: var(--s3); }
 .tableau caption { text-align: left; caption-side: top; padding-bottom: var(--s1); font-weight: 600; }
 .mesure-eau { margin-top: var(--s3); }
@@ -640,6 +643,7 @@ sup { vertical-align: .55em; }
     .facons { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .recit-grille { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
     .va { grid-template-columns: 1fr 1fr; }
+    .graphiques { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 /* entre 821 et 1080 px : Bon Impact en bandeau, Breizhicoop et ALTEN côte à côte dessous */
 @media (max-width: 1080px) and (min-width: 821px) {
@@ -653,6 +657,7 @@ sup { vertical-align: .55em; }
     .kpi { grid-template-columns: minmax(0, 1fr); }
     .kpi li { grid-template-rows: auto; grid-row: auto; }
     .kpi-pre:empty { display: none; }
+    /* graphiques : un par ligne dès 820 px (à deux, le texte des graphiques tombait sous 12 px) */
     .graphiques { grid-template-columns: minmax(0, 1fr); }
     .hero-in, .final-in, .det-in, .garantie-bas, .par-liste, .engs, .offres-liste, .cas-chiffres { grid-template-columns: 1fr; }
     .stats { grid-template-columns: 1fr 1fr; }
@@ -704,5 +709,9 @@ sup { vertical-align: .55em; }
     .menu ul { gap: var(--s1) var(--s2); }
     .menu li:last-child { flex-basis: 100%; }
     .btn-menu { width: 100%; }
+    /* graphiques réduits à 75 % environ : texte agrandi pour rester à 12 px au moins à l'écran */
+    .graphique-svg text { font-size: 16px; }
+    .graphique-svg .g-val { font-size: 18px; }
+    .graphique-svg .g-grad { font-size: 16px; }
     .offre { padding-inline: var(--s2); }
 }
