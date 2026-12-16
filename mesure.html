@@ -24,7 +24,7 @@
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="style.css?v=2026-12-16a">
+    <link rel="stylesheet" href="style.css?v=2026-12-16b">
 
 </head>
 
@@ -40,6 +40,13 @@
                     <li><a href="index.html">Accueil</a></li>
                     <li><a href="a-propos.html">Mes expériences</a></li>
                     <li><a href="offres.html">Offres</a></li>
+                    <li class="labo">
+                        <button type="button" class="labo-bouton ici" aria-expanded="false" aria-controls="menu-labo">Le labo <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                        <ul id="menu-labo" class="labo-liste" hidden>
+                            <li><a href="luna.html">Luna</a></li>
+                            <li><a href="mesure.html" aria-current="page">Mon usage de l’IA</a></li>
+                        </ul>
+                    </li>
                     <li><a class="btn btn-principal btn-menu" href="https://cal.com/bonimpact/appel-decouverte?utm_source=site&amp;utm_medium=bouton&amp;utm_content=mesure-menu" data-rdv>Prendre rendez-vous</a></li>
                 </ul>
             </nav>
@@ -54,6 +61,7 @@
     <section class="tete-page sec fond-bleu">
         <span class="blob b1" aria-hidden="true"></span>
         <div class="wrap">
+            <p class="sous-titre">Le labo Bon Impact</p>
             <h1>J’utilise l’IA et j’en estime le coût</h1>
             <p class="chapeau">Vous utilisez l’IA au travail, ou vous y pensez, et vous vous demandez ce qu’elle coûte en euros, en carbone et en eau ? Voici mes chiffres depuis octobre, la méthode pour refaire le calcul chez vous, et ce qu’elle ne sait pas encore compter.</p>
         </div>
@@ -61,25 +69,26 @@
 
     <div class="vague" aria-hidden="true" style="background:var(--t-bleu);color:var(--papier)"><svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 25C260 75 540 5 820 45S1240 65 1440 20V80H0Z" fill="currentColor"/></svg></div>
 
-    <!-- CHIFFRES -->
+    <!-- CHIFFRES : valeurs écrites ici pour la lecture sans JavaScript, réécrites par mesure.js depuis mesure-donnees.js (marqueurs data-mesure et data-mesure-bloc) -->
     <section class="mesure-chiffres sec">
         <div class="wrap">
-            <h2>Le mois en cours (du 1<sup>er</sup> au 16 décembre 2026)</h2>
+            <h2>Le mois en cours (du 1<sup>er</sup> au <span data-mesure="en_cours.fin">16 décembre 2026</span>)</h2>
             <ul class="kpi">
-                <li><span class="kpi-pre">Au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a></span> <span class="chiffre">26,9 kg</span> <span class="kpi-txt">de CO<sub>2</sub>e, l’équivalent d’au moins 190 km en voiture</span></li>
-                <li><span class="kpi-pre">Au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a></span> <span class="chiffre">216 L</span> <span class="kpi-txt">d’eau</span></li>
-                <li><span class="kpi-pre" aria-hidden="true"></span><span class="chiffre">46,45 €</span><span class="sr">,</span> <span class="kpi-txt">ma part d’abonnement consacrée au travail (16 jours sur 31)</span></li>
+                <li><span class="kpi-pre">Au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a></span> <span class="chiffre"><span data-mesure="en_cours.co2e_kg">26,9</span> kg</span> <span class="kpi-txt">de CO<sub>2</sub>e, l’équivalent d’au moins <span data-mesure="en_cours.km">189</span> km en voiture</span></li>
+                <li><span class="kpi-pre">Au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a></span> <span class="chiffre"><span data-mesure="en_cours.eau_l">216</span> L</span> <span class="kpi-txt">d’eau</span></li>
+                <li><span class="kpi-pre" aria-hidden="true"></span><span class="chiffre"><span data-mesure="en_cours.eur">46,45</span> €</span><span class="sr">,</span> <span class="kpi-txt">ma part d’abonnement consacrée au travail (<span data-mesure="en_cours.jours">16</span> jours sur <span data-mesure="en_cours.jours_du_mois">31</span>)</span></li>
             </ul>
             <div class="mesure-texte">
                 <p>Décembre dépasse déjà tout novembre. Depuis le 23 novembre, je fais travailler Claude en plusieurs agents spécialisés : chacun relit ou vérifie dans son domaine (les chiffres, la sécurité, le texte) avant que le travail m’arrive, et c’est moi qui décide. Ces agents portent plus de la moitié (53 %) du CO<sub>2</sub>e de décembre, et mon empreinte par jour, du 23 novembre au 16 décembre, est environ quatre fois celle du 1<sup>er</sup> au 22 novembre. Le temps qu’ils me font gagner, je ne l’ai pas encore mesuré.</p>
             </div>
 
-            <h2 class="mesure-h2">Depuis le début du suivi (17 octobre 2026)</h2>
+            <h2 class="mesure-h2">Depuis le début du suivi (<span data-mesure="cumul.debut">17 octobre 2026</span>)</h2>
             <ul class="kpi">
-                <li><span class="kpi-pre">Au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a></span> <span class="chiffre">50,2 kg</span> <span class="kpi-txt">de CO<sub>2</sub>e, l’équivalent d’au moins 350 km en voiture</span></li>
-                <li><span class="kpi-pre">Au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a></span> <span class="chiffre">402 L</span> <span class="kpi-txt">d’eau</span></li>
-                <li><span class="kpi-pre" aria-hidden="true"></span><span class="chiffre">91,46 €</span><span class="sr">,</span> <span class="kpi-txt">ma part d’abonnement consacrée au travail</span></li>
+                <li><span class="kpi-pre">Au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a></span> <span class="chiffre"><span data-mesure="cumul.co2e_kg">50,1</span> kg</span> <span class="kpi-txt">de CO<sub>2</sub>e, l’équivalent d’au moins <span data-mesure="cumul.km">352</span> km en voiture</span></li>
+                <li><span class="kpi-pre">Au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a></span> <span class="chiffre"><span data-mesure="cumul.eau_l">402</span> L</span> <span class="kpi-txt">d’eau</span></li>
+                <li><span class="kpi-pre" aria-hidden="true"></span><span class="chiffre"><span data-mesure="cumul.eur">91,46</span> €</span><span class="sr">,</span> <span class="kpi-txt">ma part d’abonnement consacrée au travail</span></li>
             </ul>
+            <p class="mesure-texte cumul-note">Le cumul est la somme des mois affichés.</p>
 
             <h2 class="mesure-h2" id="mois-clos-t">Les mois clos</h2>
             <div class="tableau" role="region" aria-labelledby="mois-clos-t" tabindex="0">
@@ -92,25 +101,39 @@
                             <th scope="col" role="columnheader">Part d’abonnement</th>
                         </tr>
                     </thead>
-                    <tbody role="rowgroup">
+                    <tbody role="rowgroup" data-mesure-bloc="mois-clos"><tr role="row"><th scope="row" role="rowheader">Novembre 2026</th><td role="cell" data-label="CO₂e">au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a> 20,5 kg (au moins 144 km en voiture)</td><td role="cell" data-label="Eau">au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a> 164 L</td><td role="cell" data-label="Part d’abonnement">36,30 €</td></tr><tr role="row"><th scope="row" role="rowheader">Octobre 2026 (à partir du 17)</th><td role="cell" data-label="CO₂e">au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a> 2,7 kg (au moins 19 km en voiture)</td><td role="cell" data-label="Eau">au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a> 22 L</td><td role="cell" data-label="Part d’abonnement">8,71 €</td></tr></tbody>
+                </table>
+            </div>
+
+            <div class="graphiques">
+                <figure class="graphique">
+                    <figcaption class="ts-rubrique">CO<sub>2</sub>e par mois, en kg (au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a>)</figcaption>
+                    <div data-mesure-bloc="g-mois"><svg viewBox="0 0 360 270" role="img" aria-labelledby="g-mois-t" class="graphique-svg"><title id="g-mois-t">Barres, CO₂e par mois, en kilos : octobre 2026 (15 jours) : au moins 2,7 kg ; novembre 2026 : au moins 20,5 kg ; décembre 2026 (16 jours, mois en cours) : au moins 26,9 kg. Mois partiels hachurés.</title><defs><pattern id="g-mois-h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" class="g-fond"/><rect width="3" height="7" class="g-trait"/></pattern></defs><line x1="38" x2="354" y1="200.0" y2="200.0" class="g-axe"/><text x="32" y="200.0" dy=".35em" text-anchor="end" class="g-grad">0</text><line x1="38" x2="354" y1="142.0" y2="142.0" class="g-grille"/><text x="32" y="142.0" dy=".35em" text-anchor="end" class="g-grad">10</text><line x1="38" x2="354" y1="84.0" y2="84.0" class="g-grille"/><text x="32" y="84.0" dy=".35em" text-anchor="end" class="g-grad">20</text><line x1="38" x2="354" y1="26.0" y2="26.0" class="g-grille"/><text x="32" y="26.0" dy=".35em" text-anchor="end" class="g-grad">30</text><rect x="61.7" y="184.3" width="58.0" height="15.7" class="g-barre g-partiel" style="fill:url(#g-mois-h)"/><text x="90.7" y="177.3" text-anchor="middle" class="g-val">2,7</text><text x="90.7" y="220" text-anchor="middle" class="g-mois">Octobre</text><text x="90.7" y="238" text-anchor="middle" class="g-note">15 jours</text><rect x="167.0" y="81.1" width="58.0" height="118.9" class="g-barre"/><text x="196.0" y="74.1" text-anchor="middle" class="g-val">20,5</text><text x="196.0" y="220" text-anchor="middle" class="g-mois">Novembre</text><rect x="272.3" y="44.0" width="58.0" height="156.0" class="g-barre g-partiel" style="fill:url(#g-mois-h)"/><text x="301.3" y="37.0" text-anchor="middle" class="g-val">26,9</text><text x="301.3" y="220" text-anchor="middle" class="g-mois">Décembre</text><text x="301.3" y="238" text-anchor="middle" class="g-note">16 jours,</text><text x="301.3" y="254" text-anchor="middle" class="g-note">mois en cours</text></svg></div>
+                </figure>
+                <figure class="graphique">
+                    <figcaption class="ts-rubrique">CO<sub>2</sub>e par jour, en moyenne, en kg (au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a>)</figcaption>
+                    <div data-mesure-bloc="g-jour"><svg viewBox="0 0 360 270" role="img" aria-labelledby="g-jour-t" class="graphique-svg"><title id="g-jour-t">Barres, CO₂e par jour en moyenne, en kilos : octobre 2026 (15 jours) : au moins 0,18 kg ; novembre 2026 : au moins 0,68 kg ; décembre 2026 (16 jours, mois en cours) : au moins 1,68 kg. Mois partiels hachurés.</title><defs><pattern id="g-jour-h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" class="g-fond"/><rect width="3" height="7" class="g-trait"/></pattern></defs><line x1="38" x2="354" y1="200.0" y2="200.0" class="g-axe"/><text x="32" y="200.0" dy=".35em" text-anchor="end" class="g-grad">0,0</text><line x1="38" x2="354" y1="156.5" y2="156.5" class="g-grille"/><text x="32" y="156.5" dy=".35em" text-anchor="end" class="g-grad">0,5</text><line x1="38" x2="354" y1="113.0" y2="113.0" class="g-grille"/><text x="32" y="113.0" dy=".35em" text-anchor="end" class="g-grad">1,0</text><line x1="38" x2="354" y1="69.5" y2="69.5" class="g-grille"/><text x="32" y="69.5" dy=".35em" text-anchor="end" class="g-grad">1,5</text><line x1="38" x2="354" y1="26.0" y2="26.0" class="g-grille"/><text x="32" y="26.0" dy=".35em" text-anchor="end" class="g-grad">2,0</text><rect x="61.7" y="184.3" width="58.0" height="15.7" class="g-barre g-partiel" style="fill:url(#g-jour-h)"/><text x="90.7" y="177.3" text-anchor="middle" class="g-val">0,18</text><text x="90.7" y="220" text-anchor="middle" class="g-mois">Octobre</text><text x="90.7" y="238" text-anchor="middle" class="g-note">15 jours</text><rect x="167.0" y="140.8" width="58.0" height="59.2" class="g-barre"/><text x="196.0" y="133.8" text-anchor="middle" class="g-val">0,68</text><text x="196.0" y="220" text-anchor="middle" class="g-mois">Novembre</text><rect x="272.3" y="53.8" width="58.0" height="146.2" class="g-barre g-partiel" style="fill:url(#g-jour-h)"/><text x="301.3" y="46.8" text-anchor="middle" class="g-val">1,68</text><text x="301.3" y="220" text-anchor="middle" class="g-mois">Décembre</text><text x="301.3" y="238" text-anchor="middle" class="g-note">16 jours,</text><text x="301.3" y="254" text-anchor="middle" class="g-note">mois en cours</text></svg></div>
+                    <p class="petit">Moyenne sur les jours suivis, pas une mesure jour par jour.</p>
+                </figure>
+            </div>
+            <div class="tableau tableau--graphiques" role="region" aria-labelledby="valeurs-t" tabindex="0">
+                <table role="table">
+                    <caption id="valeurs-t" class="petit">Valeurs des deux graphiques (au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a>)</caption>
+                    <thead role="rowgroup">
                         <tr role="row">
-                            <th scope="row" role="rowheader">Novembre 2026</th>
-                            <td role="cell" data-label="CO₂e">au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a> 20,5 kg (au moins 140 km en voiture)</td>
-                            <td role="cell" data-label="Eau">au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a> 164 L</td>
-                            <td role="cell" data-label="Part d’abonnement">36,30 €</td>
+                            <th scope="col" role="columnheader">Mois</th>
+                            <th scope="col" role="columnheader">Jours suivis</th>
+                            <th scope="col" role="columnheader">CO<sub>2</sub>e par mois</th>
+                            <th scope="col" role="columnheader">CO<sub>2</sub>e par jour, en moyenne</th>
                         </tr>
-                        <tr role="row">
-                            <th scope="row" role="rowheader">Octobre 2026 (à partir du 17)</th>
-                            <td role="cell" data-label="CO₂e">au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a> 2,7 kg</td>
-                            <td role="cell" data-label="Eau">au moins<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a> 22 L</td>
-                            <td role="cell" data-label="Part d’abonnement">8,71 €</td>
-                        </tr>
-                    </tbody>
+                    </thead>
+                    <tbody role="rowgroup" data-mesure-bloc="par-mois"><tr role="row"><th scope="row" role="rowheader">Octobre 2026 (15 jours)</th><td role="cell" data-label="Jours suivis">15</td><td role="cell" data-label="CO₂e par mois">2,7 kg</td><td role="cell" data-label="CO₂e par jour, en moyenne">0,18 kg</td></tr><tr role="row"><th scope="row" role="rowheader">Novembre 2026</th><td role="cell" data-label="Jours suivis">30</td><td role="cell" data-label="CO₂e par mois">20,5 kg</td><td role="cell" data-label="CO₂e par jour, en moyenne">0,68 kg</td></tr><tr role="row"><th scope="row" role="rowheader">Décembre 2026 (16 jours, mois en cours)</th><td role="cell" data-label="Jours suivis">16</td><td role="cell" data-label="CO₂e par mois">26,9 kg</td><td role="cell" data-label="CO₂e par jour, en moyenne">1,68 kg</td></tr></tbody>
                 </table>
             </div>
 
             <div class="mesure-texte">
-                <p class="petit mesure-date">Données au 16 décembre 2026, mises à jour chaque semaine.</p>
+                <p class="mesure-eau">L’eau suit le CO<sub>2</sub>e : environ 8 litres par kilo chaque mois, d’où un seul graphique par grandeur.</p>
+                <p class="petit mesure-date">Données au <span data-mesure="maj">16 décembre 2026</span>, mises à jour chaque semaine.</p>
                 <p class="petit definition-am" id="au-moins" tabindex="-1">* « Au moins » : le bas de l’estimation d’EcoLogits, sans ce que Claude relit. Le détail est plus bas, dans <a class="lien" href="#pourquoi-au-moins">« Pourquoi “au moins”, et pas plus précis »</a>.</p>
             </div>
         </div>
@@ -129,8 +152,9 @@
             <p>Je publie le mois en cours et le cumul, pas la semaine. Mon relevé additionne le travail par mois, sans pouvoir le répartir jour par jour, car mes plus longues sessions durent plusieurs jours. Chaque semaine, je mets donc à jour le total du mois en cours.</p>
 
             <h3 class="ts-rubrique">Et Luna ?</h3>
-            <p>Luna est l’outil de suivi commercial que je construis (<a class="lien" href="luna.html">présentation de Luna</a>). Luna tourne sur ma propre machine, avec son modèle d’IA : ce que j’y range n’est envoyé à aucun service d’IA extérieur. Seule une sauvegarde en sort, chiffrée avant de partir.</p>
+            <p>Luna est l’outil de suivi commercial que je construis (<a class="lien" href="luna.html">présentation de Luna</a>). Pourquoi sur ma machine ? Mes interlocuteurs sont souvent des collectivités et des services de l’État, attentifs à l’endroit où vont les données de leurs agents. Luna tourne sur ma propre machine, avec son modèle d’IA : ce que j’y range n’est envoyé à aucun service d’IA extérieur. Seule une sauvegarde en sort, chiffrée avant de partir.</p>
             <p>Ce que Luna consomme n’est pas compté ici. Cette machine est refroidie par l’air : aucune eau de refroidissement sur place. L’électricité qu’elle consomme a, elle, son eau de production. Je n’ai pas encore mesuré ce que consomme Luna ; je publierai la méthode avant tout chiffre.</p>
+            <p>Quand Luna sera construite, mon usage de Claude va-t-il baisser, et combien consommera Luna elle-même ? Je ne le sais pas encore. Le relevé mensuel de cette page répondra à la première question. Pour la seconde, je publierai d’abord la méthode, puis une mesure à la prise.</p>
 
             <h3 class="ts-rubrique">Comment</h3>
             <p>Chaque session est relevée automatiquement : sa durée et ses jetons, les morceaux de mots que Claude lit et produit, l’unité que l’on compte. L’empreinte (CO<sub>2</sub>e, eau) est estimée avec <a class="lien" href="https://ecologits.ai/">EcoLogits</a> 0.11.3, outil libre de <a class="lien" href="https://genai-impact.org/">GenAI Impact</a> (<a class="lien" href="https://github.com/mlco2/ecologits">code source</a>, <a class="lien" href="https://ecologits.ai/latest/methodology/llm_inference/">méthode détaillée</a>), avec le mix électrique des États-Unis, lieu supposé des centres de calcul. Une part (environ un quart du CO<sub>2</sub>e) vient de l’écart entre le compteur de Claude Code et ses journaux de session : elle est comptée dans les totaux, sans que je sache quel agent l’a produite.</p>
@@ -146,7 +170,7 @@
 
             <h3 class="ts-rubrique">Coût</h3>
             <p>Le coût est ma part d’abonnement consacrée au travail. L’abonnement (90 € par mois en décembre) est partagé entre travail et usage personnel au prorata de ce que chaque session aurait coûté au tarif public de l’API : ce tarif sert seulement à répartir, ce n’est pas ce que je paie.</p>
-            <p>Pour le mois en cours, je ne compte l’abonnement que pour les jours écoulés (16 sur 31). Je compte les jours du calendrier, pas les jours travaillés : l’abonnement court aussi le week-end, même si je ne travaille pas. L’empreinte, elle, est celle de ces mêmes jours, sans prorata : c’est ce qui a été consommé.</p>
+            <p>Pour le mois en cours, je ne compte l’abonnement que pour les jours écoulés (<span data-mesure="en_cours.jours">16</span> sur <span data-mesure="en_cours.jours_du_mois">31</span>). Je compte les jours du calendrier, pas les jours travaillés : l’abonnement court aussi le week-end, même si je ne travaille pas. L’empreinte, elle, est celle de ces mêmes jours, sans prorata : c’est ce qui a été consommé.</p>
 
             <h3 class="ts-rubrique">Équivalence</h3>
             <p>Voiture thermique, 0,142 kg CO<sub>2</sub>e par km, fabrication comprise (<a class="lien" href="https://impactco2.fr/outils/transport">ADEME, Impact CO2</a>, consulté le 27 novembre 2026). C’est un ordre de grandeur, pas une mesure.</p>
@@ -186,7 +210,7 @@
                     <h2 class="sous-titre">Le labo</h2>
                     <ul>
                         <li><a href="luna.html">Luna</a></li>
-                        <li><a href="mesure.html" aria-current="page">J’utilise l’IA et j’en estime le coût</a></li>
+                        <li><a href="mesure.html" aria-current="page">Mon usage de l’IA</a></li>
                     </ul>
                 </div>
                 <div>
@@ -203,8 +227,11 @@
         </div>
     </footer>
 
-    <script src="annees.js?v=2026-12-11e"></script>
-    <script src="rdv.js?v=2026-12-11e"></script>
+    <script src="mesure-donnees.js?v=2026-12-16b"></script>
+    <script src="mesure.js?v=2026-12-16b"></script>
+    <script src="menu.js?v=2026-12-16b"></script>
+    <script src="annees.js?v=2026-12-16b"></script>
+    <script src="rdv.js?v=2026-12-16b"></script>
 </body>
 
 </html>

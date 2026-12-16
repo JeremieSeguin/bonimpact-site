@@ -1,0 +1,147 @@
+/*
+    Page « J’utilise l’IA et j’en estime le coût » (mesure.html) : chiffres, tableaux et graphiques
+    tirés de mesure-donnees.js (window.MESURE).
+
+    Le HTML garde les chiffres écrits (moteurs de recherche, page sans JavaScript) ; ce script les
+    réécrit depuis les données au chargement. Marqueurs du HTML :
+    - [data-mesure="chemin"] : une valeur. Chemins : maj ; en_cours.<champ> (le mois marqué en_cours) ;
+      cumul.<champ> ; champs calculés : jours_du_mois. Format d'après le nom : *_kg 1 décimale,
+      eur 2 décimales, co2e_kg_par_jour 2 décimales, km, eau_l et jours entiers, debut, fin et maj en date.
+    - [data-mesure-bloc="mois-clos"] (tbody), "par-mois" (tbody), "g-mois" et "g-jour" (graphiques SVG) :
+      contenu remplacé en entier.
+    Les mêmes fonctions tournent sous Node (module.exports) : le script mensuel peut réécrire le HTML
+    entre les marqueurs sans navigateur.
+    Graphiques : barres verticales, axe à 0, valeur écrite sur chaque barre ; mois partiels hachurés
+    et étiquetés. Jamais d'axe tronqué, de double échelle, de courbe entre les mois ni de barre min-max.
+*/
+(function (racine) {
+    'use strict';
+
+    var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    var NBSP = ' ';
+    var AST = '<a class="ast" href="#au-moins">*<span class="sr"> (définition)</span></a>';
+
+    function nombre(n, dec) {
+        var s = Number(n).toFixed(dec).split('.');
+        var ent = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, NBSP);
+        return s[1] ? ent + ',' + s[1] : ent;
+    }
+    function date(iso) {
+        var p = iso.split('-'), j = parseInt(p[2], 10);
+        return (j === 1 ? '1er' : String(j)) + NBSP + MOIS[parseInt(p[1], 10) - 1] + ' ' + p[0];
+    }
+    function capitale(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+    function nomDuMois(m) { var p = m.mois.split('-'); return capitale(MOIS[parseInt(p[1], 10) - 1]) + ' ' + p[0]; }
+    function joursDuMois(m) { var p = m.mois.split('-'); return new Date(Date.UTC(+p[0], +p[1], 0)).getUTCDate(); }
+    function echap(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+    function formater(champ, v) {
+        if (champ === 'debut' || champ === 'fin' || champ === 'maj') return date(v);
+        if (champ === 'co2e_kg_par_jour') return nombre(v, 2);
+        if (/_kg$/.test(champ)) return nombre(v, 1);
+        if (champ === 'eur') return nombre(v, 2);
+        return nombre(v, 0);
+    }
+    function enCours(d) { return d.mois.filter(function (m) { return m.en_cours; })[0]; }
+    function valeur(d, chemin) {
+        var p = chemin.split('.');
+        if (p.length === 1) return formater(p[0], d[p[0]]);
+        var objet = p[0] === 'cumul' ? d.cumul : enCours(d);
+        if (!objet) return null;
+        if (p[1] === 'jours_du_mois') return String(joursDuMois(objet));
+        return formater(p[1], objet[p[1]]);
+    }
+
+    // mois clos : du plus récent au plus ancien
+    function moisClos(d) {
+        return d.mois.filter(function (m) { return !m.en_cours; }).slice().reverse().map(function (m) {
+            var debutTardif = m.partiel && m.debut.slice(-2) !== '01';
+            var nom = nomDuMois(m) + (debutTardif ? ' (à partir du ' + parseInt(m.debut.slice(-2), 10) + ')' : '');
+            return '<tr role="row"><th scope="row" role="rowheader">' + nom + '</th>' +
+                '<td role="cell" data-label="CO₂e">au moins' + AST + ' ' + nombre(m.co2e_kg, 1) + NBSP + 'kg (au moins ' + nombre(m.km, 0) + NBSP + 'km en voiture)</td>' +
+                '<td role="cell" data-label="Eau">au moins' + AST + ' ' + nombre(m.eau_l, 0) + NBSP + 'L</td>' +
+                '<td role="cell" data-label="Part d’abonnement">' + nombre(m.eur, 2) + NBSP + '€</td></tr>';
+        }).join('');
+    }
+
+    function precision(m) {
+        if (m.en_cours) return m.jours + NBSP + 'jours, mois en cours';
+        if (m.partiel) return m.jours + NBSP + 'jours';
+        return '';
+    }
+
+    // valeurs des deux graphiques, dans l'ordre du temps
+    function parMois(d) {
+        return d.mois.map(function (m) {
+            var pr = precision(m);
+            return '<tr role="row"><th scope="row" role="rowheader">' + nomDuMois(m) + (pr ? ' (' + pr + ')' : '') + '</th>' +
+                '<td role="cell" data-label="Jours suivis">' + m.jours + '</td>' +
+                '<td role="cell" data-label="CO₂e par mois">' + nombre(m.co2e_kg, 1) + NBSP + 'kg</td>' +
+                '<td role="cell" data-label="CO₂e par jour, en moyenne">' + nombre(m.co2e_kg_par_jour, 2) + NBSP + 'kg</td></tr>';
+        }).join('');
+    }
+
+    function pas(max) {
+        var choix = [0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000];
+        for (var i = 0; i < choix.length; i++) if (max / choix[i] <= 4) return choix[i];
+        return Math.pow(10, Math.ceil(Math.log10(max / 4)));
+    }
+
+    function graphique(d, sorte) {
+        var champ = sorte === 'jour' ? 'co2e_kg_par_jour' : 'co2e_kg';
+        var dec = sorte === 'jour' ? 2 : 1;
+        var id = 'g-' + sorte;
+        var W = 360, H = 270, g = 38, dr = 6, h = 26, b = 70;
+        var pw = W - g - dr, ph = H - h - b;
+        var max = Math.max.apply(null, d.mois.map(function (m) { return m[champ]; }));
+        var st = pas(max), haut = Math.ceil(max / st - 1e-9) * st;
+        if (haut <= 0) haut = st;
+        var y = function (v) { return h + ph - (v / haut) * ph; };
+        var n = d.mois.length, fente = pw / n, lb = Math.min(58, fente * 0.6);
+        var plusieursAnnees = d.mois[0].mois.slice(0, 4) !== d.mois[n - 1].mois.slice(0, 4);
+        var alt = [];
+        var s = '<defs><pattern id="' + id + '-h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+            '<rect width="7" height="7" class="g-fond"/><rect width="3" height="7" class="g-trait"/></pattern></defs>';
+        // graduations
+        for (var t = 0; t <= haut + 1e-9; t += st) {
+            var yy = y(t).toFixed(1);
+            s += '<line x1="' + g + '" x2="' + (W - dr) + '" y1="' + yy + '" y2="' + yy + '" class="' + (t === 0 ? 'g-axe' : 'g-grille') + '"/>';
+            s += '<text x="' + (g - 6) + '" y="' + yy + '" dy=".35em" text-anchor="end" class="g-grad">' + nombre(t, st < 1 ? (st < 0.5 || st === 0.25 ? 2 : 1) : 0) + '</text>';
+        }
+        d.mois.forEach(function (m, i) {
+            var v = m[champ], cx = g + fente * (i + 0.5), x = cx - lb / 2, yv = y(v);
+            var p = m.mois.split('-'), nom = capitale(MOIS[+p[1] - 1]) + (plusieursAnnees ? ' ' + p[0] : '');
+            var partiel = m.partiel || m.en_cours;
+            s += '<rect x="' + x.toFixed(1) + '" y="' + yv.toFixed(1) + '" width="' + lb.toFixed(1) + '" height="' + (h + ph - yv).toFixed(1) + '" class="' + (partiel ? 'g-barre g-partiel' : 'g-barre') + '"' + (partiel ? ' style="fill:url(#' + id + '-h)"' : '') + '/>';
+            s += '<text x="' + cx.toFixed(1) + '" y="' + (yv - 7).toFixed(1) + '" text-anchor="middle" class="g-val">' + nombre(v, dec) + '</text>';
+            s += '<text x="' + cx.toFixed(1) + '" y="' + (h + ph + 20) + '" text-anchor="middle" class="g-mois">' + nom + '</text>';
+            if (m.en_cours) {
+                s += '<text x="' + cx.toFixed(1) + '" y="' + (h + ph + 38) + '" text-anchor="middle" class="g-note">' + m.jours + NBSP + 'jours,</text>';
+                s += '<text x="' + cx.toFixed(1) + '" y="' + (h + ph + 54) + '" text-anchor="middle" class="g-note">mois en cours</text>';
+            } else if (m.partiel) {
+                s += '<text x="' + cx.toFixed(1) + '" y="' + (h + ph + 38) + '" text-anchor="middle" class="g-note">' + m.jours + NBSP + 'jours</text>';
+            }
+            var pr = precision(m);
+            alt.push(MOIS[+p[1] - 1] + ' ' + p[0] + (pr ? ' (' + pr + ')' : '') + ' : au moins ' + nombre(v, dec) + ' kg');
+        });
+        var titre = (sorte === 'jour' ? 'Barres, CO₂e par jour en moyenne, en kilos : ' : 'Barres, CO₂e par mois, en kilos : ') + alt.join(' ; ') + '. Mois partiels hachurés.';
+        return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="' + id + '-t" class="graphique-svg">' +
+            '<title id="' + id + '-t">' + echap(titre) + '</title>' + s + '</svg>';
+    }
+
+    var api = { valeur: valeur, moisClos: moisClos, parMois: parMois, graphique: graphique };
+
+    if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
+
+    var d = racine.MESURE;
+    if (!d) return; // sans données, la page garde les chiffres écrits dans le HTML
+    document.querySelectorAll('[data-mesure]').forEach(function (el) {
+        var v = valeur(d, el.getAttribute('data-mesure'));
+        if (v !== null && v !== undefined) el.textContent = v;
+    });
+    var blocs = { 'mois-clos': moisClos, 'par-mois': parMois, 'g-mois': function (x) { return graphique(x, 'mois'); }, 'g-jour': function (x) { return graphique(x, 'jour'); } };
+    document.querySelectorAll('[data-mesure-bloc]').forEach(function (el) {
+        var f = blocs[el.getAttribute('data-mesure-bloc')];
+        if (f) el.innerHTML = f(d);
+    });
+})(typeof window !== 'undefined' ? window : this);

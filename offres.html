@@ -23,7 +23,7 @@
     <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="fonts/fonts.css">
-    <link rel="stylesheet" href="style.css?v=2026-12-16a">
+    <link rel="stylesheet" href="style.css?v=2026-12-16b">
 </head>
 
 <body>
@@ -38,6 +38,13 @@
                     <li><a href="index.html">Accueil</a></li>
                     <li><a href="a-propos.html">Mes expériences</a></li>
                     <li><a href="offres.html" aria-current="page">Offres</a></li>
+                    <li class="labo">
+                        <button type="button" class="labo-bouton" aria-expanded="false" aria-controls="menu-labo">Le labo <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                        <ul id="menu-labo" class="labo-liste" hidden>
+                            <li><a href="luna.html">Luna</a></li>
+                            <li><a href="mesure.html">Mon usage de l’IA</a></li>
+                        </ul>
+                    </li>
                     <li><a class="btn btn-principal btn-menu" href="https://cal.com/bonimpact/appel-decouverte?utm_source=site&amp;utm_medium=bouton&amp;utm_content=offres-menu" data-rdv>Prendre rendez-vous</a></li>
                 </ul>
             </nav>
@@ -411,7 +418,7 @@
                     <h2 class="sous-titre">Le labo</h2>
                     <ul>
                         <li><a href="luna.html">Luna</a></li>
-                        <li><a href="mesure.html">J’utilise l’IA et j’en estime le coût</a></li>
+                        <li><a href="mesure.html">Mon usage de l’IA</a></li>
                     </ul>
                 </div>
                 <div>
@@ -471,8 +478,9 @@
             });
         });
     </script>
-    <script src="annees.js?v=2026-12-11e"></script>
-    <script src="rdv.js?v=2026-12-11e"></script>
+    <script src="menu.js?v=2026-12-16b"></script>
+    <script src="annees.js?v=2026-12-16b"></script>
+    <script src="rdv.js?v=2026-12-16b"></script>
 </body>
 
 </html>

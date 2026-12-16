@@ -273,6 +273,26 @@ a { color: inherit; }
 .menu a:not(.btn):hover { text-decoration: underline; text-underline-offset: .35em; }
 .menu a[aria-current] { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px; text-decoration-color: var(--mauve); }
 
+/* menu « Le labo » : un bouton qui déplie deux liens (menu.js) ; sans JavaScript, les liens restent au pied de page */
+.menu-in { position: relative; }
+.menu .labo { position: relative; }
+.labo-bouton {
+    display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .1rem; min-height: 24px; border: 0; background: none; cursor: pointer;
+    font: inherit; font-weight: 500; color: var(--bleu-fonce);
+}
+.labo-bouton:hover, .labo-bouton[aria-expanded="true"] { text-decoration: underline; text-underline-offset: .35em; }
+.labo-bouton.ici { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px; text-decoration-color: var(--mauve); }
+.labo-bouton svg { width: .75rem; height: .75rem; transition: transform var(--duree); }
+.labo-bouton[aria-expanded="true"] svg { transform: rotate(180deg); }
+.menu .labo-liste {
+    position: absolute; z-index: 30; top: calc(100% + var(--s1)); left: 0; display: grid; gap: 0; min-width: 14rem;
+    padding: var(--s1); background: var(--blanc); border-radius: var(--r-s); box-shadow: 0 6px 24px rgba(31, 59, 75, .14);
+}
+.menu .labo-liste[hidden] { display: none; }
+.menu .labo-liste li { flex-basis: auto; }
+.menu .labo-liste a:not(.btn) { display: block; padding: var(--s1) var(--s2); border-radius: var(--r-s); }
+.menu .labo-liste a:not(.btn):hover { background: var(--t-bleu); }
+
 /* sous-menu collant de la page Offres (placé après les cartes : il ne double pas la vue d'ensemble) */
 html:has(.sousmenu) { scroll-padding-top: 4.5rem; }
 /* un aplat teinté, sans filet (règle 7) */
@@ -590,6 +610,26 @@ sup { vertical-align: .55em; }
 .tableau tbody th { font-weight: 600; }
 .tableau tbody tr:nth-child(odd) { background: var(--blanc); }
 .tableau tbody tr:nth-child(even) { background: var(--t-bleu); }
+.cumul-note { margin-top: calc(-1 * var(--s2)); }
+
+/* graphiques : barres verticales, axe à 0, valeur sur chaque barre ; mois partiels hachurés et nommés */
+.graphiques { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); margin-top: var(--s5); }
+.graphique { margin: 0; }
+.graphique figcaption { font-family: var(--f-titre); color: var(--titre); margin-bottom: var(--s2); }
+.graphique-svg { width: 100%; max-width: 30rem; height: auto; overflow: visible; }
+.graphique-svg text { font-family: var(--f-texte); fill: var(--encre); font-size: 14px; }
+.graphique-svg .g-val { font-family: var(--f-titre); font-size: 16px; fill: var(--titre); }
+.graphique-svg .g-mois { font-weight: 600; }
+.graphique-svg .g-grad { font-size: 13px; }
+.graphique-svg .g-grille { stroke: var(--trait); stroke-width: 1; }
+.graphique-svg .g-axe { stroke: var(--encre); stroke-width: 1.5; }
+.graphique-svg .g-barre { fill: var(--bleu-fonce); stroke: var(--bleu-fonce); stroke-width: 2; }
+.graphique-svg .g-fond { fill: var(--blanc); }
+.graphique-svg .g-trait { fill: var(--bleu-fonce); }
+.graphique .petit { margin-top: var(--s1); }
+.tableau--graphiques { margin-top: var(--s3); }
+.tableau caption { text-align: left; caption-side: top; padding-bottom: var(--s1); font-weight: 600; }
+.mesure-eau { margin-top: var(--s3); }
 .mesure-date { margin-top: var(--s3); }
 .definition-am { padding: var(--s2) var(--s3); border-radius: var(--r-m); background: var(--t-vert); }
 
@@ -613,6 +653,7 @@ sup { vertical-align: .55em; }
     .kpi { grid-template-columns: minmax(0, 1fr); }
     .kpi li { grid-template-rows: auto; grid-row: auto; }
     .kpi-pre:empty { display: none; }
+    .graphiques { grid-template-columns: minmax(0, 1fr); }
     .hero-in, .final-in, .det-in, .garantie-bas, .par-liste, .engs, .offres-liste, .cas-chiffres { grid-template-columns: 1fr; }
     .stats { grid-template-columns: 1fr 1fr; }
     .foot-grid { grid-template-columns: 1fr; }
@@ -639,8 +680,12 @@ sup { vertical-align: .55em; }
     .detail li { grid-template-columns: auto minmax(0, 1fr); }
     .detail li .puce { grid-column: 2; justify-self: start; }
     .demande { grid-template-columns: minmax(0, 1fr); }
+    /* menu « Le labo » au téléphone : la liste se déplie sous le bouton, dans le flux de l'en-tête */
+    .menu .labo:has(> [aria-expanded="true"]) { flex-basis: 100%; }
+    .menu .labo-liste { position: static; min-width: 0; margin-top: var(--s1); background: var(--t-bleu); box-shadow: none; }
     /* mois clos : une feuille par mois, chaque valeur sous son en-tête (rôles du tableau gardés dans le HTML) */
     .tableau table, .tableau tbody, .tableau tr, .tableau th, .tableau td { display: block; }
+    .tableau caption { display: block; }
     .tableau thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .tableau tbody { display: grid; gap: var(--s2); }
     .tableau tbody tr:nth-child(n) { padding: var(--s2) var(--s3); border-radius: var(--r-m); background: var(--t-bleu); }
