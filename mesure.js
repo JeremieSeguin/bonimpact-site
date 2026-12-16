@@ -5,12 +5,12 @@
     Le HTML garde les chiffres écrits (moteurs de recherche, page sans JavaScript) ; ce script les
     réécrit depuis les données au chargement. Marqueurs du HTML :
     - [data-mesure="chemin"] : une valeur. Chemins : maj ; en_cours.<champ> (le mois marqué en_cours) ;
-      cumul.<champ> ; champs calculés : jours_du_mois. Format d'après le nom : *_kg 1 décimale,
+      cumul.<champ> ; agents.part_pct ; champs calculés : jours_du_mois. Format d'après le nom : *_kg 1 décimale,
       eur 2 décimales, co2e_kg_par_jour 2 décimales, km, eau_l et jours entiers, debut, fin et maj en date.
-    - [data-mesure-bloc="mois-clos"] (tbody), "par-mois" (tbody), "g-mois" et "g-jour" (graphiques SVG) :
+    - [data-mesure-bloc="agents-periode"] (span), "mois-clos" (tbody), "par-mois" (tbody), "g-mois" et "g-jour" (graphiques SVG) :
       contenu remplacé en entier.
-    Les mêmes fonctions tournent sous Node (module.exports) : le script mensuel peut réécrire le HTML
-    entre les marqueurs sans navigateur.
+    Les mêmes fonctions tournent sous Node (module.exports) : _outils/cuire-mesure.js réécrit le HTML
+    entre les marqueurs sans navigateur (dossier en « _ », non publié par GitHub Pages).
     Graphiques : barres verticales, axe à 0, valeur écrite sur chaque barre ; mois partiels hachurés
     et étiquetés. Jamais d'axe tronqué, de double échelle, de courbe entre les mois ni de barre min-max.
 */
@@ -38,6 +38,7 @@
     function formater(champ, v) {
         if (champ === 'debut' || champ === 'fin' || champ === 'maj') return date(v);
         if (champ === 'co2e_kg_par_jour') return nombre(v, 2);
+        if (champ === 'part_pct') return nombre(v, 0);
         if (/_kg$/.test(champ)) return nombre(v, 1);
         if (champ === 'eur') return nombre(v, 2);
         return nombre(v, 0);
@@ -46,7 +47,7 @@
     function valeur(d, chemin) {
         var p = chemin.split('.');
         if (p.length === 1) return formater(p[0], d[p[0]]);
-        var objet = p[0] === 'cumul' ? d.cumul : enCours(d);
+        var objet = p[0] === 'cumul' ? d.cumul : p[0] === 'agents' ? d.agents : enCours(d);
         if (!objet) return null;
         if (p[1] === 'jours_du_mois') return String(joursDuMois(objet));
         return formater(p[1], objet[p[1]]);
@@ -79,6 +80,17 @@
                 '<td role="cell" data-label="CO₂e par mois">' + nombre(m.co2e_kg, 1) + NBSP + 'kg</td>' +
                 '<td role="cell" data-label="CO₂e par jour, en moyenne">' + nombre(m.co2e_kg_par_jour, 2) + NBSP + 'kg</td></tr>';
         }).join('');
+    }
+
+    // période de la part des agents : « En novembre 2026 » pour un mois entier, sinon « Du 1er au 16 décembre »
+    function periodeAgents(d) {
+        var a = d.agents, p = a.debut.split('-'), q = a.fin.split('-');
+        var dj = parseInt(p[2], 10), fj = parseInt(q[2], 10);
+        var finDuMois = new Date(Date.UTC(+q[0], +q[1], 0)).getUTCDate();
+        if (dj === 1 && fj === finDuMois && p[1] === q[1] && p[0] === q[0]) return 'En ' + MOIS[+p[1] - 1] + ' ' + p[0];
+        var j = function (n) { return n === 1 ? '1<sup>er</sup>' : String(n); };
+        var debut = j(dj) + (p[1] !== q[1] ? NBSP + MOIS[+p[1] - 1] : '');
+        return 'Du ' + debut + ' au ' + j(fj) + NBSP + MOIS[+q[1] - 1];
     }
 
     function pas(max) {
@@ -129,7 +141,7 @@
             '<title id="' + id + '-t">' + echap(titre) + '</title>' + s + '</svg>';
     }
 
-    var api = { valeur: valeur, moisClos: moisClos, parMois: parMois, graphique: graphique };
+    var api = { valeur: valeur, moisClos: moisClos, parMois: parMois, graphique: graphique, periodeAgents: periodeAgents };
 
     if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
@@ -139,7 +151,7 @@
         var v = valeur(d, el.getAttribute('data-mesure'));
         if (v !== null && v !== undefined) el.textContent = v;
     });
-    var blocs = { 'mois-clos': moisClos, 'par-mois': parMois, 'g-mois': function (x) { return graphique(x, 'mois'); }, 'g-jour': function (x) { return graphique(x, 'jour'); } };
+    var blocs = { 'agents-periode': periodeAgents, 'mois-clos': moisClos, 'par-mois': parMois, 'g-mois': function (x) { return graphique(x, 'mois'); }, 'g-jour': function (x) { return graphique(x, 'jour'); } };
     document.querySelectorAll('[data-mesure-bloc]').forEach(function (el) {
         var f = blocs[el.getAttribute('data-mesure-bloc')];
         if (f) el.innerHTML = f(d);

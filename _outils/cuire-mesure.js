@@ -1,0 +1,20 @@
+// Réécrit dans mesure.html les valeurs et blocs marqués, depuis mesure-donnees.js, avec les fonctions de mesure.js :
+// les chiffres écrits dans le HTML (lecture sans JavaScript, moteurs de recherche) restent ceux des données.
+// Usage : node _outils/cuire-mesure.js <dossier du site>   (sans argument : le dossier parent de _outils)
+// Dossier « _outils » : exclu par Jekyll, donc jamais publié par GitHub Pages.
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const dir = process.argv[2] || path.join(__dirname, '..');
+const ctx = { window: {} }; vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(dir, 'mesure-donnees.js'), 'utf8'), ctx);
+const d = ctx.window.MESURE;
+const api = require(path.join(dir, 'mesure.js'));
+const f = path.join(dir, 'mesure.html');
+let h = fs.readFileSync(f, 'utf8');
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+h = h.replace(/(<span data-mesure="([^"]+)">)[^<]*(<\/span>)/g, (m, a, chemin, b) => {
+  const v = api.valeur(d, chemin); if (v == null) throw new Error('chemin inconnu ' + chemin); return a + esc(v) + b; });
+const blocs = { 'agents-periode': api.periodeAgents, 'mois-clos': api.moisClos, 'par-mois': api.parMois, 'g-mois': x => api.graphique(x, 'mois'), 'g-jour': x => api.graphique(x, 'jour') };
+h = h.replace(/(<(tbody|div|span)([^>]*) data-mesure-bloc="([^"]+)">)[\s\S]*?(<\/\2>)/g, (m, a, tag, attrs, nom, b) => {
+  if (!blocs[nom]) throw new Error('bloc inconnu ' + nom); return a + blocs[nom](d) + b; });
+fs.writeFileSync(f, h);
+console.log('cuit');
