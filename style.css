@@ -641,6 +641,9 @@ sup { vertical-align: .55em; }
 .mesure-graphiques .graphique-svg .g-grille { stroke: var(--bleu-clair); }
 /* méthode et « En parler » : texte long sur le papier ; « En parler » suit la méthode sans double espace */
 .mesure-parler { padding-top: 0; }
+/* date et définition de « au moins » en tête des graphiques : la définition sur un aplat blanc */
+.mesure-notes { margin-top: var(--s2); }
+.mesure-graphiques .definition-am { background: var(--blanc); margin-bottom: 0; }
 .definition-am { padding: var(--s2) var(--s3); border-radius: var(--r-m); background: var(--t-vert); }
 
 /* 13. TÉLÉPHONE ============================================================ */
