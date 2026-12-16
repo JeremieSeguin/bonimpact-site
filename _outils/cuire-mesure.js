@@ -13,7 +13,7 @@ let h = fs.readFileSync(f, 'utf8');
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 h = h.replace(/(<span data-mesure="([^"]+)">)[^<]*(<\/span>)/g, (m, a, chemin, b) => {
   const v = api.valeur(d, chemin); if (v == null) throw new Error('chemin inconnu ' + chemin); return a + esc(v) + b; });
-const blocs = { 'agents-periode': api.periodeAgents, 'mois-clos': api.moisClos, 'par-mois': api.parMois, 'g-mois': x => api.graphique(x, 'mois'), 'g-jour': x => api.graphique(x, 'jour') };
+const blocs = { 'agents-periode': api.periodeAgents, 'mois-clos': api.moisClos, 'par-mois': api.parMois, 'g-mois': x => api.graphique(x, 'mois'), 'g-jour': x => api.graphique(x, 'jour'), 'g-eau': x => api.graphique(x, 'eau') };
 h = h.replace(/(<(tbody|div|span)([^>]*) data-mesure-bloc="([^"]+)">)[\s\S]*?(<\/\2>)/g, (m, a, tag, attrs, nom, b) => {
   if (!blocs[nom]) throw new Error('bloc inconnu ' + nom); return a + blocs[nom](d) + b; });
 fs.writeFileSync(f, h);

@@ -6,8 +6,8 @@
     réécrit depuis les données au chargement. Marqueurs du HTML :
     - [data-mesure="chemin"] : une valeur. Chemins : maj ; en_cours.<champ> (le mois marqué en_cours) ;
       cumul.<champ> ; agents.part_pct ; champs calculés : jours_du_mois. Format d'après le nom : *_kg 1 décimale,
-      eur 2 décimales, co2e_kg_par_jour 2 décimales, km, eau_l et jours entiers, debut, fin et maj en date.
-    - [data-mesure-bloc="agents-periode"] (span), "mois-clos" (tbody), "par-mois" (tbody), "g-mois" et "g-jour" (graphiques SVG) :
+      eur 2 décimales, co2e_kg_par_jour 2 décimales, eau_l_par_jour 1 décimale, km, eau_l et jours entiers, debut, fin et maj en date.
+    - [data-mesure-bloc="agents-periode"] (span), "mois-clos" (tbody), "par-mois" (tbody), "g-mois", "g-jour" et "g-eau" (graphiques SVG) :
       contenu remplacé en entier.
     Les mêmes fonctions tournent sous Node (module.exports) : _outils/cuire-mesure.js réécrit le HTML
     entre les marqueurs sans navigateur (dossier en « _ », non publié par GitHub Pages).
@@ -39,6 +39,7 @@
         if (champ === 'debut' || champ === 'fin' || champ === 'maj') return date(v);
         if (champ === 'co2e_kg_par_jour') return nombre(v, 2);
         if (champ === 'part_pct') return nombre(v, 0);
+        if (champ === 'eau_l_par_jour') return nombre(v, 1);
         if (/_kg$/.test(champ)) return nombre(v, 1);
         if (champ === 'eur') return nombre(v, 2);
         return nombre(v, 0);
@@ -78,7 +79,8 @@
             return '<tr role="row"><th scope="row" role="rowheader">' + nomDuMois(m) + (pr ? ' (' + pr + ')' : '') + '</th>' +
                 '<td role="cell" data-label="Jours suivis">' + m.jours + '</td>' +
                 '<td role="cell" data-label="CO₂e par mois">' + nombre(m.co2e_kg, 1) + NBSP + 'kg</td>' +
-                '<td role="cell" data-label="CO₂e par jour, en moyenne">' + nombre(m.co2e_kg_par_jour, 2) + NBSP + 'kg</td></tr>';
+                '<td role="cell" data-label="CO₂e par jour, en moyenne">' + nombre(m.co2e_kg_par_jour, 2) + NBSP + 'kg</td>' +
+                '<td role="cell" data-label="Eau par jour, en moyenne">' + nombre(m.eau_l_par_jour, 1) + NBSP + 'L</td></tr>';
         }).join('');
     }
 
@@ -100,8 +102,12 @@
     }
 
     function graphique(d, sorte) {
-        var champ = sorte === 'jour' ? 'co2e_kg_par_jour' : 'co2e_kg';
-        var dec = sorte === 'jour' ? 2 : 1;
+        var R = {
+            mois: { champ: 'co2e_kg', dec: 1, unite: 'kg', alt: 'Barres, CO₂e par mois, en kilos : ' },
+            jour: { champ: 'co2e_kg_par_jour', dec: 2, unite: 'kg', alt: 'Barres, CO₂e par jour en moyenne, en kilos : ' },
+            eau: { champ: 'eau_l_par_jour', dec: 1, unite: 'L', alt: 'Barres, eau par jour en moyenne, en litres : ' }
+        }[sorte];
+        var champ = R.champ, dec = R.dec;
         var id = 'g-' + sorte;
         var W = 360, H = 270, g = 38, dr = 6, h = 26, b = 70;
         var pw = W - g - dr, ph = H - h - b;
@@ -134,9 +140,9 @@
                 s += '<text x="' + cx.toFixed(1) + '" y="' + (h + ph + 38) + '" text-anchor="middle" class="g-note">' + m.jours + NBSP + 'jours</text>';
             }
             var pr = precision(m);
-            alt.push(MOIS[+p[1] - 1] + ' ' + p[0] + (pr ? ' (' + pr + ')' : '') + ' : au moins ' + nombre(v, dec) + ' kg');
+            alt.push(MOIS[+p[1] - 1] + ' ' + p[0] + (pr ? ' (' + pr + ')' : '') + ' : au moins ' + nombre(v, dec) + ' ' + R.unite);
         });
-        var titre = (sorte === 'jour' ? 'Barres, CO₂e par jour en moyenne, en kilos : ' : 'Barres, CO₂e par mois, en kilos : ') + alt.join(' ; ') + '. Mois partiels hachurés.';
+        var titre = R.alt + alt.join(' ; ') + '. Mois partiels hachurés.';
         return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="' + id + '-t" class="graphique-svg">' +
             '<title id="' + id + '-t">' + echap(titre) + '</title>' + s + '</svg>';
     }
@@ -151,7 +157,7 @@
         var v = valeur(d, el.getAttribute('data-mesure'));
         if (v !== null && v !== undefined) el.textContent = v;
     });
-    var blocs = { 'agents-periode': periodeAgents, 'mois-clos': moisClos, 'par-mois': parMois, 'g-mois': function (x) { return graphique(x, 'mois'); }, 'g-jour': function (x) { return graphique(x, 'jour'); } };
+    var blocs = { 'agents-periode': periodeAgents, 'mois-clos': moisClos, 'par-mois': parMois, 'g-mois': function (x) { return graphique(x, 'mois'); }, 'g-jour': function (x) { return graphique(x, 'jour'); }, 'g-eau': function (x) { return graphique(x, 'eau'); } };
     document.querySelectorAll('[data-mesure-bloc]').forEach(function (el) {
         var f = blocs[el.getAttribute('data-mesure-bloc')];
         if (f) el.innerHTML = f(d);
