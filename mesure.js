@@ -33,6 +33,8 @@
         var p = iso.split('-'), j = parseInt(p[2], 10);
         return (j === 1 ? '1er' : String(j)) + NBSP + MOIS[parseInt(p[1], 10) - 1] + ' ' + p[0];
     }
+    // « 1<sup>er</sup> décembre 2026 » : la date en HTML, l'ordinal en exposant
+    function dateSup(iso) { return date(iso).replace(/^1er/, '1<sup>er</sup>'); }
     function capitale(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
     function nomDuMois(m) { var p = m.mois.split('-'); return capitale(MOIS[parseInt(p[1], 10) - 1]) + ' ' + p[0]; }
     function joursDuMois(m) { var p = m.mois.split('-'); return new Date(Date.UTC(+p[0], +p[1], 0)).getUTCDate(); }
@@ -80,13 +82,14 @@
 
     function teteTitre(d) {
         var m = enCours(d);
+        if (m && m.debut === m.fin) return 'Le mois en cours (le ' + dateSup(m.fin) + ')';
         if (m) return 'Le mois en cours (du 1<sup>er</sup> au ' + date(m.fin) + ')';
         return 'Le dernier mois clos (' + nomDuMois(tete(d)).toLowerCase() + ')';
     }
     // « (16 jours sur 31) » pour un mois suivi en partie ; rien pour un mois clos entier
     function teteJours(d) {
         var m = tete(d), n = joursDuMois(m);
-        return m.jours < n ? ' (' + m.jours + NBSP + 'jours sur' + NBSP + n + ')' : '';
+        return m.jours < n ? ' (' + jours(m.jours) + ' sur' + NBSP + n + ')' : '';
     }
     function prorata(d) {
         var m = enCours(d), premier = d.mois[0];
@@ -117,13 +120,15 @@
         }).join('');
     }
 
-    // période de la part des agents : « En novembre 2026 » pour un mois entier, sinon « Du 1er au 16 décembre »
+    // période de la part des agents : « En novembre 2026 » pour un mois entier, « Le 1er décembre » pour un seul jour,
+    // sinon « Du 1er au 16 décembre »
     function periodeAgents(d) {
         var a = d.agents, p = a.debut.split('-'), q = a.fin.split('-');
         var dj = parseInt(p[2], 10), fj = parseInt(q[2], 10);
         var finDuMois = new Date(Date.UTC(+q[0], +q[1], 0)).getUTCDate();
         if (dj === 1 && fj === finDuMois && p[1] === q[1] && p[0] === q[0]) return 'En ' + MOIS[+p[1] - 1] + ' ' + p[0];
         var j = function (n) { return n === 1 ? '1<sup>er</sup>' : String(n); };
+        if (a.debut === a.fin) return 'Le ' + j(dj) + NBSP + MOIS[+q[1] - 1];
         var debut = j(dj) + (p[1] !== q[1] ? NBSP + MOIS[+p[1] - 1] : '');
         return 'Du ' + debut + ' au ' + j(fj) + NBSP + MOIS[+q[1] - 1];
     }
