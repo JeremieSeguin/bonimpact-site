@@ -89,6 +89,11 @@
                 <li><span class="kpi-pre" aria-hidden="true"></span><span class="chiffre"><span data-mesure="cumul.eur">103,05</span> €</span><span class="sr">,</span> <span class="kpi-txt">ma part d’abonnement consacrée au travail</span></li>
             </ul>
             <p class="mesure-texte cumul-note">Le cumul est la somme des mois affichés.</p>
+            <!-- équivalent eau (Journal du 18 déc. 2026) : dernier mois clos et cumul ; la mise en garde reste collée au chiffre -->
+            <div class="mesure-texte mesure-jean">
+                <p data-mesure-bloc="jean">En novembre, mon usage de l’IA a consommé au moins 164 L d’eau : au moins 5 % de l’eau consommée pour fabriquer un jean. Depuis octobre, au moins 471 L : au moins 16 % d’un jean.</p>
+                <p class="petit">Au moins : mon chiffre ne compte que ce que l’IA écrit, pas ce qu’elle relit. Le vrai total est plus haut, sans que je sache de combien. La comparaison donne un ordre de grandeur ; elle ne dit pas que l’IA consomme peu.</p>
+            </div>
 
             <h2 class="mesure-h2" id="mois-clos-t">Les mois clos</h2>
             <div class="tableau" role="region" aria-labelledby="mois-clos-t" tabindex="0">
@@ -190,8 +195,9 @@
             <p>Le coût est ma part d’abonnement consacrée au travail. L’abonnement (<span data-mesure-bloc="abonnement">90 € par mois en décembre</span>) est partagé entre travail et usage personnel au prorata de ce que chaque session aurait coûté au tarif public de l’API : ce tarif sert seulement à répartir, ce n’est pas ce que je paie.</p>
             <p data-mesure-bloc="prorata">Pour le mois en cours, je ne compte l’abonnement que pour les jours écoulés (<span data-mesure="en_cours.jours">20</span> sur <span data-mesure="en_cours.jours_du_mois">31</span>). Je compte les jours du calendrier, pas les jours travaillés : l’abonnement court aussi le week-end, même si je ne travaille pas. L’empreinte, elle, est celle de ces mêmes jours, sans prorata : c’est ce qui a été consommé. Octobre 2026, premier mois suivi, est compté à partir du 17.</p>
 
-            <h3 class="ts-rubrique">Équivalence</h3>
+            <h3 class="ts-rubrique">Équivalences</h3>
             <p>Voiture thermique, 0,142 kg CO<sub>2</sub>e par km, fabrication comprise (<a class="lien" href="https://impactco2.fr/outils/transport">ADEME, Impact CO2</a>, consulté le 27 novembre 2026). C’est un ordre de grandeur, pas une mesure.</p>
+            <p>Jean Levi’s 501, environ <span data-mesure="jean_l">2 900</span> litres d’eau consommée pour sa fabrication (<a class="lien" href="https://www.levistrauss.com/wp-content/uploads/2015/03/Full-LCA-Results-Deck-FINAL.pdf">Levi Strauss &amp; Co., analyse du cycle de vie, 2015</a>). C’est aussi un ordre de grandeur, pas une mesure.</p>
 
             <h2 class="mesure-h2">Corrections</h2>
             <p>Si un chiffre d’un mois clos ou du cumul change pour une autre raison que l’ajout d’un mois (erreur, changement de méthode), je le note ici : la date, l’ancien chiffre, le nouveau et la raison.</p>
@@ -244,8 +250,8 @@
         </div>
     </footer>
 
-    <script src="mesure-donnees.js?v=2026-12-21-a4689cb7"></script>
-    <script src="mesure.js?v=2026-12-17a"></script>
+    <script src="mesure-donnees.js?v=2026-12-21-1dbe2b45"></script>
+    <script src="mesure.js?v=2026-12-21j"></script>
     <script src="menu.js?v=2026-12-16g"></script>
     <script src="annees.js?v=2026-12-16g"></script>
     <script src="rdv.js?v=2026-12-16g"></script>

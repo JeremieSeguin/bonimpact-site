@@ -7,6 +7,8 @@
  * agents : part du CO₂e portée par les agents spécialisés, sur la période debut-fin (le mois en cours, ou le dernier mois clos).
  * en_cours : le mois en cours (un seul, le dernier ; absent le 1er du mois) ; partiel : mois suivi sur une partie de ses jours.
  * ecologits : version des coefficients ; abonnement : montant du mois de tête (mois en cours, sinon dernier mois clos).
+ * jean_l : litres d'eau consommée pour fabriquer un jean (ACV Levi's 501, 2015) ; jean_pct = eau_l affichée × 100 / jean_l,
+ * arrondi vers le bas à l'unité (mois et cumul ; la page montre le dernier mois clos et le cumul).
  * corrections : rubrique « Corrections » ; chemin « AAAA-MM.champ » ou « cumul.champ » ; un mois clos publié ne change que par une entrée ici.
  */
 window.MESURE = {
@@ -14,14 +16,15 @@ window.MESURE = {
  "methode": "bas EcoLogits, relus exclus, arrondi vers le bas",
  "ecologits": "0.11.3",
  "facteur_km": 0.142,
+ "jean_l": 2900,
  "abonnement": {"mois": "2026-12", "eur": 90},
  "mois": [
-  {"mois": "2026-10", "debut": "2026-10-17", "fin": "2026-10-31", "jours": 15, "partiel": true, "en_cours": false, "co2e_kg": 2.7, "km": 19, "eau_l": 22, "eur": 8.70, "co2e_kg_par_jour": 0.18, "eau_l_par_jour": 1.4},
-  {"mois": "2026-11", "debut": "2026-11-01", "fin": "2026-11-30", "jours": 30, "partiel": false, "en_cours": false, "co2e_kg": 20.5, "km": 144, "eau_l": 164, "eur": 36.29, "co2e_kg_par_jour": 0.68, "eau_l_par_jour": 5.4},
-  {"mois": "2026-12", "debut": "2026-12-01", "fin": "2026-12-20", "jours": 20, "partiel": true, "en_cours": true, "co2e_kg": 35.5, "km": 250, "eau_l": 285, "eur": 58.06, "co2e_kg_par_jour": 1.77, "eau_l_par_jour": 14.2}
+  {"mois": "2026-10", "debut": "2026-10-17", "fin": "2026-10-31", "jours": 15, "partiel": true, "en_cours": false, "co2e_kg": 2.7, "km": 19, "eau_l": 22, "jean_pct": 0, "eur": 8.70, "co2e_kg_par_jour": 0.18, "eau_l_par_jour": 1.4},
+  {"mois": "2026-11", "debut": "2026-11-01", "fin": "2026-11-30", "jours": 30, "partiel": false, "en_cours": false, "co2e_kg": 20.5, "km": 144, "eau_l": 164, "jean_pct": 5, "eur": 36.29, "co2e_kg_par_jour": 0.68, "eau_l_par_jour": 5.4},
+  {"mois": "2026-12", "debut": "2026-12-01", "fin": "2026-12-20", "jours": 20, "partiel": true, "en_cours": true, "co2e_kg": 35.5, "km": 250, "eau_l": 285, "jean_pct": 9, "eur": 58.06, "co2e_kg_par_jour": 1.77, "eau_l_par_jour": 14.2}
  ],
  "agents": {"debut": "2026-12-01", "fin": "2026-12-20", "part_pct": 51},
- "cumul": {"debut": "2026-10-17", "fin": "2026-12-20", "jours": 65, "co2e_kg": 58.7, "km": 413, "eau_l": 471, "eur": 103.05},
+ "cumul": {"debut": "2026-10-17", "fin": "2026-12-20", "jours": 65, "co2e_kg": 58.7, "km": 413, "eau_l": 471, "jean_pct": 16, "eur": 103.05},
  "corrections": [
   {"date": "2026-12-16", "changements": [
    {"chemin": "2026-10.eur", "libelle": "octobre 2026, part d’abonnement,", "ancien": 8.71, "nouveau": 8.70},
