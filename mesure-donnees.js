@@ -7,7 +7,7 @@
  * agents : part du CO₂e portée par les agents spécialisés, sur la période debut-fin (le mois en cours, ou le dernier mois clos).
  * en_cours : le mois en cours (un seul, le dernier ; absent le 1er du mois) ; partiel : mois suivi sur une partie de ses jours.
  * ecologits : version des coefficients ; abonnement : montant du mois de tête (mois en cours, sinon dernier mois clos).
- * jean_l : litres d'eau consommée pour fabriquer un jean (ACV Levi's 501, 2015) ; jean_pct = eau_l affichée × 100 / jean_l,
+ * jean_l : litres d'eau consommée pour produire un jean, du coton à la vente (ACV Levi's 501, 2015) ; jean_pct = eau_l affichée × 100 / jean_l,
  * arrondi vers le bas à l'unité (mois et cumul ; la page montre le dernier mois clos et le cumul).
  * corrections : rubrique « Corrections » ; chemin « AAAA-MM.champ » ou « cumul.champ » ; un mois clos publié ne change que par une entrée ici.
  */
@@ -16,7 +16,7 @@ window.MESURE = {
  "methode": "bas EcoLogits, relus exclus, arrondi vers le bas",
  "ecologits": "0.11.3",
  "facteur_km": 0.142,
- "jean_l": 2900,
+ "jean_l": 2922,
  "abonnement": {"mois": "2026-12", "eur": 90},
  "mois": [
   {"mois": "2026-10", "debut": "2026-10-17", "fin": "2026-10-31", "jours": 15, "partiel": true, "en_cours": false, "co2e_kg": 2.7, "km": 19, "eau_l": 22, "jean_pct": 0, "eur": 8.70, "co2e_kg_par_jour": 0.18, "eau_l_par_jour": 1.4},

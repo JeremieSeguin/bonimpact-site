@@ -71,9 +71,9 @@
         var m = dernierClos(d), c = d.cumul;
         // données sans l'équivalent (fichier d'avant le 21 déc. 2026) : bloc vide, que le contrôle 8 du script refuse
         if (!m || m.jean_pct == null || c.jean_pct == null) return '';
-        return 'En ' + MOIS[+m.mois.split('-')[1] - 1] + ', mon usage de l’IA a consommé au moins ' + nombre(m.eau_l, 0) + NBSP + 'L d’eau' + NBSP + ': ' +
+        return 'En ' + nomDuMois(m).toLowerCase() + ', mon usage de l’IA au travail a consommé au moins ' + nombre(m.eau_l, 0) + NBSP + 'L d’eau' + NBSP + ': ' +
             'au moins ' + nombre(m.jean_pct, 0) + NBSP + '% de l’eau consommée pour fabriquer un jean. ' +
-            'Depuis ' + MOIS[+c.debut.split('-')[1] - 1] + ', au moins ' + nombre(c.eau_l, 0) + NBSP + 'L' + NBSP + ': au moins ' + nombre(c.jean_pct, 0) + NBSP + '% d’un jean.';
+            'Depuis le ' + date(c.debut) + ', au moins ' + nombre(c.eau_l, 0) + NBSP + 'L' + NBSP + ': au moins ' + nombre(c.jean_pct, 0) + NBSP + '% d’un jean.';
     }
 
     // mois clos : du plus récent au plus ancien
